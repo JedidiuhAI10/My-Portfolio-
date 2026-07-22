@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { CustomEase } from "gsap/CustomEase";
+import { LoginModal } from "@/components/ui/login-modal";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(CustomEase);
@@ -13,9 +14,16 @@ const navLinks = [
   { label: "Contact", href: "#contact", shape: "4" },
 ];
 
-export default function KineticNavigation() {
+interface Props {
+  isLoggedIn?: boolean;
+  onOpenDashboard?: () => void;
+  onLogout?: () => void;
+}
+
+export default function KineticNavigation({ isLoggedIn, onOpenDashboard, onLogout }: Props) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isLoginOpen, setIsLoginOpen] = useState(false);
 
   // Initial Setup & Hover Effects
   useEffect(() => {
@@ -148,10 +156,10 @@ export default function KineticNavigation() {
         <header className="header">
           <div className="container is--full">
             <nav className="nav-row">
-              <a href="#home" aria-label="home" className="nav-logo-row w-inline-block">
+              <button onClick={() => isLoggedIn ? onOpenDashboard?.() : setIsLoginOpen(true)} className="nav-logo-row w-inline-block cursor-pointer" style={{ background: "none", border: "none", textAlign: "left" }}>
                 <span>JEDIDIUH IBANEZ</span>
-                <span className="logo-sub">General Virtual Assistant</span>
-              </a>
+                <span className="logo-sub">{isLoggedIn ? "Admin Dashboard" : "General Virtual Assistant"}</span>
+              </button>
 
               <div className="nav-row__right">
                 <div className="nav-toggle-label" onClick={toggleMenu}>
@@ -243,6 +251,22 @@ export default function KineticNavigation() {
                     </a>
                   </li>
                 ))}
+                {isLoggedIn && (
+                  <li className="menu-list-item" data-shape="2">
+                    <div className="nav-link-hover-bg" />
+                    <button onClick={() => { closeMenu(); onOpenDashboard?.(); }} className="nav-link w-inline-block cursor-pointer" style={{ background: "none", border: "none", textAlign: "left", width: "100%" }}>
+                      <p className="nav-link-text" style={{ color: "#A78873" }}>Dashboard</p>
+                    </button>
+                  </li>
+                )}
+                {isLoggedIn && (
+                  <li className="menu-list-item" data-shape="5">
+                    <div className="nav-link-hover-bg" />
+                    <button onClick={() => { closeMenu(); onLogout?.(); }} className="nav-link w-inline-block cursor-pointer" style={{ background: "none", border: "none", textAlign: "left", width: "100%" }}>
+                      <p className="nav-link-text" style={{ color: "rgba(245,242,238,0.5)" }}>Logout</p>
+                    </button>
+                  </li>
+                )}
                 <li className="menu-list-item" data-shape="5" style={{ display: "none" }}>
                   <div className="nav-link-hover-bg" />
                   <a href="#" className="nav-link w-inline-block">
@@ -269,6 +293,7 @@ export default function KineticNavigation() {
           </nav>
         </div>
       </section>
+      <LoginModal isOpen={isLoginOpen} onClose={() => setIsLoginOpen(false)} />
     </div>
   );
 }

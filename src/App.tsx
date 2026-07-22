@@ -14,6 +14,8 @@ import { Footer } from "@/components/ui/modem-animated-footer";
 import ScrollFloat from "@/components/ui/ScrollFloat";
 import { Testimonial } from "@/components/ui/design-testimonial";
 import Ferrofluid from "@/components/ui/ferrofluid";
+import { supabase } from "@/utils/supabase";
+import { AdminDashboard } from "@/components/ui/admin-dashboard";
 
 const categories = [
   "All",
@@ -1378,6 +1380,23 @@ function OvalReveal({ href }: { href: string }) {
 
 export default function App() {
   const [showSplash, setShowSplash] = useState(true);
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [showAdmin, setShowAdmin] = useState(false);
+
+  useEffect(() => {
+    supabase.auth.getSession().then(({ data }) => {
+      if (data.session) setIsLoggedIn(true);
+    });
+    const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
+      setIsLoggedIn(!!session);
+    });
+    return () => listener?.subscription.unsubscribe();
+  }, []);
+
+  const handleLogout = async () => {
+    await supabase.auth.signOut();
+    setShowAdmin(false);
+  };
 
   useEffect(() => {
     const returning = sessionStorage.getItem("returnFromProjects");
@@ -1397,7 +1416,13 @@ export default function App() {
         {showSplash && <SplashScreen />}
       </AnimatePresence>
 
-      <KineticNavigation />
+      <KineticNavigation
+        isLoggedIn={isLoggedIn}
+        onOpenDashboard={() => setShowAdmin(true)}
+        onLogout={handleLogout}
+      />
+
+      <AdminDashboard isOpen={showAdmin} onClose={() => setShowAdmin(false)} onLogout={handleLogout} />
 
       <main>
         <HeroSection />
