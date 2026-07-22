@@ -42,9 +42,9 @@ const ScrollFloat = ({
         {
           willChange: 'opacity, transform',
           opacity: 0,
-          yPercent: 120,
-          scaleY: 2.3,
-          scaleX: 0.7,
+          yPercent: 80,
+          scaleY: 1.8,
+          scaleX: 0.8,
           transformOrigin: '50% 0%'
         },
         {
@@ -58,9 +58,10 @@ const ScrollFloat = ({
           scrollTrigger: {
             trigger: el,
             scroller,
-            start: scrollStart,
-            end: scrollEnd,
-            scrub: true
+            start: 'top bottom-=10%',
+            end: 'top center',
+            scrub: false,
+            toggleActions: 'play none none reverse'
           }
         }
       );

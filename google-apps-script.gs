@@ -1,5 +1,5 @@
 /**
- * Google Apps Script - Contact Form Handler for Rozel Ramos Portfolio
+ * Google Apps Script - Contact Form Handler for Jedidiuh Ibanez Portfolio
  *
  * SETUP INSTRUCTIONS:
  * 1. Go to https://script.google.com
@@ -14,7 +14,7 @@
  */
 
 // ============ CONFIGURATION ============
-const RECIPIENT_EMAIL = "rozelramos17@gmail.com";
+const RECIPIENT_EMAIL = "jedidiuhibanez@gmail.com";
 const SHEET_ID = "1rfiFnvyv0nHXIifm48MRxngl7wjW9UGYnSio1qoM1uo";
 const SHEET_NAME = "Contact Submissions";
 // =======================================
@@ -205,7 +205,7 @@ function sendAutoReply(data) {
               <!-- Header -->
               <tr>
                 <td style="background: linear-gradient(135deg, #1c1a17 0%, #171614 100%); padding: 50px 40px; border-radius: 8px 8px 0 0; border-bottom: 1px solid rgba(167,136,115,0.2);">
-                  <p style="margin: 0; font-size: 11px; text-transform: uppercase; letter-spacing: 0.4em; color: rgba(167,136,115,0.6);">Rozel Ramos</p>
+                  <p style="margin: 0; font-size: 11px; text-transform: uppercase; letter-spacing: 0.4em; color: rgba(167,136,115,0.6);">Jedidiuh Ibanez</p>
                   <h1 style="margin: 12px 0 0; font-size: 28px; font-weight: 300; color: #F5F2EE; letter-spacing: -0.02em; line-height: 1.3;">
                     Thank you, <span style="color: #A78873;">${firstName}</span>
                   </h1>
@@ -240,7 +240,7 @@ function sendAutoReply(data) {
                         <table role="presentation" cellspacing="0" cellpadding="0" border="0">
                           <tr>
                             <td style="background: #A78873; border-radius: 2px;">
-                              <a href="https://calendly.com/rozelramos17/30min" target="_blank" style="display: inline-block; padding: 14px 32px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.15em; color: #171614; text-decoration: none;">Schedule a Discovery Call</a>
+                              <a href="https://calendly.com/jhiyo/30min" target="_blank" style="display: inline-block; padding: 14px 32px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.15em; color: #171614; text-decoration: none;">Schedule a Discovery Call</a>
                             </td>
                           </tr>
                         </table>
@@ -262,8 +262,8 @@ function sendAutoReply(data) {
                     <tr>
                       <td>
                         <p style="margin: 0; font-size: 13px; color: rgba(245,242,238,0.35);">Best regards</p>
-                        <p style="margin: 12px 0 0; font-size: 15px; font-weight: 600; color: #F5F2EE;">Rozel O. Ramos</p>
-                        <p style="margin: 4px 0 0; font-size: 12px; color: #A78873; letter-spacing: 0.05em;">Digital Systems Architect</p>
+                        <p style="margin: 12px 0 0; font-size: 15px; font-weight: 600; color: #F5F2EE;">Jedidiuh Ibanez</p>
+                        <p style="margin: 4px 0 0; font-size: 12px; color: #A78873; letter-spacing: 0.05em;">General Virtual Assistant</p>
                       </td>
                     </tr>
                   </table>
@@ -274,9 +274,9 @@ function sendAutoReply(data) {
               <tr>
                 <td style="background: #0f0e0c; padding: 30px 40px; border-radius: 0 0 8px 8px; border-top: 1px solid rgba(245,242,238,0.04);">
                   <p style="margin: 0; font-size: 11px; color: rgba(245,242,238,0.2); text-align: center;">
-                    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=rozelramos17@gmail.com" style="color: rgba(167,136,115,0.5); text-decoration: none;">rozelramos17@gmail.com</a>
+                    <span style="color: rgba(167,136,115,0.5);">jedidiuhibanez@gmail.com</span>
                     <span style="margin: 0 8px; color: rgba(245,242,238,0.1);">|</span>
-                    <a href="tel:+639166219195" style="color: rgba(167,136,115,0.5); text-decoration: none;">+63 916 621 9195</a>
+                    <a href="tel:+639985962001" style="color: rgba(167,136,115,0.5); text-decoration: none;">09985962001</a>
                   </p>
                   <p style="margin: 12px 0 0; font-size: 10px; color: rgba(245,242,238,0.15); text-align: center;">
                     This is an automated reply. For anything else, feel free to email me directly.
@@ -292,9 +292,9 @@ function sendAutoReply(data) {
     </html>
   `;
 
-  GmailApp.sendEmail(data.email, subject, "Hi " + firstName + ",\n\nThank you for reaching out! I've received your message and will get back to you within 24 hours.\n\nBest regards,\nRozel O. Ramos\nDigital Systems Architect\nrozelramos17@gmail.com | +63 916 621 9195", {
+  GmailApp.sendEmail(data.email, subject, "Hi " + firstName + ",\n\nThank you for reaching out! I've received your message and will get back to you within 24 hours.\n\nBest regards,\nJedidiuh Ibanez\nGeneral Virtual Assistant\njedidiuhibanez@gmail.com | 09985962001", {
     htmlBody: htmlBody,
-    name: "Rozel Ramos"
+    name: "Jedidiuh Ibanez"
   });
 }
 

@@ -9,7 +9,6 @@ if (typeof window !== "undefined") {
 const navLinks = [
   { label: "Home", href: "#home", shape: "1" },
   { label: "About", href: "#about", shape: "5" },
-  { label: "Projects", href: "#projects", shape: "2" },
   { label: "Experience", href: "#experience", shape: "3" },
   { label: "Contact", href: "#contact", shape: "4" },
 ];
@@ -150,8 +149,8 @@ export default function KineticNavigation() {
           <div className="container is--full">
             <nav className="nav-row">
               <a href="#home" aria-label="home" className="nav-logo-row w-inline-block">
-                <span>ROZEL O. RAMOS</span>
-                <span className="logo-sub">Digital Systems Architect</span>
+                <span>JEDIDIUH IBANEZ</span>
+                <span className="logo-sub">General Virtual Assistant</span>
               </a>
 
               <div className="nav-row__right">
@@ -253,7 +252,7 @@ export default function KineticNavigation() {
               </ul>
               <div className="mt-12">
                 <a
-                  href="https://calendly.com/rozelramos17/30min"
+                  href="https://calendly.com/jhiyo/30min"
                   target="_blank"
                   rel="noopener noreferrer"
                   data-menu-fade="true"

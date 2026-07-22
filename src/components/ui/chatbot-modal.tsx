@@ -9,7 +9,7 @@ interface Message {
 }
 
 const quickReplies = [
-  "Who is Rozel?",
+  "Who is Jedidiuh?",
   "What services do you offer?",
   "What projects have you worked on?",
   "How can I contact you?",
@@ -17,14 +17,14 @@ const quickReplies = [
 
 const knowledgeBase: { keywords: string[]; response: string }[] = [
   {
-    keywords: ["who", "roz el", "rozel", "about", "background", "tell me about yourself"],
+    keywords: ["who", "jedidiuh", "ibanez", "about", "background", "tell me about yourself"],
     response:
-      "Rozel O. Ramos is a **Digital Systems Architect** who helps businesses streamline operations, automate workflows, and build scalable digital infrastructure. He specializes in connecting people, processes, and technology to create systems that support sustainable growth. His work spans CRM automation, workflow design, website development, and operational strategy.",
+      "Jedidiuh Ibanez is a **General Virtual Assistant** who provides reliable administrative support to help businesses stay organized and efficient. He specializes in document management, data entry, email and calendar management, and day-to-day administrative tasks that keep operations running smoothly.",
   },
   {
     keywords: ["do", "service", "offer", "solution", "provide", "help with"],
     response:
-      "I offer four core solution areas:\n\n**1. Digital Presence Systems** — Business websites, landing pages, and conversion optimization.\n**2. Automation Systems** — CRM automation, workflow automation, lead routing, and API integrations.\n**3. Growth Systems** — Lead generation, customer journey design, content support, and social media operations.\n**4. Operations Support** — Virtual assistance, administrative systems, CRM management, and data organization.",
+      "I offer the following services:\n\n📋 **Administrative Support** — Document preparation, data entry, file organization, email management, and calendar scheduling.\n💻 **Virtual Assistance** — General administrative tasks, online research, client communication, and daily operations support.\n📄 **Document & Records Management** — Organizing, updating, and maintaining digital and physical records.\n📧 **Email & Calendar Management** — Inbox management, scheduling appointments, and coordinating meetings.\n🌐 **Web Development** — Building modern, responsive websites and portfolio solutions.",
   },
   {
     keywords: ["project", "portfolio", "built", "work", "case study", "client"],
@@ -34,47 +34,47 @@ const knowledgeBase: { keywords: string[]; response: string }[] = [
   {
     keywords: ["contact", "email", "phone", "reach", "message", "hire", "connect"],
     response:
-      "You can reach Rozel through:\n\n📧 **Email:** rozelramos17@gmail.com\n📞 **Phone:** +63 916 621 9195\n📍 **Location:** Lopez, Quezon, Philippines\n\nYou can also book a discovery call via Calendly or send a message through the contact form on this site!",
+      "You can reach Jedidiuh through:\n\n📧 **Email:** jedidiuhibanez@outlook.com / jedidiuhibanez@gmail.com / Jedidiuh.ibanez@icloud.com\n📞 **Phone:** 09985962001\n\nYou can also book a discovery call via Calendly or send a message through the contact form on this site!",
   },
   {
     keywords: ["experience", "background", "work history", "career", "past", "previous"],
     response:
-      "Rozel's professional journey:\n\n💼 **Freelance Web & Mobile Developer** (2025 – Present)\nSolving operational problems through digital tools, websites, automations, and structured customer workflows.\n\n💬 **Online Chat Support / Sales Chatter** (2025 – 2026)\nBuilt customer experience discipline through live conversations, sales support, and response systems.\n\n📋 **ID Processing Staff / Admission Assistant Officer** (2022 – 2023)\nDeveloped systems thinking through administrative operations, documentation, and process accuracy.",
+      "Jedidiuh's professional journey:\n\n💼 **Freelance Web & Mobile Developer** (2025 – Present)\nBuilding websites and digital tools to support client operations and online presence.\n\n💬 **Online Chat Support / Sales Chatter** (2025 – 2026)\nDelivered customer support and sales assistance through live conversations and response systems.\n\n📋 **ID Processing Staff / Admission Assistant Officer** (2022 – 2023)\nHandled administrative operations, document processing, records management, and admission support.",
   },
   {
     keywords: ["process", "how work", "approach", "methodology", "how it works", "step"],
     response:
-      "Here's the process Rozel follows:\n\n**1. Discovery** — Understand goals, current workflows, tools, bottlenecks, and priorities.\n**2. Strategy** — Define the operating model, system architecture, and implementation roadmap.\n**3. Implementation** — Build the website, automations, CRM flows, integrations, and foundations.\n**4. Optimization** — Improve speed, reliability, conversion flow, usability, and handoff points.\n**5. Growth** — Use insights and system maturity to support scale, consistency, and improvement.",
+      "Here's how Jedidiuh works:\n\n**1. Discovery** — Understand your needs, current workflow, and what support you're looking for.\n**2. Planning** — Outline the tasks, tools, and schedule to get things done efficiently.\n**3. Execution** — Handle the administrative work, documentation, and day-to-day tasks.\n**4. Coordination** — Keep you updated, adjust priorities, and ensure smooth operations.\n**5. Support** — Provide consistent, reliable assistance as your needs grow and change.",
   },
   {
     keywords: ["automation", "workflow", "crm", "integrate", "api", "system"],
     response:
-      "Rozel specializes in automation across several areas:\n\n• **CRM Automation** — Pipeline management, lead routing, contact tracking, and follow-up sequences.\n• **Workflow Automation** — Task triggers, approval flows, notification logic, and process automation.\n• **Lead Management** — Capture, qualify, route, onboard, and follow up with automated sequences.\n• **Customer Onboarding** — Structured intake with task triggers, asset collection, and progress tracking.\n• **Email Automation** — Sequences, templates, triggers, and performance tracking.\n• **API Integrations** — Connecting tools, syncing data, and building unified operational systems.",
+      "Jedidiuh provides general administrative support including:\n\n📁 **Document Management** — Organizing, updating, and maintaining files and records.\n📧 **Email Management** — Sorting, responding, and keeping your inbox organized.\n📅 **Calendar Management** — Scheduling appointments, meetings, and coordinating schedules.\n📊 **Data Entry** — Accurate and efficient data processing and database management.\n🔍 **Online Research** — Gathering information, compiling reports, and summarizing findings.\n✍️ **Document Preparation** — Creating, formatting, and proofreading documents and reports.",
   },
   {
     keywords: ["help", "pain", "problem", "struggle", "challenge", "difficulty", "can you"],
     response:
-      "Rozel helps businesses that face challenges like:\n\n• Manual processes consuming time that should be spent on growth.\n• Operational bottlenecks slowing fulfillment, communication, and delivery.\n• Customer journey gaps creating friction before and after conversion.\n• Growth challenges caused by disconnected tools, teams, and data.\n\nIf any of these sound familiar, he'd be happy to discuss how digital systems can help!",
+      "Jedidiuh helps businesses and professionals who need:\n\n• Reliable support for day-to-day administrative tasks.\n• Help managing emails, schedules, and documents.\n• Organized systems for data entry and record keeping.\n• Extra bandwidth to focus on core business activities.\n\nIf any of these sound like you, he'd be happy to discuss how he can help!",
   },
   {
     keywords: ["price", "cost", "rate", "pricing", "budget", "fee", "expensive", "cheap"],
     response:
-      "Rozel approaches each engagement based on the specific business challenge. Pricing depends on scope, complexity, and timeline. The best way to get a clear picture is to hop on a discovery call to discuss your needs. You can book one through the Calendly link on this site!",
+      "Jedidiuh offers flexible virtual assistance packages based on your needs. Pricing depends on the scope of work, hours required, and tasks involved. The best way to get a clear picture is to reach out and discuss what you need!",
   },
   {
     keywords: ["skill", "technology", "tech", "stack", "tool", "platform", "software"],
     response:
-      "Rozel works with a wide range of tools and technologies including CRM platforms, workflow automation tools, API integration platforms, web development frameworks, and business software. He selects the right stack based on the specific business problem rather than forcing a one-size-fits-all solution.",
+      "Jedidiuh is proficient in a variety of tools including Google Workspace, Microsoft Office, email platforms, calendar tools, document management systems, data entry software, and web development technologies. He adapts to the tools and workflows you already use.",
   },
   {
     keywords: ["testimonial", "review", "feedback", "client say", "result", "outcome"],
     response:
-      "Here's what clients have said:\n\n> \"Rozel helped us replace repetitive manual updates with a cleaner workflow. Our team now knows exactly where each lead stands.\"\n> — Operations Lead, Consulting Business\n\n> \"The biggest difference was efficiency. We saved hours every week and created a smoother customer onboarding experience.\"\n> — Founder, Service Brand\n\n> \"He approached our website and CRM as one business system, not separate tasks. That changed how we manage growth.\"\n> — Managing Partner, Boutique Agency",
+      "Here's what clients have said:\n\n        > \"Jedidiuh helped us organize our files and streamline our daily administrative tasks. Our team can now focus on what really matters.\"\n> — Operations Lead\n\n> \"Having a reliable virtual assistant has been a game changer. Emails are handled, schedules are managed, and everything runs smoothly.\"\n> — Business Owner\n\n> \"He took over our data entry and document management, and the difference in productivity was immediate.\"\n> — Managing Partner",
   },
   {
     keywords: ["welcome", "hello", "hi", "hey", "good morning", "good afternoon", "good evening"],
     response:
-      "👋 Welcome! I'm Rozel's AI assistant. Feel free to ask me anything about his work, skills, projects, or how he can help your business. Here are some things you can ask:\n\n• Who is Rozel?\n• What services do you offer?\n• What projects have you worked on?\n• How can I contact Rozel?",
+      "👋 Welcome! I'm Jedidiuh's AI assistant. Feel free to ask me anything about his work, skills, projects, or how he can help your business. Here are some things you can ask:\n\n• Who is Jedidiuh?\n• What services do you offer?\n• What projects have you worked on?\n• How can I contact Jedidiuh?",
   },
 ];
 
@@ -89,10 +89,10 @@ function findResponse(input: string): string {
 
   // Fallback — check for common question words that don't match anything
   if (lower.includes("what") || lower.includes("how") || lower.includes("why") || lower.includes("when") || lower.includes("where")) {
-    return "That's a great question! I don't have a specific answer for it yet, but I can tell you about Rozel's services, projects, experience, or how to get in touch. What would you like to know?";
+    return "That's a great question! I don't have a specific answer for it yet, but I can tell you about Jedidiuh's services, projects, experience, or how to get in touch. What would you like to know?";
   }
 
-  return "Thanks for your message! I'm not sure I understand fully, but here are some things I can help with:\n\n• Who is Rozel?\n• What services does he offer?\n• What projects has he worked on?\n• How can you contact him?\n\nFeel free to ask any of these!";
+  return "Thanks for your message! I'm not sure I understand fully, but here are some things I can help with:\n\n• Who is Jedidiuh?\n• What services does he offer?\n• What projects has he worked on?\n• How can you contact him?\n\nFeel free to ask any of these!";
 }
 
 function generateId() {
@@ -175,7 +175,7 @@ export function ChatbotModal() {
     {
       id: "welcome",
       role: "bot",
-      text: "👋 Welcome! I'm Rozel's AI assistant. Ask me anything about his work, skills, or experience — or tap a quick question below!",
+      text: "👋 Welcome! I'm Jedidiuh's AI assistant. Ask me anything about his work, skills, or experience — or tap a quick question below!",
     },
   ]);
   const [input, setInput] = useState("");
@@ -281,7 +281,7 @@ export function ChatbotModal() {
                   </div>
                   <div>
                     <p className="text-sm font-medium text-[#F5F2EE]">AI Assistant</p>
-                    <p className="text-xs text-[rgba(245,242,238,0.45)]">Ask about Rozel's work</p>
+                    <p className="text-xs text-[rgba(245,242,238,0.45)]">Ask about Jedidiuh's work</p>
                   </div>
                 </div>
                 <button

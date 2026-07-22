@@ -1,9 +1,8 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import ClickSpark from "@/components/ui/click-spark";
 import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
 import { ArrowUpRight, ArrowUp, X, Mail, Phone, MapPin, Send, CheckCircle, AlertCircle } from "lucide-react";
 import KineticNavigation from "@/components/ui/kinetic-navigation";
-import TargetCursor from "@/components/ui/target-cursor";
-import { HeroParallax } from "@/components/ui/hero-parallax";
 import { ChatbotModal } from "@/components/ui/chatbot-modal";
 import { TextReveal } from "@/components/ui/cascade-text";
 import { WaveText } from "@/components/ui/wave-text";
@@ -11,10 +10,10 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { FloatingPaths } from "@/components/ui/background-paths";
 import BorderGlow from "@/components/ui/border-glow";
-import TubesCursor from "@/components/ui/tubes-cursor";
 import { Footer } from "@/components/ui/modem-animated-footer";
 import ScrollFloat from "@/components/ui/ScrollFloat";
 import { Testimonial } from "@/components/ui/design-testimonial";
+import Ferrofluid from "@/components/ui/ferrofluid";
 
 const categories = [
   "All",
@@ -580,52 +579,75 @@ const projects = [
 
 const experience = [
   {
-    role: "Freelance Web & Mobile Developer",
-    dates: "2024 - Present",
-    focus:
-      "Solving operational problems through digital tools, websites, automations, and structured customer workflows.",
+    role: "Customer Service Representative — Arvato Bertelsmann / Majorel, Alabang",
+    dates: "Feb 2019 - Apr 2019",
+    focus: [
+      "Resolved customer inquiries promptly to maintain high satisfaction and ensure clear communication throughout the support process.",
+      "Processed product returns and exchanges accurately to uphold inventory integrity and streamline operational workflow.",
+      "Collaborated with cross-functional teams to address service issues, improving resolution speed and customer retention.",
+      "Documented customer interactions precisely to support quality assurance and facilitate continuous service improvements.",
+      "Identified and escalated complex concerns to appropriate departments, reducing resolution time and enhancing customer trust.",
+    ],
   },
   {
-    role: "Online Chat Support / Sales Chatter",
-    dates: "2025 - 2026",
-    focus:
-      "Built customer experience discipline through live conversations, sales support, response systems, and conversion awareness.",
+    role: "Customer Service Representative — Alorica by the Bay, Pasay City",
+    dates: "Apr 2019 - Jun 2019",
+    focus: [
+      "Handled customer inquiries and resolved issues promptly, ensuring high levels of satisfaction and improved customer retention.",
+      "Processed orders and returns accurately, maintaining data integrity and reducing processing errors.",
+      "Collaborated with internal teams to address complex customer concerns, enhancing communication and resolution efficiency.",
+      "Maintained compliance with company policies and regulatory standards to secure operational consistency and customer trust.",
+      "Optimized call flow by prioritizing requests effectively, resulting in decreased wait times and increased throughput.",
+    ],
   },
   {
-    role: "ID Processing Staff / Admission Assistant Officer",
-    dates: "2022 - 2023",
-    focus:
-      "Developed systems thinking through administrative operations, documentation, data handling, and process accuracy.",
+    role: "Seller Driver Support — Amazon Manila (MNL12), Pasay City",
+    dates: "Jul 2019 - Feb 2020",
+    focus: [
+      "Processed delivery issues to ensure timely resolution and maintain consistent service quality for sellers and customers.",
+      "Monitored safety compliance during delivery operations to uphold regulatory standards and reduce incident risks.",
+      "Facilitated communication between drivers and support teams to improve information flow and minimize delays.",
+      "Analyzed delivery data to identify patterns and recommend operational adjustments that enhance route efficiency.",
+      "Coordinated with cross-functional teams to implement process improvements that increase driver productivity and customer satisfaction.",
+    ],
+  },
+  {
+    role: "Disability Nurse Clinician Band Level A-1 — EXL Philippines, Pasay City",
+    dates: "Feb 2020 - Feb 2023",
+    focus: [
+      "Conducted assessments of disability claims to ensure accurate determination of eligibility and compliance with regulatory standards.",
+      "Collaborated with multidisciplinary teams to develop individualized care plans that optimize patient outcomes and service delivery.",
+      "Monitored patient progress and adjusted nursing interventions to maintain safety and improve rehabilitation effectiveness.",
+      "Reviewed clinical documentation to uphold quality assurance and support audit readiness within disability case management.",
+      "Facilitated communication between healthcare providers and stakeholders to enhance coordination and streamline claim resolution.",
+    ],
+  },
+  {
+    role: "Technical Telecommunications Support (Associate Coach) — iQor Philippines (RMS Collect), Dasmariñas",
+    dates: "Mar 2023 - Oct 2025",
+    focus: [
+      "Resolved complex telecommunications issues promptly to improve system uptime and enhance overall customer satisfaction.",
+      "Monitored network performance metrics to ensure compliance with quality standards and maintain reliable service delivery.",
+      "Collaborated with cross-functional teams to align troubleshooting procedures with operational goals and reduce incident recurrence.",
+      "Developed training materials to boost team proficiency and accelerate resolution times in technical support scenarios.",
+      "Coordinated technical training sessions to enhance associate skill sets, resulting in increased accuracy and consistency in telecommunications support tasks.",
+      "Facilitated knowledge sharing sessions that improved associate problem-solving capabilities, leading to more consistent adherence to technical protocols and reduced errors.",
+      "Enhanced troubleshooting documentation accuracy, enabling faster knowledge transfer and increasing overall process reliability within the telecommunications support team.",
+    ],
+  },
+  {
+    role: "Technical Support Expert (Tech Coach) — Asurion, Nuvali, Santa Rosa, Laguna",
+    dates: "Oct 2025 - Mar 2026",
+    focus: [
+      "Coordinated technical training sessions to enhance team proficiency and improve resolution accuracy during customer support interactions.",
+      "Developed troubleshooting frameworks that streamlined issue diagnosis, reducing average time-to-resolution for complex technical problems.",
+      "Monitored adherence to quality standards, ensuring compliance with company policies and improving overall customer satisfaction.",
+      "Collaborated with cross-functional teams to implement feedback-driven improvements, increasing support process efficiency and reliability.",
+      "Analyzed recurring technical issues to identify root causes, enabling proactive solutions that minimized system downtime.",
+    ],
   },
 ];
 
-const heroProducts = [
-  { title: "181 Lounge", link: "https://www.181lounge.com/", thumbnail: "/images/181.png" },
-  { title: "Eyir Clinic", link: "https://eyirclinicwebsite.netlify.app/", thumbnail: "/images/eyir1.png" },
-  { title: "Duyanan Restaurant", link: "https://duyananrestaurant.netlify.app/", thumbnail: "/images/duyan1.png" },
-  { title: "Kainan sa Garahe", link: "https://kainansagaraherestu.netlify.app/", thumbnail: "/images/ksg.png" },
-  { title: "Manong Gadget Store", link: "https://manonggadgetstore.netlify.app/", thumbnail: "/images/manong.png" },
-  { title: "Jlad Samgyup", link: "https://jladsamgyup.netlify.app/", thumbnail: "/images/jlad.png" },
-  { title: "Louise", link: "https://louisefreedomportfolio.netlify.app/", thumbnail: "/images/louise.png" },
-  { title: "Jenefer", link: "https://jeneferuson.netlify.app/", thumbnail: "/images/jen1.png" },
-  { title: "Jas", link: "https://jassportfoliova.netlify.app/", thumbnail: "/images/jas.png" },
-  { title: "Aries America", link: "https://ariesamericaportfolio.netlify.app/", thumbnail: "/images/ar.png" },
-  { title: "Machrislyn", link: "https://machrislynvillanuevaportfolio.netlify.app/", thumbnail: "/images/ma.png" },
-  { title: "Kai", link: "https://kaizacatedralportfolio.netlify.app/", thumbnail: "/images/kai1.png" },
-  { title: "Cas", link: "https://casporfolio.netlify.app/", thumbnail: "/images/cas.png" },
-  { title: "NJ Bania", link: "https://njbaniasportfolio.netlify.app/", thumbnail: "/images/nj.png" },
-  { title: "Roman Eros", link: "https://romanerosportfolio.netlify.app/", thumbnail: "/images/eros.png" },
-  { title: "Justin Salvador", link: "https://justinsalvadorportfolio.netlify.app/", thumbnail: "/images/jus.png" },
-  { title: "Jake Castro", link: "https://jakecastroportfolio.netlify.app/", thumbnail: "/images/jake.png" },
-  { title: "Javerick Arcenio", link: "https://javerickarcenioportfolio.netlify.app/", thumbnail: "/images/jav.png" },
-  { title: "Monica", link: "https://monicaaa.netlify.app/", thumbnail: "/images/mon1.png" },
-  { title: "Babybella Santos", link: "https://babybellasantosportfolio.netlify.app/", thumbnail: "/images/bab.png" },
-  { title: "Christine Mae", link: "https://christinemaevalenciaportfolio.netlify.app/", thumbnail: "/images/ch.png" },
-  { title: "Chen Prencess", link: "https://chenprencessportfolio.netlify.app/", thumbnail: "/images/chen.png" },
-  { title: "Patrick David", link: "https://patrickdavidrosario.netlify.app/", thumbnail: "/images/pat1.png" },
-  { title: "Vincent Carl", link: "https://vincentcarlmatucabe.netlify.app/", thumbnail: "/images/vin1.png" },
-  { title: "Dana Fashion", link: "https://danafashion.netlify.app/", thumbnail: "/images/da.png" },
-];
 
 const fadeUpVariants = {
   hidden: { opacity: 0, y: 28 },
@@ -672,11 +694,26 @@ function HeroSection() {
   const scale = useTransform(scrollY, [0, 600], [1, 0.95]);
 
   return (
-    <section id="home" className="relative h-[200vh] md:h-[300vh]">
+    <section id="home" className="relative h-screen">
       <div className="absolute inset-0 z-0">
-        <HeroParallax products={heroProducts} />
+        <Ferrofluid
+          colors={['#A78873', '#C4A882', '#8B6B4F']}
+          backgroundColor="#171614"
+          speed={0.3}
+          scale={2}
+          turbulence={0.5}
+          fluidity={0.1}
+          rimWidth={0.15}
+          sharpness={3}
+          shimmer={0.5}
+          glow={1.5}
+          flowDirection="down"
+          opacity={0.5}
+          mouseInteraction={true}
+          mouseStrength={1}
+          mouseRadius={0.3}
+        />
       </div>
-
       <motion.div
         style={{ opacity, scale }}
         className="sticky top-0 h-screen flex flex-col items-end z-10 pointer-events-none pt-32"
@@ -691,19 +728,19 @@ function HeroSection() {
             className="pb-12 lg:pb-24"
           >
             <h1 className="max-w-5xl text-5xl font-semibold leading-[0.94] tracking-[-0.055em] text-[#F5F2EE] md:text-7xl lg:text-8xl">
-              <WaveText text="Building Systems That Help Businesses Scale" />
+              <WaveText text="Efficient Administrative Support for Your Business" />
             </h1>
             <p className="mt-8 max-w-2xl text-lg leading-8 text-[rgba(245,242,238,0.75)] md:text-xl">
-              I design digital infrastructure, automation workflows, and customer-focused
-              systems that streamline operations, reduce manual work, and support sustainable
-              business growth.
+              I provide reliable virtual assistance, administrative support, and
+              organized systems to help businesses stay on top of daily operations
+              and work more efficiently.
             </p>
             <div className="mt-10 flex flex-col gap-4 sm:flex-row pointer-events-auto">
-              <Button href="https://calendly.com/rozelramos17/30min">
+              <Button href="https://calendly.com/jhiyo/30min">
                 Schedule a Discovery Call
               </Button>
               <a
-                href="/pdf/Rozel Ramos CV.pdf"
+                href="/pdf/Jedidiuh Ibanez.pdf"
                 download
                 className="cursor-target group inline-flex items-center justify-center gap-3 border border-[rgba(245,242,238,0.18)] px-6 py-4 text-sm font-medium text-[#F5F2EE] transition duration-300 hover:border-[#A78873] hover:bg-[rgba(167,136,115,0.08)]"
               >
@@ -736,7 +773,7 @@ function HeroSection() {
               >
                 <img
                   src="/images/hero.png"
-                  alt="Rozel O. Ramos, Digital Systems Architect"
+                  alt="Jedidiuh Ibanez, General Virtual Assistant"
                   className="flex-1 min-h-0 w-full h-full object-cover object-center mix-blend-luminosity group-hover:mix-blend-normal transition-all duration-500"
                   loading="eager"
                 />
@@ -744,7 +781,7 @@ function HeroSection() {
             </div>
             <img
               src="/images/hero.png"
-              alt="Rozel O. Ramos, Digital Systems Architect"
+              alt="Jedidiuh Ibanez, General Virtual Assistant"
               className="sm:hidden block w-full h-full object-cover object-center"
               loading="eager"
             />
@@ -755,9 +792,7 @@ function HeroSection() {
         </div>
       </motion.div>
 
-      <div className="absolute bottom-0 left-0 w-full pointer-events-none z-20">
-        <WaveDivider fill="#1c1a17" />
-      </div>
+
     </section>
   );
 }
@@ -778,12 +813,12 @@ function AboutSection() {
       <motion.div
         ref={imageWrapRef}
         style={{ x: imageX }}
-        className="relative w-full md:absolute md:right-0 md:top-0 md:bottom-0 md:w-auto flex items-end justify-center md:justify-end md:opacity-100"
+        className="relative w-full md:absolute md:right-0 md:top-0 md:bottom-0 md:w-auto flex items-center justify-center md:justify-end md:opacity-100 pt-[50px] md:pt-0"
       >
         <img
           src="/images/about.png"
-          alt="Rozel O. Ramos — About"
-          className="h-[50vh] w-full object-cover object-top md:h-auto md:w-auto md:object-contain md:object-bottom md:max-h-[100vh] lg:max-h-[110vh]"
+          alt="Jedidiuh Ibanez — About"
+          className="h-auto max-h-[90vh] w-full object-contain object-center md:h-auto md:w-auto md:object-contain md:object-bottom md:max-h-[100vh] lg:max-h-[110vh]"
           loading="lazy"
         />
       </motion.div>
@@ -798,15 +833,15 @@ function AboutSection() {
             transition={{ duration: 0.6, ease: "easeOut" }}
             className="text-base font-bold uppercase tracking-[2px] text-[#A78873] lg:text-lg"
           >
-            Web Dev
+            About
           </motion.p>
 
           <ScrollFloat
-            animationDuration={1}
-            ease="back.inOut(2)"
-            scrollStart="center bottom+=50%"
-            scrollEnd="bottom bottom-=40%"
-            stagger={0.03}
+            animationDuration={0.5}
+            ease="power2.out"
+            scrollStart="top bottom"
+            scrollEnd="top center"
+            stagger={0.015}
             containerClassName="mt-4 font-[family-name:var(--font-bebas)] text-[clamp(7rem,22vw,20rem)] font-bold uppercase leading-[0.85] text-[#F5F2EE] sm:whitespace-nowrap"
           >
             About Me
@@ -820,7 +855,7 @@ function AboutSection() {
             className="mt-8 max-w-[900px]"
           >
             <p className="text-lg leading-[1.6] text-justify text-[rgba(245,242,238,0.75)] lg:text-xl">
-              Virtual Assistant, Admissions Assistant, and Freelance Web Developer with 2+ years of professional experience supporting administrative operations, admissions services, and digital transformation projects. As a Freelance Web Developer since 2024, has successfully completed numerous client projects, delivering modern, responsive websites and professional portfolio solutions with a strong emphasis on performance, usability, and visual appeal. Proficient in admissions support, document and records management, data entry, email and calendar management, client communication, website development, mobile portfolio creation, and IT support. Combines technical expertise with exceptional organizational and problem-solving skills to consistently deliver efficient workflows, successful project outcomes, and high client satisfaction.
+              I am a dedicated, hardworking professional committed to becoming a reliable, valuable team member. With proven customer service experience, I excel at building strong communication and lasting client relationships. I am adept at handling diverse needs with professionalism, following structured processes while remaining flexible to unique situations. My strengths in communication, problem-solving, and multitasking allow me to enhance client satisfaction and support operational efficiency. Above all, I am driven to contribute to business growth by delivering consistent quality service and fostering customer loyalty.
             </p>
           </motion.div>
         </div>
@@ -829,379 +864,16 @@ function AboutSection() {
   );
 }
 
-function ProjectsSection() {
-  const [activeCategory, setActiveCategory] = useState("All");
-  const [selectedProject, setSelectedProject] = useState<(typeof projects)[number] | null>(null);
-  const [lightboxImg, setLightboxImg] = useState<string | null>(null);
-  const [reveal, setReveal] = useState(false);
-
-  useEffect(() => {
-    const el = document.getElementById("tubes-container");
-    if (el) {
-      el.style.display = selectedProject ? "none" : "";
-    }
-  }, [selectedProject]);
-
-  const handleSeeMore = useCallback(() => {
-    sessionStorage.setItem("returnFromProjects", "true");
-    const params = activeCategory !== "All" ? `?category=${encodeURIComponent(activeCategory)}` : "";
-    window.location.href = `/projects.html${params}`;
-  }, [activeCategory]);
-
-  const filtered =
-    activeCategory === "All"
-      ? projects
-      : projects.filter((p) => p.category === activeCategory);
-  const displayed = filtered.slice(0, 6);
-
-  return (
-    <section id="projects" className="bg-[#1c1a17] py-28">
-      <div className="mx-auto max-w-7xl px-5 lg:px-8">
-        <div className="max-w-2xl">
-          <SectionLabel>Featured projects</SectionLabel>
-          <TextReveal
-            as="h2"
-            text="Selected Work"
-            className="mt-5 text-4xl font-semibold tracking-[-0.045em] text-[#F5F2EE] md:text-6xl"
-            color="#F5F2EE"
-            hoverColor="#A78873"
-          />
-        </div>
-
-        <div
-          className="mt-12 flex gap-3 overflow-x-auto pb-2 scrollbar-hide"
-          style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
-        >
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              onClick={() => setActiveCategory(cat)}
-              className={`cursor-target whitespace-nowrap px-5 py-2 text-sm font-light tracking-[0.05em] transition duration-300 ${
-                activeCategory === cat
-                  ? "text-[#F5F2EE]"
-                  : "text-[rgba(245,242,238,0.3)] hover:text-[rgba(245,242,238,0.6)]"
-              }`}
-            >
-              {cat}
-            </button>
-          ))}
-        </div>
-
-        <div className="mt-10 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-          <AnimatePresence mode="popLayout">
-            {displayed.map((project, i) => (
-              <motion.div
-                key={project.title}
-                layout
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: 16 }}
-                transition={{ duration: 0.4, delay: i * 0.05 }}
-                onClick={() => setSelectedProject(project)}
-                className="cursor-target group cursor-pointer space-y-4"
-              >
-                <div className="overflow-hidden bg-[rgba(245,242,238,0.02)]">
-                  {project.video ? (
-                    <video
-                      src={project.video}
-                      autoPlay
-                      loop
-                      muted
-                      playsInline
-                      preload="auto"
-                      draggable={false}
-                      onContextMenu={(e) => e.preventDefault()}
-                      className="aspect-[4/3] w-full object-cover transition duration-700 group-hover:scale-105"
-                    />
-                  ) : (
-                    <img
-                      src={project.image}
-                      alt={project.title}
-                      draggable={false}
-                      onContextMenu={(e) => e.preventDefault()}
-                      className="aspect-[4/3] w-full object-cover transition duration-700 group-hover:scale-105"
-                    />
-                  )}
-                </div>
-                <div className="space-y-1.5">
-                  <span className="text-[11px] font-light uppercase tracking-[0.25em] text-[rgba(167,136,115,0.6)]">
-                    {project.category}
-                  </span>
-                  <h3 className="text-base font-medium text-[#F5F2EE]">{project.title}</h3>
-                </div>
-              </motion.div>
-            ))}
-          </AnimatePresence>
-        </div>
-
-        {filtered.length > 6 && (
-          <motion.div
-            className="mt-16 text-center"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-          >
-            <a
-              href="/projects.html"
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={(e) => { e.preventDefault(); handleSeeMore(); }}
-              className="cursor-target group relative inline-flex items-center gap-3 overflow-hidden border border-[#A78873]/40 px-8 py-4 text-sm font-medium tracking-[0.06em] text-[#F5F2EE] transition-all duration-500 hover:border-[#A78873] hover:text-[#A78873]"
-            >
-              <span className="absolute inset-0 translate-y-full bg-[#A78873]/10 transition-transform duration-500 group-hover:translate-y-0" />
-              <span className="relative z-10">See More Projects</span>
-              <ArrowUpRight className="relative z-10 h-4 w-4 transition-all duration-500 group-hover:translate-x-1 group-hover:-translate-y-0.5" />
-            </a>
-          </motion.div>
-        )}
-      </div>
-
-      <AnimatePresence>
-        {selectedProject && (
-          <>
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.2 }}
-              className="cursor-target fixed inset-0 z-50 bg-black/80"
-              onClick={() => setSelectedProject(null)}
-            />
-            <motion.div
-              initial={{ opacity: 0, scale: 0.97 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.97 }}
-              transition={{ duration: 0.25, ease: "easeOut" }}
-              className="fixed inset-x-4 top-8 z-50 mx-auto max-w-4xl bg-[#171614] max-h-[90vh] overflow-y-auto"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div
-                className="relative bg-[#0f0e0c] group"
-                onMouseEnter={(e) => (e.currentTarget.querySelector('video')!.controls = true)}
-                onMouseLeave={(e) => (e.currentTarget.querySelector('video')!.controls = false)}
-              >
-                {selectedProject.video ? (
-                  <video
-                    src={selectedProject.video}
-                    autoPlay
-                    loop
-                    muted
-                    playsInline
-                    preload="auto"
-                    controlsList="nodownload"
-                    onContextMenu={(e) => e.preventDefault()}
-                    draggable={false}
-                    className="w-full max-h-[80vh] object-contain bg-black"
-                  />
-                ) : (
-                  <img
-                    src={selectedProject.image}
-                    alt={selectedProject.title}
-                    draggable={false}
-                    onContextMenu={(e) => e.preventDefault()}
-                    className="w-full max-h-[80vh] object-contain bg-black"
-                  />
-                )}
-                <button
-                  onClick={() => setSelectedProject(null)}
-                  className="cursor-target absolute right-4 top-4 flex h-8 w-8 items-center justify-center bg-black/70 text-[rgba(245,242,238,0.6)] transition hover:bg-[#A78873] hover:text-[#171614]"
-                >
-                  <X className="h-4 w-4" />
-                </button>
-              </div>
-
-              <div className="px-5 py-6 sm:px-8 sm:py-8 md:px-12 md:py-10">
-                <div className="flex flex-wrap items-start justify-between gap-6">
-                  <div className="flex-1 min-w-0">
-                    <span className="text-xs font-medium uppercase tracking-[0.2em] text-[#A78873]">
-                      {selectedProject.category}
-                    </span>
-                    <h3 className="mt-2 text-2xl font-semibold text-[#F5F2EE] md:text-3xl">
-                      {selectedProject.title}
-                    </h3>
-                  </div>
-                  <a
-                    href={selectedProject.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="cursor-target shrink-0 inline-flex items-center gap-2 border border-[#A78873] px-5 py-3 text-xs font-medium uppercase tracking-[0.15em] text-[#F5F2EE] transition hover:bg-[#A78873] hover:text-[#171614]"
-                  >
-                    Launch <ArrowUpRight className="h-3 w-3" />
-                  </a>
-                </div>
-
-                <div className="mt-8 grid gap-8 md:grid-cols-[1fr_1.5fr]">
-                  <div className="space-y-6">
-                    <div>
-                      <p className="text-[10px] uppercase tracking-[0.2em] text-[rgba(245,242,238,0.25)]">
-                        Stack
-                      </p>
-                      <div className="mt-2 flex flex-wrap gap-2">
-                        {selectedProject.tags.map((tag) => (
-                          <span
-                            key={tag}
-                            className="inline-block border border-[rgba(167,136,115,0.25)] bg-[rgba(167,136,115,0.08)] px-3 py-1 text-xs font-medium text-[rgba(245,242,238,0.75)]"
-                          >
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                  <div>
-                    <p className="text-[10px] uppercase tracking-[0.2em] text-[rgba(245,242,238,0.25)]">
-                      Overview
-                    </p>
-                    <p className="mt-2 text-sm leading-7 text-[rgba(245,242,238,0.65)]">
-                      {selectedProject.description}
-                    </p>
-                  </div>
-                </div>
-
-                {selectedProject.gallery && selectedProject.gallery.length > 0 && (
-                  <div className="mt-10 border-t border-[rgba(245,242,238,0.08)] pt-8">
-                    <p className="text-xs font-medium uppercase tracking-[0.2em] text-[rgba(245,242,238,0.3)] mb-5">
-                      Gallery ({selectedProject.gallery.length})
-                    </p>
-                    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
-                      {selectedProject.gallery.map((img, idx) => (
-                        <img
-                          key={idx}
-                          src={img}
-                          alt={`${selectedProject.title} ${idx + 1}`}
-                          onClick={() => setLightboxImg(img)}
-                          draggable={false}
-                          onContextMenu={(e) => e.preventDefault()}
-                          className="w-full aspect-[4/3] object-cover bg-[rgba(245,242,238,0.03)] transition duration-300 hover:opacity-90 cursor-pointer"
-                        />
-                      ))}
-                    </div>
-                  </div>
-                )}
-              </div>
-            </motion.div>
-          </>
-        )}
-      </AnimatePresence>
-
-      <AnimatePresence>
-        {lightboxImg && selectedProject?.gallery && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-[100] bg-black/90 flex items-center justify-center p-4 md:p-10"
-            onClick={() => setLightboxImg(null)}
-          >
-            <motion.img
-              key={lightboxImg}
-              initial={{ opacity: 0, scale: 0.92 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.92 }}
-              transition={{ duration: 0.25, ease: "easeOut" }}
-              src={lightboxImg}
-              alt="Gallery image"
-              draggable={false}
-              onContextMenu={(e) => e.preventDefault()}
-              className="max-w-full max-h-full object-contain"
-              onClick={(e) => e.stopPropagation()}
-            />
-
-            <button
-              onClick={(e) => {
-                e.stopPropagation();
-                const g = selectedProject.gallery!;
-                const i = g.indexOf(lightboxImg);
-                setLightboxImg(g[(i - 1 + g.length) % g.length]);
-              }}
-              className="cursor-target absolute left-4 top-1/2 -translate-y-1/2 flex h-14 w-14 items-center justify-center bg-black/80 text-white/90 transition hover:bg-[#A78873] hover:text-[#171614] border border-white/20"
-            >
-              <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" /></svg>
-            </button>
-
-            <button
-              onClick={(e) => {
-                e.stopPropagation();
-                const g = selectedProject.gallery!;
-                const i = g.indexOf(lightboxImg);
-                setLightboxImg(g[(i + 1) % g.length]);
-              }}
-              className="cursor-target absolute right-4 top-1/2 -translate-y-1/2 flex h-14 w-14 items-center justify-center bg-black/80 text-white/90 transition hover:bg-[#A78873] hover:text-[#171614] border border-white/20"
-            >
-              <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" /></svg>
-            </button>
-
-            <button
-              onClick={() => setLightboxImg(null)}
-              className="cursor-target absolute right-4 top-4 flex h-12 w-12 items-center justify-center bg-black/80 text-white/90 transition hover:bg-[#A78873] hover:text-[#171614] border border-white/20"
-            >
-              <X className="h-5 w-5" />
-            </button>
-
-            <span className="absolute bottom-6 left-1/2 -translate-x-1/2 text-sm font-medium tracking-[0.15em] bg-black/60 px-4 py-1.5 text-white/90">
-              {selectedProject.gallery.indexOf(lightboxImg) + 1} / {selectedProject.gallery.length}
-            </span>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      <AnimatePresence>
-        {reveal && <OvalReveal href="/projects.html" />}
-      </AnimatePresence>
-    </section>
-  );
-}
-
-function WaveDivider({
-  fill,
-  baseFill = "#171614",
-}: {
-  fill: string;
-  baseFill?: string;
-}) {
-  return (
-    <div className="relative w-full overflow-hidden leading-[0] -mb-[1px]">
-      <svg
-        className="block w-full h-[60px] sm:h-[80px] md:h-[100px]"
-        viewBox="0 0 1440 120"
-        preserveAspectRatio="none"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        {baseFill !== "transparent" && (
-          <rect width="1440" height="120" fill={baseFill} />
-        )}
-        <motion.path
-          animate={{
-            d: [
-              "M0 50C120 100 240 0 360 50S600 100 720 50 960 0 1080 50 1320 100 1440 50V120H0Z",
-              "M0 40C120 90 240 10 360 40S600 90 720 40 960 10 1080 40 1320 90 1440 40V120H0Z",
-              "M0 60C120 110 240 0 360 60S600 110 720 60 960 0 1080 60 1320 110 1440 60V120H0Z",
-              "M0 50C120 100 240 0 360 50S600 100 720 50 960 0 1080 50 1320 100 1440 50V120H0Z",
-            ],
-          }}
-          transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-          fill={fill}
-        />
-      </svg>
-    </div>
-  );
-}
-
 function ExperienceSection() {
   return (
     <section id="experience" className="relative overflow-hidden w-full py-28">
-      <div id="tubes-container" className="absolute inset-0 z-0 pointer-events-none">
-        <TubesCursor />
-      </div>
 
       <div className="mx-auto grid max-w-7xl gap-14 px-5 lg:grid-cols-[0.7fr_1.3fr] lg:px-8">
         <div className="relative z-10">
           <SectionLabel>Experience</SectionLabel>
           <TextReveal
             as="h2"
-            text="Systems Thinking in Practice"
+            text="Professional Experience"
             className="mt-5 text-4xl font-semibold tracking-[-0.045em] text-[#F5F2EE] md:text-6xl"
             color="#F5F2EE"
             hoverColor="#A78873"
@@ -1214,9 +886,14 @@ function ExperienceSection() {
               <span className="absolute -left-[41px] top-1 h-4 w-4 border border-[#A78873] bg-[#171614]" />
               <p className="text-sm text-[#A78873]">{exp.dates}</p>
               <h3 className="mt-3 text-2xl font-semibold text-[#F5F2EE]">{exp.role}</h3>
-              <p className="mt-4 max-w-2xl leading-8 text-[rgba(245,242,238,0.68)]">
-                {exp.focus}
-              </p>
+              <ul className="mt-4 max-w-2xl space-y-2 text-[rgba(245,242,238,0.68)]">
+                {exp.focus.map((point, i) => (
+                  <li key={i} className="flex gap-3 leading-7">
+                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#A78873]/60" />
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
           ))}
         </div>
@@ -1273,12 +950,15 @@ function ContactSection() {
     setToast(null);
 
     try {
-      await fetch("https://script.google.com/macros/s/AKfycbw3K0Jgfa5O4AWRb9xHbdBuGBwiIfLP-SZa27uRrG2Qf7Uubcid3TnotvOjsbffx-LvsQ/exec", {
-        method: "POST",
-        mode: "no-cors",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, company, projectType, budget, message }),
+      const { error } = await supabase.from("contact_submissions").insert({
+        name,
+        email,
+        company,
+        project_type: projectType,
+        budget,
+        message,
       });
+      if (error) throw error;
       setToast({ message: "Message sent! Check your email for a confirmation.", type: "success" });
       setName("");
       setCompany("");
@@ -1324,8 +1004,8 @@ function ContactSection() {
             hoverColor="#A78873"
           />
           <p className="mt-7 text-lg leading-8 text-[rgba(245,242,238,0.72)]">
-            Let's discuss how digital systems, automation, and process optimization can help
-            your business operate more effectively.
+            Let's discuss how virtual assistance and administrative support can help
+            your business run more smoothly.
           </p>
 
           <div className="border-t border-[rgba(245,242,238,0.08)] pt-10">
@@ -1333,23 +1013,20 @@ function ContactSection() {
               Get in touch
             </p>
             <div className="space-y-5">
-              <a
-                href="https://mail.google.com/mail/?view=cm&fs=1&to=rozelramos17@gmail.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex items-center gap-4 text-[rgba(245,242,238,0.72)] transition hover:text-[#A78873]"
-              >
+              <div className="group flex items-center gap-4 text-[rgba(245,242,238,0.72)]">
                 <div className="flex h-12 w-12 items-center justify-center border border-[rgba(245,242,238,0.1)] bg-[rgba(245,242,238,0.03)] transition group-hover:border-[#A78873]/30 group-hover:bg-[#A78873]/5">
                   <Mail className="h-5 w-5 text-[#A78873]" />
                 </div>
                 <div>
                   <p className="text-xs text-[rgba(245,242,238,0.4)]">Email</p>
-                  <p className="text-sm">rozelramos17@gmail.com</p>
+                  <a href="https://outlook.live.com/mail/0/deeplink/compose?to=jedidiuhibanez@outlook.com" target="_blank" rel="noopener noreferrer" className="block text-sm transition hover:text-[#A78873]">jedidiuhibanez@outlook.com</a>
+                  <a href="https://mail.google.com/mail/?view=cm&fs=1&to=jedidiuhibanez@gmail.com" target="_blank" rel="noopener noreferrer" className="block text-sm transition hover:text-[#A78873]">jedidiuhibanez@gmail.com</a>
+                  <a href="https://mail.google.com/mail/?view=cm&fs=1&to=Jedidiuh.ibanez@icloud.com" target="_blank" rel="noopener noreferrer" className="block text-sm transition hover:text-[#A78873]">Jedidiuh.ibanez@icloud.com</a>
                 </div>
-              </a>
+              </div>
 
               <a
-                href="tel:+639166219195"
+                href="tel:+639985962001"
                 className="group flex items-center gap-4 text-[rgba(245,242,238,0.72)] transition hover:text-[#A78873]"
               >
                 <div className="flex h-12 w-12 items-center justify-center border border-[rgba(245,242,238,0.1)] bg-[rgba(245,242,238,0.03)] transition group-hover:border-[#A78873]/30 group-hover:bg-[#A78873]/5">
@@ -1357,27 +1034,13 @@ function ContactSection() {
                 </div>
                 <div>
                   <p className="text-xs text-[rgba(245,242,238,0.4)]">Phone</p>
-                  <p className="text-sm">+63 916 621 9195</p>
+                  <p className="text-sm">09985962001</p>
                 </div>
               </a>
 
-              <a
-                href="https://www.google.com/maps/search/Lopez,+Quezon,+Philippines"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex items-center gap-4 text-[rgba(245,242,238,0.72)] transition hover:text-[#A78873]"
-              >
-                <div className="flex h-12 w-12 items-center justify-center border border-[rgba(245,242,238,0.1)] bg-[rgba(245,242,238,0.03)] transition group-hover:border-[#A78873]/30 group-hover:bg-[#A78873]/5">
-                  <MapPin className="h-5 w-5 text-[#A78873]" />
-                </div>
-                <div>
-                  <p className="text-xs text-[rgba(245,242,238,0.4)]">Location</p>
-                  <p className="text-sm">Lopez, Quezon, Philippines</p>
-                </div>
-              </a>
 
               <a
-                href="viber://chat?number=%2B639166219195"
+                href="viber://chat?number=%2B639985062001"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group flex items-center gap-4 text-[rgba(245,242,238,0.72)] transition hover:text-[#A78873]"
@@ -1393,12 +1056,12 @@ function ContactSection() {
                 </div>
                 <div>
                   <p className="text-xs text-[rgba(245,242,238,0.4)]">Viber</p>
-                  <p className="text-sm">+63 916 621 9195</p>
+                  <p className="text-sm">+639985062001</p>
                 </div>
               </a>
 
               <a
-                href="https://wa.me/639166219195"
+                href="https://wa.me/639985062001"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group flex items-center gap-4 text-[rgba(245,242,238,0.72)] transition hover:text-[#A78873]"
@@ -1414,7 +1077,7 @@ function ContactSection() {
                 </div>
                 <div>
                   <p className="text-xs text-[rgba(245,242,238,0.4)]">WhatsApp</p>
-                  <p className="text-sm">+63 916 621 9195</p>
+                  <p className="text-sm">+639985062001</p>
                 </div>
               </a>
             </div>
@@ -1422,7 +1085,7 @@ function ContactSection() {
 
           <div className="mt-10 flex gap-4">
             <a
-              href="https://www.linkedin.com/in/urboyrozzz05/"
+              href="https://www.linkedin.com/in/jedidiuh-iba%C3%B1ez-b31013327/"
               target="_blank"
               rel="noopener noreferrer"
               className="cursor-target flex h-11 w-11 items-center justify-center border border-[rgba(245,242,238,0.1)] bg-[rgba(245,242,238,0.03)] text-[rgba(245,242,238,0.6)] transition hover:border-[#A78873]/50 hover:bg-[#A78873]/10 hover:text-[#A78873]"
@@ -1432,7 +1095,7 @@ function ContactSection() {
               </svg>
             </a>
             <a
-              href="https://www.facebook.com/urboyrozzz"
+              href="https://www.facebook.com/Jhiyoooo/"
               target="_blank"
               rel="noopener noreferrer"
               className="cursor-target flex h-11 w-11 items-center justify-center border border-[rgba(245,242,238,0.1)] bg-[rgba(245,242,238,0.03)] text-[rgba(245,242,238,0.6)] transition hover:border-[#A78873]/50 hover:bg-[#A78873]/10 hover:text-[#A78873]"
@@ -1442,20 +1105,20 @@ function ContactSection() {
               </svg>
             </a>
             <a
-              href="https://github.com/Rozzz15"
+              href="https://www.instagram.com/jhiyoooooo/?hl=en"
               target="_blank"
               rel="noopener noreferrer"
               className="cursor-target flex h-11 w-11 items-center justify-center border border-[rgba(245,242,238,0.1)] bg-[rgba(245,242,238,0.03)] text-[rgba(245,242,238,0.6)] transition hover:border-[#A78873]/50 hover:bg-[#A78873]/10 hover:text-[#A78873]"
             >
               <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" />
               </svg>
             </a>
           </div>
 
           <div className="mt-10 flex flex-col gap-4">
             <a
-              href="https://calendly.com/rozelramos17/30min"
+              href="https://calendly.com/jhiyo/30min"
               target="_blank"
               rel="noopener noreferrer"
               className="cursor-target group inline-flex items-center justify-center gap-3 border border-[#A78873] bg-[#A78873] px-6 py-4 text-sm font-medium text-[#171614] transition duration-300 hover:bg-[#F5F2EE] hover:border-[#F5F2EE]"
@@ -1463,13 +1126,7 @@ function ContactSection() {
               Schedule a Discovery Call
               <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
             </a>
-            <a
-              href="#"
-              className="cursor-target group inline-flex items-center justify-center gap-3 border border-[rgba(245,242,238,0.18)] px-6 py-4 text-sm font-medium text-[#F5F2EE] transition duration-300 hover:border-[#A78873] hover:bg-[rgba(167,136,115,0.08)]"
-            >
-              Start a Project
-              <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-            </a>
+
           </div>
         </div>
 
@@ -1647,10 +1304,10 @@ function SplashScreen() {
           transition={{ duration: 0.8, delay: 0.4 }}
         >
           <h1 className="text-3xl font-semibold tracking-[-0.04em] text-[#F5F2EE] md:text-5xl">
-            Rozel O. Ramos
+            Jedidiuh Ibanez
           </h1>
           <p className="mt-3 text-sm uppercase tracking-[0.35em] text-[#A78873]">
-            Digital Systems Architect
+            General Virtual Assistant
           </p>
         </motion.div>
 
@@ -1734,25 +1391,18 @@ export default function App() {
   }, []);
 
   return (
+    <ClickSpark sparkColor="#A78873" sparkSize={10} sparkRadius={15} sparkCount={8} duration={400}>
     <div className="min-h-screen bg-[#171614] text-[#F5F2EE] selection:bg-[#A78873] selection:text-[#171614]">
       <AnimatePresence>
         {showSplash && <SplashScreen />}
       </AnimatePresence>
 
       <KineticNavigation />
-      <TargetCursor
-        targetSelector=".cursor-target"
-        cursorColor="#A78873"
-        hideDefaultCursor={false}
-      />
 
       <main>
         <HeroSection />
         <AboutSection />
-        <ProjectsSection />
-        <WaveDivider fill="#000000" baseFill="#1c1a17" />
         <ExperienceSection />
-        <WaveDivider fill="#1c1a17" baseFill="#000000" />
         <Testimonial />
         <ContactSection />
       </main>
@@ -1761,8 +1411,8 @@ export default function App() {
       <BackToTop />
 
       <Footer
-        brandName="Rozel O. Ramos"
-        brandDescription="Digital Systems Architect helping businesses streamline operations, automate workflows, and build scalable digital infrastructure."
+        brandName="Jedidiuh Ibanez"
+        brandDescription="General Virtual Assistant providing administrative support, document management, data entry, email and calendar management, and reliable virtual assistance services."
         socialLinks={[
           {
             icon: (
@@ -1770,7 +1420,7 @@ export default function App() {
                 <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
               </svg>
             ),
-            href: "https://www.linkedin.com/in/urboyrozzz05/",
+            href: "https://www.linkedin.com/in/jedidiuh-iba%C3%B1ez-b31013327/",
             label: "LinkedIn",
           },
           {
@@ -1779,36 +1429,37 @@ export default function App() {
                 <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
               </svg>
             ),
-            href: "https://www.facebook.com/urboyrozzz",
+            href: "https://www.facebook.com/Jhiyoooo/",
             label: "Facebook",
           },
           {
             icon: (
               <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" />
               </svg>
             ),
-            href: "https://github.com/Rozzz15",
-            label: "GitHub",
+            href: "https://www.instagram.com/jhiyoooooo/?hl=en",
+            label: "Instagram",
           },
+
           {
             icon: <Mail className="w-6 h-6" />,
-            href: "https://mail.google.com/mail/?view=cm&fs=1&to=rozelramos17@gmail.com",
+            href: "https://mail.google.com/mail/?view=cm&fs=1&to=jedidiuhibanez@gmail.com",
             label: "Email",
           },
         ]}
         navLinks={[
-          { label: "Projects", href: "#projects" },
           { label: "Contact", href: "#contact" },
         ]}
         brandIcon={
           <img
-            src="/images/splash.png"
-            alt="Rozel O. Ramos"
+            src="/images/hero.png"
+            alt="Jedidiuh Ibanez"
             className="w-full h-full object-cover rounded-2xl"
           />
         }
       />
     </div>
+    </ClickSpark>
   );
 }
