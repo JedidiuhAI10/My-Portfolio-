@@ -17,6 +17,9 @@ import Ferrofluid from "@/components/ui/ferrofluid";
 import { supabase } from "@/utils/supabase";
 import { AdminDashboard } from "@/components/ui/admin-dashboard";
 
+const SUPABASE_URL = "https://gvruvablasbqakipzjau.supabase.co"
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imd2cnV2YWJsYXNicWFraXB6amF1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQ2OTQ4MDEsImV4cCI6MjEwMDI3MDgwMX0.O-jPNO82_JldLIvikm-RM42tcSddSHYvnNffpPAtiJA"
+
 const categories = [
   "All",
   "Websites",
@@ -1378,7 +1381,7 @@ export default function App() {
   const fetchContent = useCallback(async () => {
     try {
       const [settingsRes, experiencesRes, testimonialsRes, socialLinksRes] = await Promise.all([
-        supabase.from("site_settings").select("*").eq("id", 1).single(),
+        fetch(SUPABASE_URL + '/rest/v1/site_settings?select=*&order=id.desc&limit=1', { headers: { apikey: SUPABASE_ANON_KEY } }).then(function(r) { return r.json(); }).then(function(rows) { return { data: Array.isArray(rows) && rows.length > 0 ? rows[0] : null, error: null }; }),
         supabase.from("experiences").select("*").order("sort_order", { ascending: true }),
         supabase.from("testimonials").select("*").order("sort_order", { ascending: true }),
         supabase.from("social_links").select("*").order("sort_order", { ascending: true }),
@@ -1436,8 +1439,9 @@ export default function App() {
 
       <KineticNavigation
         isLoggedIn={isLoggedIn}
-        onOpenDashboard={() => setShowAdmin(true)}
+        onOpenDashboard={() => setIsAdminOpen(true)}
         onLogout={handleLogout}
+        brandName={siteSettings?.site_name ? siteSettings.site_name.toUpperCase() : "JEDIDIUH IBANEZ"}
       />
 
       <AdminDashboard isOpen={showAdmin} onClose={() => setShowAdmin(false)} onLogout={handleLogout} />

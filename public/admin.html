@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="cache-control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="expires" content="0" />
+  <meta http-equiv="pragma" content="no-cache" />
   <title>Admin &mdash; Jedidiuh Ibanez</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
@@ -190,6 +193,7 @@
     const SUPABASE_URL = 'https://gvruvablasbqakipzjau.supabase.co';
 const STORAGE_BUCKET = 'portfolio-images';
 const anonKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imd2cnV2YWJsYXNicWFraXB6amF1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQ2OTQ4MDEsImV4cCI6MjEwMDI3MDgwMX0.O-jPNO82_JldLIvikm-RM42tcSddSHYvnNffpPAtiJA';
+const serviceRoleKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imd2cnV2YWJsYXNicWFraXB6amF1Iiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc4NDY5NDgwMSwiZXhwIjoyMTAwMjcwODAxfQ.usvaqQqZIxSanulSnyGUmGgM52hq3mhUEdBvbmDcXGs';
 
     let currentTab = 'hero';
     let editingId = null;
@@ -350,7 +354,7 @@ const anonKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsIn
           '<aside class="sidebar">' +
             '<div class="sidebar-brand">' +
               '<h1>JHIYO</h1>' +
-              '<p>Portfolio Manager</p>' +
+              '<p>Portfolio Manager <span id="ver" style="font-weight:400;color:rgba(245,242,238,0.2)">v7</span></p>' +
             '</div>' +
             '<nav class="sidebar-nav">' +
               '<button class="nav-item active" data-tab="hero" onclick="switchTab(\'hero\')">' + iconHome() + '<span>Hero</span></button>' +
@@ -437,6 +441,7 @@ const anonKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsIn
       recovery_question: '',
       recovery_answer: '',
       greeting_message: 'Welcome back!',
+      admin_email: '',
       admin_email: ''
     };
 
@@ -874,10 +879,10 @@ const anonKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsIn
         var d = withDefaults(data);
         var session = getSession();
         var userEmail = session ? session.email || (session.user ? session.user.email : '') : '';
+        var savedEmail = d.admin_email || userEmail;
         var savedQ = d.recovery_question || '';
         var savedA = d.recovery_answer || '';
         var greetingMsg = d.greeting_message || '';
-        var adminEmail = d.admin_email || '';
 
         var qOpts = '';
         for (var i = 0; i < RECOVERY_QUESTIONS.length; i++) {
@@ -887,23 +892,19 @@ const anonKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsIn
         el.innerHTML =
           '<div class="card">' +
             '<div class="card-title">Account</div>' +
-            '<div class="form-group"><label>Email (Username)</label><input id="gen-email" value="' + esc(userEmail) + '" type="email" /></div>' +
+            '<div class="form-group"><label>Email</label><input id="gen-email" value="' + esc(savedEmail) + '" type="text" /></div>' +
             '<div class="form-group"><label>Current Password</label><div class="pw-wrap"><input id="gen-cur-pw" type="password" placeholder="Leave blank to keep current" /><button type="button" class="pw-toggle" onclick="togglePw(this)" tabindex="-1">' + eyeIcon() + '</button></div></div>' +
             '<div class="form-group"><label>New Password</label><div class="pw-wrap"><input id="gen-new-pw" type="password" placeholder="Leave blank to keep current" /><button type="button" class="pw-toggle" onclick="togglePw(this)" tabindex="-1">' + eyeIcon() + '</button></div></div>' +
             '<button class="btn btn-primary" onclick="saveAccount()">Save Account</button>' +
           '</div>' +
-          '<div class="card mt-4">' +
-            '<div class="card-title">Admin Email for Forgot Password</div>' +
-            '<div class="form-group"><label>Email used to verify identity on forgot password</label><input id="gen-admin-email" value="' + esc(adminEmail) + '" type="email" /></div>' +
-            '<button class="btn btn-primary" onclick="saveGeneral()">Save Admin Email</button>' +
-          '</div>' +
+          
           '<div class="card mt-4">' +
             '<div class="card-title">Recovery</div>' +
             '<div class="form-group"><label>Recovery Question</label><select id="gen-recovery-q">' + qOpts + '</select></div>' +
             '<div class="form-group"><label>Answer</label><input id="gen-recovery-a" value="' + esc(savedA) + '" type="text" /></div>' +
             '<button class="btn btn-primary" onclick="saveGeneral()">Save Recovery</button>' +
           '</div>' +
-          '<div class="card mt-4">' +
+'<div class="card mt-4">' +
             '<div class="card-title">Greeting</div>' +
             '<div class="form-group"><label>Message (shown on login)</label><input id="gen-greeting" value="' + esc(greetingMsg) + '" placeholder="Welcome back!" /></div>' +
             '<button class="btn btn-primary" onclick="saveGeneral()">Save Greeting</button>' +
@@ -912,22 +913,70 @@ const anonKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsIn
     }
 
     function saveAccount() {
-      var email = document.getElementById('gen-email').value;
+      var email = document.getElementById('gen-email').value.trim();
       var curPw = document.getElementById('gen-cur-pw').value;
       var newPw = document.getElementById('gen-new-pw').value;
+      if (!email && !newPw) { toast('Nothing to update.', 'error'); return; }
 
-      if (!curPw && email && newPw) { toast('Current password required to make changes.', 'error'); return; }
+      var session = getSession();
+      var currentEmail = session ? session.email || (session.user ? session.user.email : '') : '';
+      var userId = session && session.user ? session.user.id : null;
+      var emailChanged = email && email !== currentEmail;
 
-      var body = {};
-      if (email) body.email = email;
-      if (newPw) body.password = newPw;
+      if (emailChanged && !curPw) { toast('Current password required to change email.', 'error'); return; }
+      if (newPw && !curPw) { toast('Current password required to change password.', 'error'); return; }
 
-      api('/auth/v1/user', { method: 'PUT', body: JSON.stringify(body), headers: { 'Authorization': 'Bearer ' + accessToken } }).then(function() {
-        toast('Account updated!');
-        document.getElementById('gen-cur-pw').value = '';
-        document.getElementById('gen-new-pw').value = '';
+      var updateSupabaseEmail = function() {
+        if (!emailChanged || !userId) { return Promise.resolve(); }
+        return fetch(SUPABASE_URL + '/auth/v1/token?grant_type=password', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'apikey': anonKey },
+          body: JSON.stringify({ email: currentEmail, password: curPw })
+        }).then(function(r) {
+          if (!r.ok) throw new Error('Current password is incorrect.');
+          return r.json();
+        }).then(function() {
+          return fetch(SUPABASE_URL + '/auth/v1/admin/users/' + userId, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json', 'apikey': anonKey, 'Authorization': 'Bearer ' + serviceRoleKey },
+            body: JSON.stringify({ email: email })
+          });
+        }).then(function(r) {
+          if (!r.ok) { return r.text().then(function(t) { throw new Error('Failed to update email: ' + t); }); }
+          var stored = JSON.parse(localStorage.getItem('sb-gvruvablasbqakipzjau-auth-token') || '{}');
+          if (stored && stored.user) { stored.user.email = email; stored.email = email; localStorage.setItem('sb-gvruvablasbqakipzjau-auth-token', JSON.stringify(stored)); }
+          toast('Email updated in account!');
+        });
+      };
+
+      var updateSupabasePassword = function() {
+        if (!newPw) { return Promise.resolve(); }
+        if (!currentEmail) { toast('Could not verify session.', 'error'); return Promise.reject(); }
+        return fetch(SUPABASE_URL + '/auth/v1/token?grant_type=password', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'apikey': anonKey },
+          body: JSON.stringify({ email: currentEmail, password: curPw })
+        }).then(function(r) {
+          if (!r.ok) throw new Error('Current password is incorrect.');
+          return r.json();
+        }).then(function(sessionData) {
+          if (!sessionData.access_token) throw new Error('Current password is incorrect.');
+          return api('/auth/v1/user', { method: 'PUT', body: JSON.stringify({ password: newPw }), headers: { 'Authorization': 'Bearer ' + accessToken } });
+        }).then(function() {
+          toast('Password updated!');
+          document.getElementById('gen-cur-pw').value = '';
+          document.getElementById('gen-new-pw').value = '';
+        });
+      };
+
+      updateSupabasePassword().then(function() {
+        return updateSupabaseEmail();
+      }).then(function() {
+        return upsertSettings({ admin_email: email });
+      }).then(function() {
+        if (!emailChanged) { toast('Settings saved!'); }
       }).catch(function(e) {
-        toast(e.message, 'error');
+        if (e && e.message) toast(e.message, 'error');
       });
     }
 
@@ -935,24 +984,23 @@ const anonKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsIn
       var q = document.getElementById('gen-recovery-q').value;
       var a = document.getElementById('gen-recovery-a').value;
       var greeting = document.getElementById('gen-greeting').value;
-      var adminEmail = document.getElementById('gen-admin-email').value;
-      upsertSettings({ recovery_question: q, recovery_answer: a, greeting_message: greeting, admin_email: adminEmail }).then(function() {
+      upsertSettings({ recovery_question: q, recovery_answer: a, greeting_message: greeting }).then(function() {
         toast('Settings saved!');
       }).catch(function(e) { toast(e.message, 'error'); });
     }
 
     function showGreeting() {
-      if (sessionStorage.getItem('greeting_shown')) return;
       selectSingle('site_settings').then(function(data) {
-        var msg = (data && data.greeting_message) || 'Welcome back!';
-        sessionStorage.setItem('greeting_shown', '1');
+        var h = new Date().getHours();
+        var timeGreeting = h < 12 ? 'Good Morning' : h < 18 ? 'Good Afternoon' : 'Good Evening';
+        var customMsg = (data && data.greeting_message) || '';
         var session = getSession();
         var name = session ? session.email || (session.user ? session.user.email : '') : 'Admin';
         showModal(
-          '<div style="text-align:center;padding:10px 0">' +
-            '<div style="font-size:48px;margin-bottom:12px">👋</div>' +
-            '<h2>' + esc(msg) + '</h2>' +
-            '<p class="sub" style="margin-top:8px">Signed in as <strong>' + esc(name) + '</strong></p>' +
+          '<div style="text-align:center">' +
+            '<p style="font-size:11px;text-transform:uppercase;letter-spacing:0.2em;color:rgba(167,136,115,0.6);margin-bottom:8px">' + esc(timeGreeting) + '</p>' +
+            '<div style="width:32px;height:2px;background:rgba(167,136,115,0.35);margin:0 auto 24px"></div>' +
+            '<h2>' + esc(customMsg || timeGreeting) + '</h2>' +
             '<div class="flex gap-2 mt-6" style="justify-content:center">' +
               '<button class="btn btn-primary" onclick="closeModal()">Got it</button>' +
             '</div>' +

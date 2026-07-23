@@ -18,9 +18,10 @@ interface Props {
   isLoggedIn?: boolean;
   onOpenDashboard?: () => void;
   onLogout?: () => void;
+  brandName?: string;
 }
 
-export default function KineticNavigation({ isLoggedIn, onOpenDashboard, onLogout }: Props) {
+export default function KineticNavigation({ isLoggedIn, onOpenDashboard, onLogout, brandName = "JEDIDIUH IBANEZ" }: Props) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isLoginOpen, setIsLoginOpen] = useState(false);
@@ -157,7 +158,7 @@ export default function KineticNavigation({ isLoggedIn, onOpenDashboard, onLogou
           <div className="container is--full">
             <nav className="nav-row">
               <button onClick={() => isLoggedIn ? onOpenDashboard?.() : setIsLoginOpen(true)} className="nav-logo-row w-inline-block cursor-pointer" style={{ background: "none", border: "none", textAlign: "left" }}>
-                <span>JEDIDIUH IBANEZ</span>
+                <span>{brandName}</span>
                 <span className="logo-sub">{isLoggedIn ? "Admin Dashboard" : "General Virtual Assistant"}</span>
               </button>
 

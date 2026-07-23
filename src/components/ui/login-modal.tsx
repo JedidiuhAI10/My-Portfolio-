@@ -2,6 +2,9 @@ import { useState, useEffect } from "react"
 import { X, ArrowLeft, CheckCircle, Eye, EyeOff } from "lucide-react"
 import { supabase, supabaseAdmin } from "@/utils/supabase"
 
+const SUPABASE_URL = "https://gvruvablasbqakipzjau.supabase.co"
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imd2cnV2YWJsYXNicWFraXB6amF1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQ2OTQ4MDEsImV4cCI6MjEwMDI3MDgwMX0.O-jPNO82_JldLIvikm-RM42tcSddSHYvnNffpPAtiJA"
+
 interface LoginModalProps {
   isOpen: boolean
   onClose: () => void
@@ -50,6 +53,19 @@ export function LoginModal({ isOpen, onClose }: LoginModalProps) {
     setError("")
     setLoading(true)
 
+    const res = await fetch(SUPABASE_URL + '/rest/v1/site_settings?select=admin_email&order=id.desc&limit=1', { headers: { apikey: SUPABASE_ANON_KEY } })
+    const rows = await res.json()
+    const settings = Array.isArray(rows) && rows.length > 0 ? rows[0] : null
+
+    if (settings?.admin_email) {
+      const allowed = settings.admin_email.trim().toLowerCase()
+      if (email.trim().toLowerCase() !== allowed) {
+        setError("This email is not authorized to access the admin panel.")
+        setLoading(false)
+        return
+      }
+    }
+
     const { error } = await supabase.auth.signInWithPassword({ email, password })
     setLoading(false)
 
@@ -65,41 +81,47 @@ export function LoginModal({ isOpen, onClose }: LoginModalProps) {
     setForgotError("")
     setLoading(true)
     try {
+      const res = await fetch(SUPABASE_URL + '/rest/v1/site_settings?select=admin_email,recovery_question,recovery_answer&order=id.desc&limit=1', { headers: { apikey: SUPABASE_ANON_KEY } })
+      const rows = await res.json()
+      const settings = Array.isArray(rows) && rows.length > 0 ? rows[0] : null
+
+      if (!settings || !settings.recovery_question) {
+        setForgotError("No recovery question has been set up. Contact the admin.")
+        setLoading(false)
+        return
+      }
+
       if (!recoveryLoaded) {
-        const { data, error: fetchError } = await supabase
-          .from("site_settings")
-          .select("recovery_question, admin_email")
-          .limit(1)
-          .single()
-        if (fetchError || !data || !data.recovery_question) {
-          setForgotError("No recovery question has been set up. Contact the admin.")
+        if (!forgotEmail.trim()) {
+          setForgotError("Please enter your email.")
           setLoading(false)
           return
         }
-        if (data.admin_email && forgotEmail.trim().toLowerCase() !== data.admin_email.trim().toLowerCase()) {
-          setForgotError("No account found with that email.")
+        if (forgotEmail.trim().toLowerCase() !== settings.admin_email.trim().toLowerCase()) {
+          setForgotError("This email is not registered as the admin account.")
           setLoading(false)
           return
         }
-        setRecoveryQuestion(data.recovery_question)
+        setRecoveryQuestion(settings.recovery_question)
         setRecoveryLoaded(true)
         setLoading(false)
         return
       }
 
-      const { data, error: fetchError } = await supabase
-        .from("site_settings")
-        .select("recovery_answer")
-        .limit(1)
-        .single()
-      if (fetchError) {
-        setForgotError("Failed to verify answer.")
+      const correctAnswer = settings.recovery_answer || ""
+      if (recoveryAnswer.trim().toLowerCase() !== correctAnswer.trim().toLowerCase()) {
+        setForgotError("Incorrect answer. Try again.")
         setLoading(false)
         return
       }
-      const correctAnswer = data?.recovery_answer || ""
-      if (recoveryAnswer.trim().toLowerCase() !== correctAnswer.trim().toLowerCase()) {
-        setForgotError("Incorrect answer. Try again.")
+
+      if (!settings.admin_email) {
+        setForgotError("No admin email is set. Contact the admin.")
+        setLoading(false)
+        return
+      }
+      if (forgotEmail.trim().toLowerCase() !== settings.admin_email.trim().toLowerCase()) {
+        setForgotError("Registered email does not match the admin account.")
         setLoading(false)
         return
       }
@@ -115,8 +137,9 @@ export function LoginModal({ isOpen, onClose }: LoginModalProps) {
         return
       }
 
+      const targetEmail = settings.admin_email.trim()
       const { data: users, error: listError } = await supabaseAdmin.auth.admin.listUsers({
-        filters: { email: forgotEmail }
+        filters: { email: targetEmail }
       })
       if (listError || !users?.users?.length) {
         setForgotError("Could not find user. Try again later.")
@@ -192,7 +215,7 @@ export function LoginModal({ isOpen, onClose }: LoginModalProps) {
                 <h2 className="text-2xl font-semibold text-[#F5F2EE]">Reset Password</h2>
               </div>
               <p className="mt-1 text-sm text-[rgba(245,242,238,0.5)]">
-                {recoveryLoaded ? "Answer the question and set a new password." : "Enter your email to begin."}
+                {recoveryLoaded ? "Answer the question and set a new password." : "Verify your identity to reset your password."}
               </p>
 
               {forgotError && (
@@ -361,7 +384,12 @@ export function LoginModal({ isOpen, onClose }: LoginModalProps) {
 
         <div className="mt-4 text-center">
           <button
-            onClick={() => { setForgotMode(true); setForgotEmail(email); setRecoveryLoaded(false); setShowDone(false); }}
+            onClick={() => {
+              setForgotMode(true);
+              setRecoveryLoaded(false);
+              setShowDone(false);
+              setForgotEmail("");
+            }}
             className="text-xs text-[rgba(245,242,238,0.4)] transition hover:text-[#A78873] hover:underline"
           >
             Forgot password?
