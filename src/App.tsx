@@ -1278,102 +1278,6 @@ function BackToTop() {
   );
 }
 
-const welcomeMessages = [
-  "Tuloy po kayo!",
-  "Please come in",
-  "どうぞお入りください",
-  "Pasukan",
-  "Pase, por favor",
-];
-
-function SplashScreen() {
-  const [index, setIndex] = useState(0);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setIndex((i) => (i + 1) % welcomeMessages.length);
-    }, 600);
-    return () => clearInterval(interval);
-  }, []);
-
-  return (
-    <motion.div
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.6 }}
-      className="fixed inset-0 z-[100] grid place-items-center bg-[#171614]"
-    >
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(116,93,75,0.15),transparent_60%)]" />
-
-      <motion.div
-        initial={{ opacity: 0, scale: 0.95 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.8, ease: "easeOut" }}
-        className="relative text-center px-6"
-      >
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          className="mb-8"
-        >
-          <p className="text-xs uppercase tracking-[0.5em] text-[rgba(245,242,238,0.4)] mb-4">
-            Welcome to my portfolio
-          </p>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.4 }}
-        >
-          <h1 className="text-3xl font-semibold tracking-[-0.04em] text-[#F5F2EE] md:text-5xl">
-            Jedidiuh Ibanez
-          </h1>
-          <p className="mt-3 text-sm uppercase tracking-[0.35em] text-[#A78873]">
-            General Virtual Assistant
-          </p>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 0.8 }}
-          className="mt-10 h-8 overflow-hidden"
-        >
-          <AnimatePresence mode="wait">
-            <motion.p
-              key={index}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              transition={{ duration: 0.3 }}
-              className="text-lg text-[rgba(245,242,238,0.6)] md:text-xl"
-            >
-              {welcomeMessages[index]}
-            </motion.p>
-          </AnimatePresence>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 1 }}
-          className="mt-10 flex justify-center"
-        >
-          <div className="h-px w-32 overflow-hidden bg-[rgba(245,242,238,0.12)]">
-            <motion.div
-              className="h-full bg-gradient-to-r from-transparent via-[#A78873] to-transparent"
-              initial={{ x: "-100%" }}
-              animate={{ x: "100%" }}
-              transition={{ duration: 1.2, repeat: Infinity, ease: "easeInOut" }}
-            />
-          </div>
-        </motion.div>
-      </motion.div>
-    </motion.div>
-  );
-}
-
 function OvalReveal({ href }: { href: string }) {
   useEffect(() => {
     window.location.href = href;
@@ -1400,7 +1304,6 @@ function OvalReveal({ href }: { href: string }) {
 }
 
 export default function App() {
-  const [showSplash, setShowSplash] = useState(true);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [showAdmin, setShowAdmin] = useState(false);
   const [loaded, setLoaded] = useState(false);
@@ -1424,17 +1327,6 @@ export default function App() {
     await supabase.auth.signOut();
     setShowAdmin(false);
   };
-
-  useEffect(() => {
-    const returning = sessionStorage.getItem("returnFromProjects");
-    if (returning) {
-      sessionStorage.removeItem("returnFromProjects");
-      setShowSplash(false);
-      return;
-    }
-    const timer = window.setTimeout(() => setShowSplash(false), 600);
-    return () => window.clearTimeout(timer);
-  }, []);
 
   const getSocialIcon = (platform: string): React.ReactNode => {
     const lower = platform.toLowerCase();
@@ -1541,9 +1433,6 @@ export default function App() {
   return (
     <ClickSpark sparkColor="#A78873" sparkSize={10} sparkRadius={15} sparkCount={8} duration={400}>
     <div className="min-h-screen bg-[#171614] text-[#F5F2EE] selection:bg-[#A78873] selection:text-[#171614]">
-      <AnimatePresence>
-        {showSplash && <SplashScreen />}
-      </AnimatePresence>
 
       <KineticNavigation
         isLoggedIn={isLoggedIn}

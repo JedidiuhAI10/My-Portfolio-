@@ -98,8 +98,17 @@
     }
     .btn-secondary:hover { border-color: #A78873; color: #A78873; }
     .btn-sm { padding: 6px 12px; font-size: 12px; }
+    .btn-full { width: 100%; justify-content: center; }
     .btn-danger { color: rgba(239,68,68,0.7); background: transparent; border: 1px solid transparent; }
     .btn-danger:hover { border-color: rgba(239,68,68,0.25); background: rgba(239,68,68,0.06); color: #ef4444; }
+    .pw-wrap { position: relative; }
+    .pw-wrap input { padding-right: 40px; }
+    .pw-toggle {
+      position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+      background: none; border: none; cursor: pointer; padding: 4px;
+      color: rgba(245,242,238,0.35); transition: color .2s; line-height: 0;
+    }
+    .pw-toggle:hover { color: #A78873; }
 
     /* ── Tabs ── */
     .tab-content { display: none; }
@@ -424,7 +433,11 @@ const anonKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsIn
       calendly_label: 'Schedule a Discovery Call',
       cv_url: '/pdf/Jedidiuh Ibanez.pdf',
       cv_label: 'Download CV',
-      footer_description: 'General Virtual Assistant providing administrative support, document management, data entry, email and calendar management, and reliable virtual assistance services.'
+      footer_description: 'General Virtual Assistant providing administrative support, document management, data entry, email and calendar management, and reliable virtual assistance services.',
+      recovery_question: '',
+      recovery_answer: '',
+      greeting_message: 'Welcome back!',
+      admin_email: ''
     };
 
     function withDefaults(data) {
@@ -832,6 +845,21 @@ const anonKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsIn
       }).catch(function(e) { toast(e.message, 'error'); });
     }
 
+    // ── Password Eye Toggle ──
+    function eyeIcon() {
+      return '<svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/></svg>';
+    }
+    function eyeOffIcon() {
+      return '<svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M3.98 8.223A10.477 10.477 0 0 0 1.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.451 10.451 0 0 1 12 4.5c4.756 0 8.773 3.162 10.065 7.498a10.522 10.522 0 0 1-4.293 5.774M6.228 6.228 3 3m3.228 3.228 3.65 3.65m7.894 7.894L21 21m-3.228-3.228-3.65-3.65m0 0a3 3 0 1 0-4.243-4.243m4.242 4.242L9.88 9.88"/></svg>';
+    }
+    function togglePw(btn) {
+      var wrap = btn.parentElement;
+      var input = wrap.querySelector('input');
+      var isPw = input.type === 'password';
+      input.type = isPw ? 'text' : 'password';
+      btn.innerHTML = isPw ? eyeOffIcon() : eyeIcon();
+    }
+
     // ── General Settings ──
     var RECOVERY_QUESTIONS = [
       'What was the name of your first pet?',
@@ -842,30 +870,45 @@ const anonKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsIn
     ];
 
     function renderGeneral(el) {
-      var session = getSession();
-      var userEmail = session ? session.email || (session.user ? session.user.email : '') : '';
-      var savedQ = localStorage.getItem('recovery_question') || '';
-      var savedA = localStorage.getItem('recovery_answer') || '';
+      selectSingle('site_settings').then(function(data) {
+        var d = withDefaults(data);
+        var session = getSession();
+        var userEmail = session ? session.email || (session.user ? session.user.email : '') : '';
+        var savedQ = d.recovery_question || '';
+        var savedA = d.recovery_answer || '';
+        var greetingMsg = d.greeting_message || '';
+        var adminEmail = d.admin_email || '';
 
-      var qOpts = '';
-      for (var i = 0; i < RECOVERY_QUESTIONS.length; i++) {
-        qOpts += '<option value="' + esc(RECOVERY_QUESTIONS[i]) + '"' + (RECOVERY_QUESTIONS[i] === savedQ ? ' selected' : '') + '>' + esc(RECOVERY_QUESTIONS[i]) + '</option>';
-      }
+        var qOpts = '';
+        for (var i = 0; i < RECOVERY_QUESTIONS.length; i++) {
+          qOpts += '<option value="' + esc(RECOVERY_QUESTIONS[i]) + '"' + (RECOVERY_QUESTIONS[i] === savedQ ? ' selected' : '') + '>' + esc(RECOVERY_QUESTIONS[i]) + '</option>';
+        }
 
-      el.innerHTML =
-        '<div class="card">' +
-          '<div class="card-title">Account</div>' +
-          '<div class="form-group"><label>Email (Username)</label><input id="gen-email" value="' + esc(userEmail) + '" type="email" /></div>' +
-          '<div class="form-group"><label>Current Password</label><input id="gen-cur-pw" type="password" placeholder="Leave blank to keep current" /></div>' +
-          '<div class="form-group"><label>New Password</label><input id="gen-new-pw" type="password" placeholder="Leave blank to keep current" /></div>' +
-          '<button class="btn btn-primary" onclick="saveAccount()">Save Account</button>' +
-        '</div>' +
-        '<div class="card mt-4">' +
-          '<div class="card-title">Recovery</div>' +
-          '<div class="form-group"><label>Recovery Question</label><select id="gen-recovery-q">' + qOpts + '</select></div>' +
-          '<div class="form-group"><label>Answer</label><input id="gen-recovery-a" value="' + esc(savedA) + '" type="text" /></div>' +
-          '<button class="btn btn-primary" onclick="saveRecovery()">Save Recovery</button>' +
-        '</div>';
+        el.innerHTML =
+          '<div class="card">' +
+            '<div class="card-title">Account</div>' +
+            '<div class="form-group"><label>Email (Username)</label><input id="gen-email" value="' + esc(userEmail) + '" type="email" /></div>' +
+            '<div class="form-group"><label>Current Password</label><div class="pw-wrap"><input id="gen-cur-pw" type="password" placeholder="Leave blank to keep current" /><button type="button" class="pw-toggle" onclick="togglePw(this)" tabindex="-1">' + eyeIcon() + '</button></div></div>' +
+            '<div class="form-group"><label>New Password</label><div class="pw-wrap"><input id="gen-new-pw" type="password" placeholder="Leave blank to keep current" /><button type="button" class="pw-toggle" onclick="togglePw(this)" tabindex="-1">' + eyeIcon() + '</button></div></div>' +
+            '<button class="btn btn-primary" onclick="saveAccount()">Save Account</button>' +
+          '</div>' +
+          '<div class="card mt-4">' +
+            '<div class="card-title">Admin Email for Forgot Password</div>' +
+            '<div class="form-group"><label>Email used to verify identity on forgot password</label><input id="gen-admin-email" value="' + esc(adminEmail) + '" type="email" /></div>' +
+            '<button class="btn btn-primary" onclick="saveGeneral()">Save Admin Email</button>' +
+          '</div>' +
+          '<div class="card mt-4">' +
+            '<div class="card-title">Recovery</div>' +
+            '<div class="form-group"><label>Recovery Question</label><select id="gen-recovery-q">' + qOpts + '</select></div>' +
+            '<div class="form-group"><label>Answer</label><input id="gen-recovery-a" value="' + esc(savedA) + '" type="text" /></div>' +
+            '<button class="btn btn-primary" onclick="saveGeneral()">Save Recovery</button>' +
+          '</div>' +
+          '<div class="card mt-4">' +
+            '<div class="card-title">Greeting</div>' +
+            '<div class="form-group"><label>Message (shown on login)</label><input id="gen-greeting" value="' + esc(greetingMsg) + '" placeholder="Welcome back!" /></div>' +
+            '<button class="btn btn-primary" onclick="saveGeneral()">Save Greeting</button>' +
+          '</div>';
+      }).catch(function(e) { el.innerHTML = '<p class="text-xs" style="color:#ef4444">' + esc(e.message) + '</p>'; });
     }
 
     function saveAccount() {
@@ -888,29 +931,34 @@ const anonKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsIn
       });
     }
 
-    function saveRecovery() {
+    function saveGeneral() {
       var q = document.getElementById('gen-recovery-q').value;
       var a = document.getElementById('gen-recovery-a').value;
-      localStorage.setItem('recovery_question', q);
-      localStorage.setItem('recovery_answer', a);
-      toast('Recovery info saved locally!');
+      var greeting = document.getElementById('gen-greeting').value;
+      var adminEmail = document.getElementById('gen-admin-email').value;
+      upsertSettings({ recovery_question: q, recovery_answer: a, greeting_message: greeting, admin_email: adminEmail }).then(function() {
+        toast('Settings saved!');
+      }).catch(function(e) { toast(e.message, 'error'); });
     }
 
     function showGreeting() {
-      if (localStorage.getItem('greeting_shown')) return;
-      localStorage.setItem('greeting_shown', '1');
-      var session = getSession();
-      var name = session ? session.email || (session.user ? session.user.email : '') : 'Admin';
-      showModal(
-        '<div style="text-align:center;padding:10px 0">' +
-          '<div style="font-size:48px;margin-bottom:12px">👋</div>' +
-          '<h2>Welcome back!</h2>' +
-          '<p class="sub" style="margin-top:8px">Signed in as <strong>' + esc(name) + '</strong></p>' +
-          '<div class="flex gap-2 mt-6" style="justify-content:center">' +
-            '<button class="btn btn-primary" onclick="closeModal()">Got it</button>' +
-          '</div>' +
-        '</div>'
-      );
+      if (sessionStorage.getItem('greeting_shown')) return;
+      selectSingle('site_settings').then(function(data) {
+        var msg = (data && data.greeting_message) || 'Welcome back!';
+        sessionStorage.setItem('greeting_shown', '1');
+        var session = getSession();
+        var name = session ? session.email || (session.user ? session.user.email : '') : 'Admin';
+        showModal(
+          '<div style="text-align:center;padding:10px 0">' +
+            '<div style="font-size:48px;margin-bottom:12px">👋</div>' +
+            '<h2>' + esc(msg) + '</h2>' +
+            '<p class="sub" style="margin-top:8px">Signed in as <strong>' + esc(name) + '</strong></p>' +
+            '<div class="flex gap-2 mt-6" style="justify-content:center">' +
+              '<button class="btn btn-primary" onclick="closeModal()">Got it</button>' +
+            '</div>' +
+          '</div>'
+        );
+      });
     }
 
     // ── Modal helpers ──
