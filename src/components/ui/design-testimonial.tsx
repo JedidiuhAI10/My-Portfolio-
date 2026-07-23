@@ -45,6 +45,7 @@ export function Testimonial({ testimonials }: { testimonials?: { quote: string; 
 
   return (
     <section
+      id="testimonials"
       className="border-t border-[rgba(245,242,238,0.08)] bg-[#1c1a17] pt-28 pb-0 overflow-hidden"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
