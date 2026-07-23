@@ -1,0 +1,870 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin &mdash; Jedidiuh Ibanez</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { height: 100%; width: 100%; overflow: hidden; }
+    body { font-family: 'Inter', sans-serif; background: #171614; color: #F5F2EE; }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(167,136,115,0.3); }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(167,136,115,0.5); }
+
+    /* ── Layout ── */
+    .app-layout { display: grid; grid-template-columns: 240px 1fr; width: 100vw; height: 100vh; max-width: 100vw; }
+
+    /* ── Sidebar ── */
+    .sidebar {
+      background: #121210; border-right: 1px solid rgba(167,136,115,0.12);
+      display: flex; flex-direction: column; overflow-y: auto;
+    }
+    .sidebar-brand {
+      padding: 28px 24px 20px; border-bottom: 1px solid rgba(245,242,238,0.06);
+    }
+    .sidebar-brand h1 { font-size: 18px; font-weight: 700; color: #F5F2EE; letter-spacing: -0.03em; }
+    .sidebar-brand p { font-size: 11px; color: rgba(245,242,238,0.35); margin-top: 2px; letter-spacing: 0.05em; text-transform: uppercase; }
+    .sidebar-nav { flex: 1; padding: 12px 10px; display: flex; flex-direction: column; gap: 2px; }
+    .nav-item {
+      display: flex; align-items: center; gap: 12px; padding: 10px 14px; font-size: 13px; font-weight: 500;
+      color: rgba(245,242,238,0.45); background: none; border: none; border-left: 2px solid transparent;
+      cursor: pointer; transition: all .2s; font-family: inherit; text-align: left; border-radius: 0 4px 4px 0;
+    }
+    .nav-item:hover { color: rgba(245,242,238,0.75); background: rgba(167,136,115,0.06); }
+    .nav-item.active { color: #A78873; border-left-color: #A78873; background: rgba(167,136,115,0.1); }
+    .nav-item svg { width: 18px; height: 18px; flex-shrink: 0; opacity: .7; }
+    .nav-item.active svg { opacity: 1; }
+    .sidebar-footer {
+      padding: 16px 10px; border-top: 1px solid rgba(245,242,238,0.06);
+    }
+    .btn-logout {
+      display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 14px;
+      font-size: 13px; font-weight: 500; color: rgba(245,242,238,0.4);
+      background: none; border: 1px solid transparent; cursor: pointer; transition: all .2s;
+      font-family: inherit; border-radius: 4px;
+    }
+    .btn-logout:hover { color: #ef4444; border-color: rgba(239,68,68,0.2); background: rgba(239,68,68,0.06); }
+    .btn-logout svg { width: 16px; height: 16px; }
+
+    /* ── Main ── */
+    .main-content { display: flex; flex-direction: column; overflow: hidden; }
+    .content-header {
+      padding: 24px 32px 20px; border-bottom: 1px solid rgba(245,242,238,0.06);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .content-header h2 { font-size: 20px; font-weight: 600; letter-spacing: -0.02em; }
+    .content-header p { font-size: 12px; color: rgba(245,242,238,0.35); margin-top: 2px; }
+    .content-body { flex: 1; padding: 24px 32px; overflow-y: auto; width: 100%; }
+
+    /* ── Cards ── */
+    .card {
+      border: 1px solid rgba(245,242,238,0.06); background: rgba(245,242,238,0.015);
+      padding: 24px; margin-bottom: 16px; width: 100%;
+    }
+    .card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
+    .card-title { font-size: 15px; font-weight: 600; margin-bottom: 20px; }
+
+    /* ── Forms ── */
+    .form-group { margin-bottom: 20px; }
+    .form-group:last-of-type { margin-bottom: 24px; }
+    label {
+      display: block; font-size: 10px; text-transform: uppercase; letter-spacing: 0.15em;
+      color: rgba(245,242,238,0.35); margin-bottom: 6px; font-weight: 500;
+    }
+    input, textarea, select {
+      width: 100%; padding: 10px 14px; font-size: 14px; background: rgba(245,242,238,0.03);
+      border: 1px solid rgba(245,242,238,0.08); color: #F5F2EE; font-family: inherit;
+      outline: none; transition: border .2s; border-radius: 2px;
+    }
+    input:focus, textarea:focus, select:focus { border-color: #A78873; background: rgba(167,136,115,0.04); color:#F5F2EE; }
+    select { cursor:pointer; }
+    select option { background:#1A1916; color:#F5F2EE; }
+    textarea { resize: vertical; min-height: 80px; }
+    input::placeholder, textarea::placeholder { color: rgba(245,242,238,0.2); }
+
+    /* ── Buttons ── */
+    .btn {
+      padding: 10px 20px; font-size: 13px; font-weight: 600; border: none; cursor: pointer;
+      transition: .2s; font-family: inherit; display: inline-flex; align-items: center; gap: 6px;
+      border-radius: 2px;
+    }
+    .btn-primary { background: #A78873; color: #171614; }
+    .btn-primary:hover { background: #C4A882; }
+    .btn-secondary {
+      background: transparent; border: 1px solid rgba(245,242,238,0.1); color: rgba(245,242,238,0.6);
+    }
+    .btn-secondary:hover { border-color: #A78873; color: #A78873; }
+    .btn-sm { padding: 6px 12px; font-size: 12px; }
+    .btn-danger { color: rgba(239,68,68,0.7); background: transparent; border: 1px solid transparent; }
+    .btn-danger:hover { border-color: rgba(239,68,68,0.25); background: rgba(239,68,68,0.06); color: #ef4444; }
+
+    /* ── Tabs ── */
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+
+    /* ── Utility ── */
+    .flex { display: flex; }
+    .gap-2 { gap: 8px; }
+    .gap-3 { gap: 12px; }
+    .items-center { align-items: center; }
+    .justify-between { justify-content: space-between; }
+    .mt-4 { margin-top: 16px; }
+    .mt-6 { margin-top: 24px; }
+    .mb-4 { margin-bottom: 16px; }
+    .text-xs { font-size: 12px; color: rgba(245,242,238,0.4); }
+    .text-sm { font-size: 13px; }
+    .empty {
+      text-align: center; padding: 48px 24px; color: rgba(245,242,238,0.2);
+      font-size: 13px; border: 1px dashed rgba(245,242,238,0.06);
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+    .hint {
+      background: rgba(167,136,115,0.06); border: 1px solid rgba(167,136,115,0.15);
+      padding: 10px 14px; margin-bottom: 20px; font-size: 12px; color: rgba(245,242,238,0.5);
+      border-radius: 2px;
+    }
+
+    /* ── Toast ── */
+    .toast {
+      position: fixed; top: 24px; left: 50%; transform: translateX(-50%);
+      padding: 12px 24px; font-size: 13px; z-index: 9999; white-space: nowrap;
+      border-radius: 2px; font-weight: 500;
+    }
+    .toast.success { background: rgba(6,95,70,0.9); color: #d1fae5; border: 1px solid rgba(52,211,153,0.2); }
+    .toast.error { background: rgba(127,29,29,0.9); color: #fee2e2; border: 1px solid rgba(248,113,113,0.2); }
+
+    /* ── Modal ── */
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.7); display: none;
+      align-items: center; justify-content: center; z-index: 9998; backdrop-filter: blur(8px);
+    }
+    .modal-overlay.open { display: flex; }
+    .modal {
+      background: #171614; border: 1px solid rgba(167,136,115,0.25);
+      padding: 32px; width: 100%; max-width: 600px; max-height: 90vh;
+      overflow-y: auto; margin: 16px;
+    }
+    .modal h2 { font-size: 18px; font-weight: 600; margin-bottom: 4px; }
+    .modal p.sub { font-size: 13px; color: rgba(245,242,238,0.4); margin-bottom: 24px; }
+
+    /* ── Preview images ── */
+    .preview-wrap img {
+      max-width: 200px; max-height: 120px; object-fit: cover;
+      border: 1px solid rgba(245,242,238,0.06); margin-bottom: 8px;
+    }
+    .preview-link { font-size: 12px; color: #A78873; margin-bottom: 8px; display: inline-block; }
+
+    /* ── Responsive ── */
+    @media (max-width: 768px) {
+      .app-layout { grid-template-columns: 56px 1fr; }
+      .sidebar-brand h1, .sidebar-brand p,
+      .nav-item span, .btn-logout span { display: none; }
+      .sidebar-brand { padding: 16px 12px; }
+      .sidebar-brand h1 { font-size: 14px; text-align: center; }
+      .nav-item { justify-content: center; padding: 12px; }
+      .content-header, .content-body { padding: 16px; }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <div style="display:flex;align-items:center;justify-content:center;width:100vw;height:100vh;color:rgba(245,242,238,0.4);font-size:14px" id="loading">Checking authentication...</div>
+  </div>
+  <div id="toastContainer"></div>
+
+  <script>
+    const SUPABASE_URL = 'https://gvruvablasbqakipzjau.supabase.co';
+const STORAGE_BUCKET = 'portfolio-images';
+const anonKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imd2cnV2YWJsYXNicWFraXB6amF1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQ2OTQ4MDEsImV4cCI6MjEwMDI3MDgwMX0.O-jPNO82_JldLIvikm-RM42tcSddSHYvnNffpPAtiJA';
+
+    let currentTab = 'hero';
+    let editingId = null;
+    let editingType = null;
+    let accessToken = null;
+
+    function toast(msg, type) {
+      var el = document.createElement('div');
+      el.className = 'toast ' + (type || 'success');
+      el.textContent = msg;
+      document.getElementById('toastContainer').appendChild(el);
+      setTimeout(function() { el.remove(); }, 3000);
+    }
+
+    function getSession() {
+      try {
+        var raw = localStorage.getItem('sb-gvruvablasbqakipzjau-auth-token');
+        if (!raw) return null;
+        return JSON.parse(raw);
+      } catch (e) { return null; }
+    }
+
+    async function api(url, opts) {
+      opts = opts || {};
+      var headers = { 'Content-Type': 'application/json', 'apikey': anonKey };
+      if (opts.headers) { for (var k in opts.headers) headers[k] = opts.headers[k]; }
+      var res = await fetch(SUPABASE_URL + url, { method: opts.method || 'GET', body: opts.body, headers: headers });
+      if (!res.ok) {
+        var errText = await res.text();
+        throw new Error(res.status + ': ' + (errText ? errText.slice(0, 200) : res.statusText));
+      }
+      var text = await res.text();
+      if (!text) return null;
+      var json = JSON.parse(text);
+      return json;
+    }
+
+    function selectAll(table)     { return api('/rest/v1/' + table + '?select=*&order=sort_order.asc'); }
+    function selectSingle(table)  { return api('/rest/v1/' + table + '?select=*&order=id.desc&limit=1').then(function(r) { return Array.isArray(r) && r.length ? r[0] : null; }); }
+    function upsertRow(table, payload) {
+      return selectSingle(table).then(function(existing) {
+        if (existing && existing.id) {
+          payload.id = undefined;
+          return updateRow(table, existing.id, payload);
+        } else {
+          payload.id = 1;
+          return insertRow(table, payload);
+        }
+      });
+    }
+    function insertRow(table, d)  { return api('/rest/v1/' + table, { method: 'POST', body: JSON.stringify(d), headers: { 'Prefer': 'return=minimal' } }); }
+    function updateRow(table, id, d) { return api('/rest/v1/' + table + '?id=eq.' + id, { method: 'PATCH', body: JSON.stringify(d), headers: { 'Prefer': 'return=minimal' } }); }
+    function deleteRow(table, id) { return api('/rest/v1/' + table + '?id=eq.' + id, { method: 'DELETE', headers: { 'Prefer': 'return=minimal' } }); }
+
+    function getPublicUrl(path) {
+      return SUPABASE_URL + '/storage/v1/object/public/' + STORAGE_BUCKET + '/' + path;
+    }
+
+    async function uploadFile(file, folder) {
+      var ext = file.name.split('.').pop();
+      var timestamp = Date.now();
+      var cleanName = file.name.replace(/[^a-zA-Z0-9.-]/g, '_');
+      var path = folder + '/' + timestamp + '-' + cleanName;
+      var res = await fetch(SUPABASE_URL + '/storage/v1/object/' + STORAGE_BUCKET + '/' + path, {
+        method: 'POST',
+        headers: {
+          'Authorization': 'Bearer ' + accessToken,
+          'Content-Type': file.type || 'application/octet-stream',
+          'x-upsert': 'true'
+        },
+        body: file
+      });
+      if (!res.ok) {
+        var errText = await res.text();
+        throw new Error('Upload failed: ' + (errText || res.statusText));
+      }
+      return getPublicUrl(path);
+    }
+
+    function renderImageField(id, currentValue, folder, labelText) {
+      var previewHtml = currentValue && currentValue.startsWith('http')
+        ? '<div class="preview-wrap"><img src="' + esc(currentValue) + '" /></div>'
+        : '';
+      return (
+        '<div class="form-group">' +
+          '<label>' + esc(labelText || 'Image') + '</label>' +
+          previewHtml +
+          '<div style="display:flex;gap:8px;align-items:center">' +
+            '<input id="' + id + '" value="' + esc(currentValue || '') + '" placeholder="/images/image.png" style="flex:1" />' +
+            '<button type="button" class="btn btn-primary btn-sm" onclick="document.getElementById(\'' + id + '-file\').click()">Browse</button>' +
+          '</div>' +
+          '<input type="file" id="' + id + '-file" accept="image/*" style="display:none" onchange="handleFileSelect(\'' + id + '\', \'' + folder + '\', true)" />' +
+          '<div id="' + id + '-status" class="text-xs" style="margin-top:4px"></div>' +
+        '</div>'
+      );
+    }
+
+    function renderFileField(id, currentValue, folder, labelText) {
+      var previewHtml = currentValue
+        ? '<a href="' + esc(currentValue) + '" target="_blank" class="preview-link">View current file &rarr;</a>'
+        : '';
+      return (
+        '<div class="form-group">' +
+          '<label>' + esc(labelText || 'File') + '</label>' +
+          previewHtml +
+          '<div style="display:flex;gap:8px;align-items:center">' +
+            '<input id="' + id + '" value="' + esc(currentValue || '') + '" placeholder="/path/to/file.pdf" style="flex:1" />' +
+            '<button type="button" class="btn btn-primary btn-sm" onclick="document.getElementById(\'' + id + '-file\').click()">Browse</button>' +
+          '</div>' +
+          '<input type="file" id="' + id + '-file" accept=".pdf,application/pdf" style="display:none" onchange="handleFileSelect(\'' + id + '\', \'' + folder + '\', true)" />' +
+          '<div id="' + id + '-status" class="text-xs" style="margin-top:4px"></div>' +
+        '</div>'
+      );
+    }
+
+    async function handleFileSelect(inputId, folder, noRefresh) {
+      var fileInput = document.getElementById(inputId + '-file');
+      var statusEl = document.getElementById(inputId + '-status');
+      var textInput = document.getElementById(inputId);
+      if (!fileInput || !fileInput.files || !fileInput.files[0]) return;
+      var file = fileInput.files[0];
+      statusEl.textContent = 'Uploading...';
+      statusEl.style.color = 'rgba(245,242,238,0.5)';
+      try {
+        var publicUrl = await uploadFile(file, folder);
+        textInput.value = publicUrl;
+        statusEl.textContent = 'Uploaded successfully!';
+        statusEl.style.color = '#4ade80';
+        fileInput.value = '';
+        if (!noRefresh) loadTab(currentTab);
+      } catch (e) {
+        statusEl.textContent = 'Upload failed: ' + e.message;
+        statusEl.style.color = '#ef4444';
+      }
+    }
+
+    function checkAuth() {
+      var session = getSession();
+      if (!session || !session.access_token) { window.location.href = '/'; return; }
+      accessToken = session.access_token;
+      renderApp();
+    }
+
+    // ── Icons ──
+    function iconHome() { return '<svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 12h16.5m-16.5 3.75h16.5M3.75 19.5h16.5M5.625 4.5h12.75a1.875 1.875 0 0 1 0 3.75H5.625a1.875 1.875 0 0 1 0-3.75Z"/></svg>'; }
+    function iconUser() { return '<svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z"/></svg>'; }
+    function iconBriefcase() { return '<svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 14.15v4.25c0 1.094-.787 2.036-1.872 2.18-2.087.277-4.216.42-6.378.42s-4.291-.143-6.378-.42c-1.085-.144-1.872-1.086-1.872-2.18v-4.25m16.5 0a2.18 2.18 0 0 0 .75-1.661V8.706c0-1.081-.768-2.015-1.837-2.175a48.114 48.114 0 0 0-3.413-.387m4.5 8.006c-.194.165-.42.295-.673.38A23.978 23.978 0 0 1 12 15.75c-2.648 0-5.195-.429-7.577-1.22a2.016 2.016 0 0 1-.673-.38m0 0A2.18 2.18 0 0 1 3 12.489V8.706c0-1.081.768-2.015 1.837-2.175a48.111 48.111 0 0 1 3.413-.387m7.5 0V5.25A2.25 2.25 0 0 0 13.5 3h-3a2.25 2.25 0 0 0-2.25 2.25v.894m7.5 0a48.667 48.667 0 0 0-7.5 0M12 12.75h.008v.008H12v-.008Z"/></svg>'; }
+    function iconStar() { return '<svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 0 1 1.04 0l2.125 5.111a.563.563 0 0 0 .475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 0 0-.182.557l1.285 5.385a.562.562 0 0 1-.84.61l-4.725-2.885a.562.562 0 0 0-.586 0L6.982 20.54a.562.562 0 0 1-.84-.61l1.285-5.386a.562.562 0 0 0-.182-.557l-4.204-3.602a.562.562 0 0 1 .321-.988l5.518-.442a.563.563 0 0 0 .475-.345L11.48 3.5Z"/></svg>'; }
+    function iconMail() { return '<svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75"/></svg>'; }
+    function iconLogout() { return '<svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6a2.25 2.25 0 0 0-2.25 2.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15m3 0 3-3m0 0-3-3m3 3H9"/></svg>'; }
+    function iconX() { return '<svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg>'; }
+
+    function renderApp() {
+      document.getElementById('app').innerHTML =
+        '<div class="app-layout">' +
+          '<aside class="sidebar">' +
+            '<div class="sidebar-brand">' +
+              '<h1>JHIYO</h1>' +
+              '<p>Portfolio Manager</p>' +
+            '</div>' +
+            '<nav class="sidebar-nav">' +
+              '<button class="nav-item active" data-tab="hero" onclick="switchTab(\'hero\')">' + iconHome() + '<span>Hero</span></button>' +
+              '<button class="nav-item" data-tab="about" onclick="switchTab(\'about\')">' + iconUser() + '<span>About</span></button>' +
+              '<button class="nav-item" data-tab="experiences" onclick="switchTab(\'experiences\')">' + iconBriefcase() + '<span>Experience</span></button>' +
+              '<button class="nav-item" data-tab="testimonials" onclick="switchTab(\'testimonials\')">' + iconStar() + '<span>Testimonials</span></button>' +
+              '<button class="nav-item" data-tab="contacts" onclick="switchTab(\'contacts\')">' + iconMail() + '<span>Contacts</span></button>' +
+            '</nav>' +
+            '<div class="sidebar-footer">' +
+              '<button class="btn-logout" onclick="confirmLogout()">' + iconLogout() + '<span>Sign out</span></button>' +
+            '</div>' +
+          '</aside>' +
+          '<div class="main-content">' +
+            '<div class="content-header">' +
+              '<div>' +
+                '<h2 id="page-title">Hero</h2>' +
+                '<p id="page-subtitle">Manage your hero section content</p>' +
+              '</div>' +
+            '</div>' +
+            '<div class="content-body">' +
+              '<div id="tab-hero" class="tab-content active"></div>' +
+              '<div id="tab-about" class="tab-content"></div>' +
+              '<div id="tab-experiences" class="tab-content"></div>' +
+              '<div id="tab-testimonials" class="tab-content"></div>' +
+              '<div id="tab-contacts" class="tab-content"></div>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+      loadTab('hero');
+    }
+
+    var pageTitles = { hero: ['Hero', 'Manage your hero section content'], about: ['About', 'Manage your about section content'], experiences: ['Experience', 'Manage your work experience entries'], testimonials: ['Testimonials', 'Manage your testimonials'], contacts: ['Contacts', 'Manage your contact information and social links'] };
+
+    function switchTab(name) {
+      currentTab = name;
+      var items = document.querySelectorAll('.nav-item');
+      var contents = document.querySelectorAll('.tab-content');
+      for (var i = 0; i < items.length; i++) items[i].classList.remove('active');
+      for (var i = 0; i < contents.length; i++) contents[i].classList.remove('active');
+      document.querySelector('.nav-item[data-tab="' + name + '"]').classList.add('active');
+      document.getElementById('tab-' + name).classList.add('active');
+      var t = pageTitles[name] || ['', ''];
+      document.getElementById('page-title').textContent = t[0];
+      document.getElementById('page-subtitle').textContent = t[1];
+      loadTab(name);
+    }
+
+    function loadTab(name) {
+      var el = document.getElementById('tab-' + name);
+      el.innerHTML = '<p class="text-xs" style="padding:20px">Loading...</p>';
+      if (name === 'hero') renderHero(el);
+      else if (name === 'about') renderAbout(el);
+      else if (name === 'experiences') renderExperiences(el);
+      else if (name === 'testimonials') renderTestimonials(el);
+      else if (name === 'contacts') renderContacts(el);
+    }
+
+    function esc(s) { return (s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+    var DEFAULTS = {
+      hero_title: 'Efficient Administrative Support for Your Business',
+      hero_description: 'I provide reliable virtual assistance, administrative support, and organized systems to help businesses stay on top of daily operations and work more efficiently.',
+      hero_image: '/images/hero.png',
+      site_name: 'Jedidiuh Ibanez',
+      niche: 'General Virtual Assistant',
+      about_label: 'About',
+      about_bio: 'I am a dedicated, hardworking professional committed to becoming a reliable, valuable team member. With proven customer service experience, I excel at building strong communication and lasting client relationships. I am adept at handling diverse needs with professionalism, following structured processes while remaining flexible to unique situations. My strengths in communication, problem-solving, and multitasking allow me to enhance client satisfaction and support operational efficiency. Above all, I am driven to contribute to business growth by delivering consistent quality service and fostering customer loyalty.',
+      about_image: '/images/about.png',
+      contact_email_primary: 'jedidiuhibanez@outlook.com',
+      contact_email_secondary: 'jedidiuhibanez@gmail.com',
+      contact_email_tertiary: 'Jedidiuh.ibanez@icloud.com',
+      contact_phone: '09985962001',
+      contact_viber: '+639985062001',
+      contact_whatsapp: '639985062001',
+      calendly_url: 'https://calendly.com/jhiyo/30min',
+      calendly_label: 'Schedule a Discovery Call',
+      cv_url: '/pdf/Jedidiuh Ibanez.pdf',
+      cv_label: 'Download CV',
+      footer_description: 'General Virtual Assistant providing administrative support, document management, data entry, email and calendar management, and reliable virtual assistance services.'
+    };
+
+    function withDefaults(data) {
+      if (!data) data = {};
+      var out = {};
+      for (var k in DEFAULTS) out[k] = data[k] !== undefined && data[k] !== null ? data[k] : DEFAULTS[k];
+      return out;
+    }
+
+    function upsertSettings(payload) {
+      return upsertRow('site_settings', payload);
+    }
+
+    // ── Hero ──
+    function renderHero(el) {
+      selectSingle('site_settings').then(function(data) {
+        var d = withDefaults(data);
+        el.innerHTML =
+          '<div class="card">' +
+            '<div class="hint">Showing existing portfolio defaults. Edit and save to store in database.</div>' +
+            '<div class="card-title">Hero Section</div>' +
+            '<div class="form-group"><label>Hero Title</label><input id="h-title" value="' + esc(d.hero_title) + '" /></div>' +
+            '<div class="form-group"><label>Hero Description</label><textarea id="h-description" rows="4">' + esc(d.hero_description) + '</textarea></div>' +
+            renderImageField('h-image', d.hero_image, 'hero', 'Hero Image') +
+            '<div class="form-group"><label>Site Name (navigation &amp; footer)</label><input id="h-site_name" value="' + esc(d.site_name) + '" /></div>' +
+            '<div class="form-group"><label>Tagline / Niche (navigation)</label><input id="h-niche" value="' + esc(d.niche || 'General Virtual Assistant') + '" /></div>' +
+            '<div class="card-title" style="margin-top:24px">Call to Action Buttons</div>' +
+            '<div class="grid-2">' +
+              '<div class="form-group"><label>Schedule Call Label</label><input id="h-calendly_label" value="' + esc(d.calendly_label) + '" /></div>' +
+              '<div class="form-group"><label>Calendly URL</label><input id="h-calendly_url" value="' + esc(d.calendly_url) + '" /></div>' +
+            '</div>' +
+            '<div class="grid-2">' +
+              '<div class="form-group"><label>CV Button Label</label><input id="h-cv_label" value="' + esc(d.cv_label) + '" /></div>' +
+              renderFileField('h-cv_url', d.cv_url, 'cv', 'CV / Resume PDF') +
+            '</div>' +
+            '<button class="btn btn-primary" onclick="saveHero()">Save Hero Settings</button>' +
+          '</div>';
+      }).catch(function(e) { el.innerHTML = '<p class="text-xs" style="color:#ef4444">' + esc(e.message) + '</p>'; });
+    }
+
+    function saveHero() {
+      var payload = {
+        hero_title: document.getElementById('h-title').value,
+        hero_description: document.getElementById('h-description').value,
+        hero_image: document.getElementById('h-image').value,
+        site_name: document.getElementById('h-site_name').value,
+        niche: document.getElementById('h-niche').value,
+        calendly_label: document.getElementById('h-calendly_label').value,
+        calendly_url: document.getElementById('h-calendly_url').value,
+        cv_label: document.getElementById('h-cv_label').value,
+        cv_url: document.getElementById('h-cv_url').value
+      };
+      upsertSettings(payload).then(function() {
+        toast('Hero settings saved!');
+      }).catch(function(e) { toast(e.message, 'error'); });
+    }
+
+    // ── About ──
+    function renderAbout(el) {
+      selectSingle('site_settings').then(function(data) {
+        var d = withDefaults(data);
+        el.innerHTML =
+          '<div class="card">' +
+            '<div class="hint">Showing existing portfolio defaults. Edit and save to store in database.</div>' +
+            '<div class="card-title">About Section</div>' +
+            '<div class="form-group"><label>Section Label</label><input id="a-label" value="' + esc(d.about_label) + '" /></div>' +
+            '<div class="form-group"><label>About Bio</label><textarea id="a-bio" rows="8">' + esc(d.about_bio) + '</textarea></div>' +
+            renderImageField('a-image', d.about_image, 'about', 'About Image') +
+            '<button class="btn btn-primary" onclick="saveAbout()">Save About Settings</button>' +
+          '</div>';
+      }).catch(function(e) { el.innerHTML = '<p class="text-xs" style="color:#ef4444">' + esc(e.message) + '</p>'; });
+    }
+
+    function saveAbout() {
+      var payload = {
+        about_label: document.getElementById('a-label').value,
+        about_bio: document.getElementById('a-bio').value,
+        about_image: document.getElementById('a-image').value
+      };
+      upsertSettings(payload).then(function() {
+        toast('About settings saved!');
+      }).catch(function(e) { toast(e.message, 'error'); });
+    }
+
+    // ── Experiences ──
+    var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+    function periodSelects(prefix, current) {
+      var parts = (current || '').split(' - ');
+      var startStr = parts[0] || '';
+      var endStr = parts[1] || '';
+      var startMonth = '', startYear = '', endMonth = '', endYear = '';
+      if (startStr) { var sp = startStr.split(' '); startMonth = sp[0] || ''; startYear = sp[1] || ''; }
+      if (endStr) { var ep = endStr.split(' '); endMonth = ep[0] || ''; endYear = ep[1] || ''; }
+
+      var mOpts = '';
+      for (var m = 0; m < MONTHS.length; m++) {
+        mOpts += '<option value="' + MONTHS[m] + '"' + (MONTHS[m] === startMonth ? ' selected' : '') + '>' + MONTHS[m] + '</option>';
+      }
+      var yOpts = '';
+      for (var y = 2010; y <= 2026; y++) {
+        yOpts += '<option value="' + y + '"' + (String(y) === startYear ? ' selected' : '') + '>' + y + '</option>';
+      }
+
+      var endMOpts = '';
+      for (var m = 0; m < MONTHS.length; m++) {
+        endMOpts += '<option value="' + MONTHS[m] + '"' + (MONTHS[m] === endMonth ? ' selected' : '') + '>' + MONTHS[m] + '</option>';
+      }
+      var endYOpts = '<option value="Present"' + (endYear === 'Present' ? ' selected' : '') + '>Present</option>';
+      for (var y = 2010; y <= 2026; y++) {
+        endYOpts += '<option value="' + y + '"' + (String(y) === endYear ? ' selected' : '') + '>' + y + '</option>';
+      }
+
+      return (
+        '<div class="grid-2">' +
+          '<div class="form-group"><label>Start Month</label><select id="' + prefix + '-s-month">' + mOpts + '</select></div>' +
+          '<div class="form-group"><label>Start Year</label><select id="' + prefix + '-s-year">' + yOpts + '</select></div>' +
+        '</div>' +
+        '<div class="grid-2">' +
+          '<div class="form-group"><label>End Month</label><select id="' + prefix + '-e-month">' + endMOpts + '</select></div>' +
+          '<div class="form-group"><label>End Year</label><select id="' + prefix + '-e-year">' + endYOpts + '</select></div>' +
+        '</div>'
+      );
+    }
+
+    function renderExperiences(el) {
+      selectAll('experiences').then(function(data) {
+        var html = '<div class="flex justify-between items-center mb-4"><div class="card-title" style="margin-bottom:0">Work Experience</div><button class="btn btn-primary btn-sm" onclick="openExperienceModal()">+ Add</button></div>';
+        if (!data || !data.length) {
+          html += '<div class="empty">No experiences yet. Click "+ Add" to create one.</div>';
+        } else {
+          for (var i = 0; i < data.length; i++) {
+            var item = data[i];
+            var bullets = (item.description || '').split('\n').filter(function(l) { return l.trim(); });
+            var bulletHtml = '';
+            for (var j = 0; j < bullets.length; j++) {
+              bulletHtml += '<li style="margin-bottom:4px;line-height:1.5;color:rgba(245,242,238,0.6)">' + esc(bullets[j]) + '</li>';
+            }
+            html +=
+              '<div class="card">' +
+                '<div class="card-header">' +
+                  '<div><strong>' + esc(item.position) + '</strong> at ' + esc(item.company) + '<div class="text-xs mt-4">' + esc(item.period) + '</div></div>' +
+                  '<div class="flex gap-2">' +
+                    '<button class="btn btn-secondary btn-sm" onclick="editExperience(' + item.id + ')">Edit</button>' +
+                    '<button class="btn btn-danger btn-sm" onclick="deleteExperience(' + item.id + ')">Delete</button>' +
+                  '</div>' +
+                '</div>' +
+                '<ul style="margin-top:10px;padding-left:18px;list-style:disc">' + bulletHtml + '</ul>' +
+              '</div>';
+          }
+        }
+        el.innerHTML = html;
+      }).catch(function(e) { el.innerHTML = '<p class="text-xs" style="color:#ef4444">' + esc(e.message) + '</p>'; });
+    }
+
+    function openExperienceModal(data) {
+      editingType = 'experience';
+      editingId = data ? data.id : null;
+      var currPeriod = data ? data.period : '';
+      showModal(
+        '<h2>' + (data ? 'Edit' : 'Add') + ' Experience</h2>' +
+        '<p class="sub">' + (data ? 'Update' : 'Create a new') + ' work experience entry</p>' +
+        '<div class="grid-2">' +
+          '<div class="form-group"><label>Position / Role</label><input id="exp-position" value="' + esc(data ? data.position : '') + '" /></div>' +
+          '<div class="form-group"><label>Company</label><input id="exp-company" value="' + esc(data ? data.company : '') + '" /></div>' +
+        '</div>' +
+        periodSelects('exp', currPeriod) +
+        '<div class="form-group"><label>Description (one bullet per line)</label><textarea id="exp-description" rows="6" placeholder="Type each bullet point on a new line...">' + esc(data ? data.description : '') + '</textarea></div>' +
+        '<div class="flex gap-2 mt-6" style="justify-content:flex-end">' +
+          '<button class="btn btn-secondary" onclick="closeModal()">Cancel</button>' +
+          '<button class="btn btn-primary" onclick="saveExperience()">' + (data ? 'Update' : 'Create') + '</button>' +
+        '</div>'
+      );
+    }
+
+    function editExperience(id) {
+      api('/rest/v1/experiences?select=*&id=eq.' + id).then(function(data) {
+        if (data && data.length) openExperienceModal(data[0]);
+      });
+    }
+
+    function saveExperience() {
+      var sMonth = document.getElementById('exp-s-month').value;
+      var sYear = document.getElementById('exp-s-year').value;
+      var eMonth = document.getElementById('exp-e-month').value;
+      var eYear = document.getElementById('exp-e-year').value;
+      var period = sMonth + ' ' + sYear + ' - ' + (eYear === 'Present' ? 'Present' : eMonth + ' ' + eYear);
+      var payload = {
+        position: document.getElementById('exp-position').value,
+        company: document.getElementById('exp-company').value,
+        period: period,
+        description: document.getElementById('exp-description').value
+      };
+      var promise = editingId ? updateRow('experiences', editingId, payload) : insertRow('experiences', payload);
+      promise.then(function() {
+        toast(editingId ? 'Experience updated!' : 'Experience created!');
+        closeModal();
+        loadTab('experiences');
+      }).catch(function(e) { toast(e.message, 'error'); });
+    }
+
+    function deleteExperience(id) {
+      if (!confirm('Delete this experience?')) return;
+      deleteRow('experiences', id).then(function() {
+        toast('Deleted!');
+        loadTab('experiences');
+      }).catch(function(e) { toast(e.message, 'error'); });
+    }
+
+    // ── Testimonials ──
+    function renderTestimonials(el) {
+      selectAll('testimonials').then(function(data) {
+        var html = '<div class="flex justify-between items-center mb-4"><div class="card-title" style="margin-bottom:0">Testimonials</div><button class="btn btn-primary btn-sm" onclick="openTestimonialModal()">+ Add</button></div>';
+        if (!data || !data.length) {
+          html += '<div class="empty">No testimonials yet. Click "+ Add" to create one.</div>';
+        } else {
+          for (var i = 0; i < data.length; i++) {
+            var item = data[i];
+            html +=
+              '<div class="card">' +
+                '<div class="card-header">' +
+                  '<div><strong>' + esc(item.author) + '</strong>' + (item.role ? '<span class="text-xs"> &mdash; ' + esc(item.role) + '</span>' : '') + (item.company ? '<span class="text-xs"> &middot; ' + esc(item.company) + '</span>' : '') + '</div>' +
+                  '<div class="flex gap-2">' +
+                    '<button class="btn btn-secondary btn-sm" onclick="editTestimonial(' + item.id + ')">Edit</button>' +
+                    '<button class="btn btn-danger btn-sm" onclick="deleteTestimonial(' + item.id + ')">Delete</button>' +
+                  '</div>' +
+                '</div>' +
+                '<p class="text-sm" style="color:rgba(245,242,238,0.6);margin-top:8px">&ldquo;' + esc(item.quote) + '&rdquo;</p>' +
+              '</div>';
+          }
+        }
+        el.innerHTML = html;
+      }).catch(function(e) { el.innerHTML = '<p class="text-xs" style="color:#ef4444">' + esc(e.message) + '</p>'; });
+    }
+
+    function openTestimonialModal(data) {
+      editingType = 'testimonial';
+      editingId = data ? data.id : null;
+      showModal(
+        '<h2>' + (data ? 'Edit' : 'Add') + ' Testimonial</h2>' +
+        '<p class="sub">' + (data ? 'Update' : 'Create a new') + ' testimonial</p>' +
+        '<div class="form-group"><label>Quote</label><textarea id="test-quote" rows="4">' + esc(data ? data.quote : '') + '</textarea></div>' +
+        '<div class="grid-2">' +
+          '<div class="form-group"><label>Author</label><input id="test-author" value="' + esc(data ? data.author : '') + '" /></div>' +
+          '<div class="form-group"><label>Role</label><input id="test-role" value="' + esc(data ? data.role : '') + '" /></div>' +
+        '</div>' +
+        '<div class="form-group"><label>Company</label><input id="test-company" value="' + esc(data ? data.company : '') + '" placeholder="e.g. Portfolio Review" /></div>' +
+        '<div class="form-group">' +
+          '<label>Image</label>' +
+          (data && data.image && data.image.startsWith('http') ? '<div class="preview-wrap" style="margin-bottom:8px"><img src="' + esc(data.image) + '" /></div>' : '') +
+          '<div style="display:flex;gap:8px;align-items:center">' +
+            '<input id="test-image" value="' + esc(data ? data.image : '') + '" placeholder="/images/test.png" style="flex:1" />' +
+            '<button type="button" class="btn btn-primary btn-sm" onclick="document.getElementById(\'test-image-file\').click()">Browse</button>' +
+          '</div>' +
+          '<input type="file" id="test-image-file" accept="image/*" style="display:none" onchange="handleFileSelect(\'test-image\', \'testimonials\', true)" />' +
+          '<div id="test-image-status" class="text-xs" style="margin-top:4px"></div>' +
+        '</div>' +
+        '<div class="flex gap-2 mt-6" style="justify-content:flex-end">' +
+          '<button class="btn btn-secondary" onclick="closeModal()">Cancel</button>' +
+          '<button class="btn btn-primary" onclick="saveTestimonial()">' + (data ? 'Update' : 'Create') + '</button>' +
+        '</div>'
+      );
+    }
+
+    function editTestimonial(id) {
+      api('/rest/v1/testimonials?select=*&id=eq.' + id).then(function(data) {
+        if (data && data.length) openTestimonialModal(data[0]);
+      });
+    }
+
+    function saveTestimonial() {
+      var payload = {
+        quote: document.getElementById('test-quote').value,
+        author: document.getElementById('test-author').value,
+        role: document.getElementById('test-role').value,
+        company: document.getElementById('test-company').value,
+        image: document.getElementById('test-image').value
+      };
+      var promise = editingId ? updateRow('testimonials', editingId, payload) : insertRow('testimonials', payload);
+      promise.then(function() {
+        toast(editingId ? 'Testimonial updated!' : 'Testimonial created!');
+        closeModal();
+        loadTab('testimonials');
+      }).catch(function(e) { toast(e.message, 'error'); });
+    }
+
+    function deleteTestimonial(id) {
+      if (!confirm('Delete this testimonial?')) return;
+      deleteRow('testimonials', id).then(function() {
+        toast('Deleted!');
+        loadTab('testimonials');
+      }).catch(function(e) { toast(e.message, 'error'); });
+    }
+
+    // ── Contacts ──
+    function renderContacts(el) {
+      Promise.all([
+        selectSingle('site_settings'),
+        selectAll('social_links')
+      ]).then(function(results) {
+        var data = results[0];
+        var d = withDefaults(data);
+        var socials = results[1] || [];
+        var socialHtml = '';
+        if (socials.length) {
+          for (var i = 0; i < socials.length; i++) {
+            var s = socials[i];
+            socialHtml +=
+                  '<div class="card" style="padding:14px 18px;margin-bottom:6px">' +
+                    '<div class="flex justify-between items-center">' +
+                      '<div><strong>' + esc(s.platform) + '</strong><span class="text-xs" style="margin-left:8px;color:rgba(245,242,238,0.4)">' + esc(s.url) + '</span></div>' +
+                      '<button class="btn btn-secondary btn-sm" onclick="editSocial(' + s.id + ')">Edit</button>' +
+                    '</div>' +
+                  '</div>';
+          }
+        } else {
+          socialHtml = '<p class="text-xs" style="color:rgba(245,242,238,0.3);padding:12px 0">No social links yet.</p>';
+        }
+
+        el.innerHTML =
+          '<div class="card">' +
+            '<div class="hint">Showing existing portfolio defaults. Edit and save to store in database.</div>' +
+            '<div class="card-title">Contact Information</div>' +
+            '<div class="grid-2">' +
+              '<div class="form-group"><label>Primary Email</label><input id="c-email1" value="' + esc(d.contact_email_primary) + '" /></div>' +
+              '<div class="form-group"><label>Secondary Email</label><input id="c-email2" value="' + esc(d.contact_email_secondary) + '" /></div>' +
+            '</div>' +
+            '<div class="grid-2">' +
+              '<div class="form-group"><label>Tertiary Email</label><input id="c-email3" value="' + esc(d.contact_email_tertiary) + '" /></div>' +
+              '<div class="form-group"><label>Phone Number</label><input id="c-phone" value="' + esc(d.contact_phone) + '" /></div>' +
+            '</div>' +
+            '<div class="grid-2">' +
+              '<div class="form-group"><label>Viber Number</label><input id="c-viber" value="' + esc(d.contact_viber) + '" /></div>' +
+              '<div class="form-group"><label>WhatsApp Number</label><input id="c-whatsapp" value="' + esc(d.contact_whatsapp) + '" /></div>' +
+            '</div>' +
+            '<button class="btn btn-primary" onclick="saveContactInfo()">Save Contact Info</button>' +
+          '</div>' +
+          '<div class="card mt-4">' +
+            '<div class="flex justify-between items-center mb-4">' +
+              '<div class="card-title" style="margin-bottom:0">Social Links</div>' +
+            '</div>' +
+            socialHtml +
+          '</div>';
+      }).catch(function(e) { el.innerHTML = '<p class="text-xs" style="color:#ef4444">' + esc(e.message) + '</p>'; });
+    }
+
+    function saveContactInfo() {
+      var payload = {
+        contact_email_primary: document.getElementById('c-email1').value,
+        contact_email_secondary: document.getElementById('c-email2').value,
+        contact_email_tertiary: document.getElementById('c-email3').value,
+        contact_phone: document.getElementById('c-phone').value,
+        contact_viber: document.getElementById('c-viber').value,
+        contact_whatsapp: document.getElementById('c-whatsapp').value
+      };
+      upsertSettings(payload).then(function() {
+        toast('Contact info saved!');
+      }).catch(function(e) { toast(e.message, 'error'); });
+    }
+
+    // ── Social Links ──
+    function openSocialModal(data) {
+      editingType = 'social';
+      editingId = data ? data.id : null;
+      showModal(
+        '<h2>' + (data ? 'Edit' : 'Add') + ' Social Link</h2>' +
+        '<p class="sub">' + (data ? 'Update' : 'Add a new') + ' social media link</p>' +
+        '<div class="grid-3">' +
+          '<div class="form-group"><label>Platform</label><input id="soc-platform" value="' + esc(data ? data.platform : '') + '" placeholder="Facebook" /></div>' +
+          '<div class="form-group"><label>URL</label><input id="soc-url" value="' + esc(data ? data.url : '') + '" placeholder="https://facebook.com/..." /></div>' +
+          '<div class="form-group"><label>Label</label><input id="soc-label" value="' + esc(data ? data.label : '') + '" /></div>' +
+        '</div>' +
+        '<div class="flex gap-2 mt-6" style="justify-content:flex-end">' +
+          '<button class="btn btn-secondary" onclick="closeModal()">Cancel</button>' +
+          '<button class="btn btn-primary" onclick="saveSocial()">' + (data ? 'Update' : 'Create') + '</button>' +
+        '</div>'
+      );
+    }
+
+    function editSocial(id) {
+      api('/rest/v1/social_links?select=*&id=eq.' + id).then(function(data) {
+        if (data && data.length) openSocialModal(data[0]);
+      });
+    }
+
+    function saveSocial() {
+      var payload = {
+        platform: document.getElementById('soc-platform').value,
+        url: document.getElementById('soc-url').value,
+        label: document.getElementById('soc-label').value
+      };
+      var promise = editingId ? updateRow('social_links', editingId, payload) : insertRow('social_links', payload);
+      promise.then(function() {
+        toast(editingId ? 'Link updated!' : 'Link created!');
+        closeModal();
+        loadTab('contacts');
+      }).catch(function(e) { toast(e.message, 'error'); });
+    }
+
+    function deleteSocial(id) {
+      if (!confirm('Delete this social link?')) return;
+      deleteRow('social_links', id).then(function() {
+        toast('Deleted!');
+        loadTab('contacts');
+      }).catch(function(e) { toast(e.message, 'error'); });
+    }
+
+    // ── Modal helpers ──
+    function showModal(html) {
+      var overlay = document.getElementById('modal-overlay');
+      if (!overlay) {
+        overlay = document.createElement('div');
+        overlay.id = 'modal-overlay';
+        overlay.className = 'modal-overlay';
+        overlay.addEventListener('click', function(e) { if (e.target === overlay) closeModal(); });
+        document.body.appendChild(overlay);
+      }
+      overlay.innerHTML = '<div class="modal">' + html + '</div>';
+      overlay.classList.add('open');
+    }
+
+    function closeModal() {
+      var overlay = document.getElementById('modal-overlay');
+      if (overlay) overlay.classList.remove('open');
+      editingId = null;
+      editingType = null;
+    }
+
+    // ── Logout ──
+    function confirmLogout() {
+      showModal(
+        '<h2>Sign out</h2>' +
+        '<p class="sub">Are you sure you want to log out?</p>' +
+        '<div class="flex gap-2 mt-6" style="justify-content:flex-end">' +
+          '<button class="btn btn-secondary" onclick="closeModal()">Cancel</button>' +
+          '<button class="btn btn-primary" onclick="doLogout()" style="background:#ef4444;color:white">Logout</button>' +
+        '</div>'
+      );
+    }
+
+    function doLogout() {
+      localStorage.removeItem('sb-gvruvablasbqakipzjau-auth-token');
+      window.location.href = '/';
+    }
+
+    checkAuth();
+  </script>
+</body>
+</html>
