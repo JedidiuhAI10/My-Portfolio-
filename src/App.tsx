@@ -1385,10 +1385,11 @@ export default function App() {
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => {
-      if (data.session) setIsLoggedIn(true);
+      if (data.session) window.location.href = "/admin.html";
     });
     const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
       setIsLoggedIn(!!session);
+      if (session) window.location.href = "/admin.html";
     });
     return () => listener?.subscription.unsubscribe();
   }, []);
