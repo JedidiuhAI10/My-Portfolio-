@@ -6,38 +6,8 @@ import { useState, useEffect, useRef } from "react"
 import { motion, AnimatePresence, useMotionValue, useSpring, useTransform } from "framer-motion"
 import { LinkPreview } from "@/components/ui/link-preview"
 
-const testimonials = [
-  {
-    quote: "100/10 sa pag creat ng portfolio. Super ganda and will be helpful for clients!! 🩵",
-    author: "Maiden Macasaet",
-    role: "Client",
-    company: "Portfolio Review",
-    image: "/images/test.png",
-  },
-  {
-    quote: "Very approachable and professional. Sir Ramos took time to understand my background and my skills, resulting in a very organized presentation of my work. His work will definitely help me in finding potential clients. Thank You, Sir!",
-    author: "Deen Hazel Maralit",
-    role: "Client",
-    company: "Portfolio Review",
-    image: "/images/test1.png",
-  },
-  {
-    quote: "Magaling si kuya gumawa ng portfolio ang bilis lang nya nagawa and nakuha nya yung gusto ko plus unli revision pa saknya hehe",
-    author: "Justin Slvdr",
-    role: "Client",
-    company: "Portfolio Review",
-    image: "/images/test2.png",
-  },
-  {
-    quote: "If you are aspirant freelancer having hard time to create Portfolio Website . This is man is approachable and friendly package . Thank you to you bro",
-    author: "Clark AJ Bactul",
-    role: "Client",
-    company: "Portfolio Review",
-    image: "/images/test3.png",
-  },
-]
-
-export function Testimonial() {
+export function Testimonial({ testimonials }: { testimonials?: { quote: string; author: string; role: string; company: string; image: string }[] }) {
+  if (!testimonials || testimonials.length === 0) return null
   const [activeIndex, setActiveIndex] = useState(0)
   const [isPaused, setIsPaused] = useState(false)
   const containerRef = useRef<HTMLDivElement>(null)
