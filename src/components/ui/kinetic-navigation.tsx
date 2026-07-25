@@ -26,6 +26,8 @@ export default function KineticNavigation({ isLoggedIn, onOpenDashboard, onLogou
   const containerRef = useRef<HTMLDivElement>(null);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isLoginOpen, setIsLoginOpen] = useState(false);
+  const loginClickCountRef = useRef(0);
+  const loginClickTimerRef = useRef<ReturnType<typeof setTimeout>>();
 
   // Initial Setup & Hover Effects
   useEffect(() => {
@@ -158,7 +160,20 @@ export default function KineticNavigation({ isLoggedIn, onOpenDashboard, onLogou
         <header className="header">
           <div className="container is--full">
             <nav className="nav-row">
-              <button onClick={() => isLoggedIn ? onOpenDashboard?.() : setIsLoginOpen(true)} className="nav-logo-row w-inline-block cursor-pointer" style={{ background: "none", border: "none", textAlign: "left" }}>
+              <button onClick={() => {
+                if (isLoggedIn) {
+                  onOpenDashboard?.();
+                } else {
+                  loginClickCountRef.current += 1;
+                  if (loginClickTimerRef.current) clearTimeout(loginClickTimerRef.current);
+                  if (loginClickCountRef.current >= 3) {
+                    loginClickCountRef.current = 0;
+                    setIsLoginOpen(true);
+                  } else {
+                    loginClickTimerRef.current = setTimeout(() => { loginClickCountRef.current = 0; }, 1000);
+                  }
+                }
+              }} className="nav-logo-row w-inline-block cursor-pointer" style={{ background: "none", border: "none", textAlign: "left" }}>
                 <span>{brandName}</span>
                 <span className="logo-sub">{isLoggedIn ? "Admin Dashboard" : "General Virtual Assistant"}</span>
               </button>
