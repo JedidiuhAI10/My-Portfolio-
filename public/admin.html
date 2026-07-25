@@ -351,8 +351,8 @@ const serviceRoleKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmF
       statusEl.textContent = 'Uploading...';
       statusEl.style.color = 'rgba(245,242,238,0.5)';
       try {
-        var publicUrl = await uploadFile(file, folder);
-        textInput.value = publicUrl;
+        var path = await uploadFile(file, folder);
+        textInput.value = getPublicUrl(path);
         statusEl.textContent = 'Uploaded successfully!';
         statusEl.style.color = '#4ade80';
         fileInput.value = '';
