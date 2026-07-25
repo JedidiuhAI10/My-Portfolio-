@@ -716,7 +716,7 @@ function HeroSection({
   const scale = useTransform(scrollY, [0, 600], [1, 0.95]);
 
   return (
-    <section id="home" className="relative h-screen">
+    <section id="home" className="relative min-h-screen">
       <div className="absolute inset-0 z-0">
         <Ferrofluid
           colors={['#A78873', '#C4A882', '#8B6B4F']}
@@ -738,18 +738,18 @@ function HeroSection({
       </div>
       <motion.div
         style={{ opacity, scale }}
-        className="sticky top-0 h-screen flex flex-col items-end z-10 pointer-events-none pt-32"
+        className="sticky top-0 min-h-screen flex flex-col items-end z-10 pointer-events-none pt-20 sm:pt-32"
       >
-        <div className="mx-auto grid w-full max-w-7xl items-end gap-12 px-5 pb-24 md:pb-32 lg:grid-cols-[1fr_0.64fr] lg:px-8">
+        <div className="mx-auto grid w-full max-w-7xl items-end gap-8 px-5 pb-16 md:pb-32 lg:grid-cols-[1fr_0.64fr] lg:px-8">
           <motion.div
             style={{ y: titleY }}
             initial="hidden"
             animate="visible"
             variants={fadeUpVariants}
             transition={{ duration: 0.8, ease: "easeOut" }}
-            className="pb-12 lg:pb-24"
+            className="pb-8 lg:pb-24"
           >
-            <h1 className="max-w-5xl text-5xl font-semibold leading-[0.94] tracking-[-0.055em] text-[#F5F2EE] md:text-7xl lg:text-8xl">
+            <h1 className="max-w-5xl text-4xl font-semibold leading-[0.94] tracking-[-0.055em] text-[#F5F2EE] sm:text-5xl md:text-7xl lg:text-8xl">
               <WaveText text={title} />
             </h1>
             <p className="mt-8 max-w-2xl text-lg leading-8 text-[rgba(245,242,238,0.75)] md:text-xl">
@@ -775,7 +775,7 @@ function HeroSection({
             initial={{ opacity: 0, y: 40, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 1, delay: 0.15, ease: "easeOut" }}
-            className="relative mx-auto h-[40vh] min-h-[280px] w-full max-w-[520px] self-end sm:h-[48vh] sm:min-h-[420px] lg:h-[78vh] group pointer-events-auto"
+            className="relative mx-auto h-[45vh] min-h-[300px] w-full max-w-full self-end sm:h-[48vh] sm:min-h-[420px] sm:max-w-[520px] lg:h-[78vh] group pointer-events-auto"
           >
             <div className="absolute inset-x-8 bottom-0 top-12 border border-[#745D4B]/55" />
             {/* BorderGlow wrapper on desktop only; plain img on mobile */}
@@ -1042,7 +1042,7 @@ function ToolsSection({ tools: toolsData }: { tools?: any[] }) {
           </p>
         </motion.div>
 
-        <div className="mt-16 grid grid-cols-2 gap-6">
+        <div className="mt-16 grid grid-cols-1 gap-6 sm:grid-cols-2">
           {catsToRender.map((category, catIdx) => (
             <motion.div
               key={category.name}
@@ -1059,7 +1059,7 @@ function ToolsSection({ tools: toolsData }: { tools?: any[] }) {
                 </span>
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
                 {category.tools.map((tool) => {
                   const content = (
                     <div className="group flex items-center gap-3 border border-[rgba(245,242,238,0.06)] bg-[rgba(245,242,238,0.015)] px-4 py-3 transition-all duration-300 hover:border-[#A78873]/25 hover:bg-[#A78873]/5 hover:shadow-[0_0_25px_rgba(167,136,115,0.08)]">
@@ -1166,12 +1166,12 @@ function ExperienceSection({
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#A78873]/[0.02] to-transparent pointer-events-none" />
 
       <div className="mx-auto grid max-w-7xl gap-14 px-5 lg:grid-cols-[0.7fr_1.3fr] lg:px-8">
-        <div className="relative z-10">
+        <div className="relative z-10 text-center md:text-left">
           <SectionLabel>Experience</SectionLabel>
           <TextReveal
             as="h2"
             text="Professional Experience"
-            className="mt-5 text-4xl font-semibold tracking-[-0.045em] text-[#F5F2EE] md:text-6xl"
+            className="mt-5 text-4xl font-semibold tracking-[-0.045em] text-[#F5F2EE] text-center md:text-left md:text-6xl"
             color="#F5F2EE"
             hoverColor="#A78873"
           />
@@ -1379,16 +1379,16 @@ function ContactSection({
       />
 
       <div className="relative z-20 mx-auto grid max-w-7xl gap-16 px-5 lg:grid-cols-[0.85fr_1.15fr] lg:px-8">
-        <div>
+        <div className="text-center md:text-left">
           <SectionLabel>Next step</SectionLabel>
           <TextReveal
             as="h2"
             text="Ready to Build a More Efficient Business?"
-            className="mt-5 text-4xl font-semibold tracking-[-0.045em] text-[#F5F2EE] md:text-6xl"
+            className="mt-5 text-4xl font-semibold tracking-[-0.045em] text-[#F5F2EE] text-center md:text-left md:text-6xl"
             color="#F5F2EE"
             hoverColor="#A78873"
           />
-          <p className="mt-7 text-lg leading-8 text-[rgba(245,242,238,0.72)]">
+          <p className="mt-7 text-lg leading-8 text-[rgba(245,242,238,0.72)] text-center md:text-left">
             Let's discuss how virtual assistance and administrative support can help
             your business run more smoothly.
           </p>
@@ -1466,7 +1466,7 @@ function ContactSection({
             </div>
           </div>
 
-          <div className="mt-10 flex gap-4">
+          <div className="mt-10 flex gap-4 justify-center md:justify-start">
             {(customSocialLinks || []).map((link, i) => (
               <a
                 key={i}
