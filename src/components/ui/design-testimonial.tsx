@@ -6,7 +6,7 @@ import { useState, useEffect, useRef } from "react"
 import { motion, AnimatePresence, useMotionValue, useSpring, useTransform } from "framer-motion"
 import { LinkPreview } from "@/components/ui/link-preview"
 
-export function Testimonial({ testimonials }: { testimonials?: { quote: string; author: string; role: string; company: string; image: string }[] }) {
+export function Testimonial({ testimonials, email }: { testimonials?: { quote: string; author: string; role: string; company: string; image: string }[]; email?: string }) {
   if (!testimonials || testimonials.length === 0) return null
   const [activeIndex, setActiveIndex] = useState(0)
   const [isPaused, setIsPaused] = useState(false)
@@ -255,7 +255,7 @@ export function Testimonial({ testimonials }: { testimonials?: { quote: string; 
               className="mt-8"
             >
               <a
-                href="https://www.facebook.com/CodeVisionPH/reviews"
+                href={`https://mail.google.com/mail/?view=cm&fs=1&to=${email || "Rozelramos17@gmail.com"}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="cursor-target group inline-flex items-center gap-2 border border-[#A78873] px-5 py-3 text-xs font-medium uppercase tracking-[0.15em] text-[#F5F2EE] transition hover:bg-[#A78873] hover:text-[#171614]"

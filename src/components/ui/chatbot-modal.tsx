@@ -34,7 +34,7 @@ const knowledgeBase: { keywords: string[]; response: string }[] = [
   {
     keywords: ["contact", "email", "phone", "reach", "message", "hire", "connect"],
     response:
-      "You can reach Jedidiuh through:\n\n📧 **Email:** jedidiuhibanez@outlook.com / jedidiuhibanez@gmail.com / Jedidiuh.ibanez@icloud.com\n📞 **Phone:** 09985962001\n\nYou can also book a discovery call via Calendly or send a message through the contact form on this site!",
+      "You can reach Jedidiuh through:\n\n📧 **Email:** Rozelramos17@gmail.com\n📞 **Phone:** +639985962001\n\nYou can also book a discovery call via Calendly or send a message through the contact form on this site!",
   },
   {
     keywords: ["experience", "background", "work history", "career", "past", "previous"],

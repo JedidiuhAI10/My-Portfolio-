@@ -1,5 +1,5 @@
 /**
- * Google Apps Script - Contact Form Handler for Jedidiuh Ibanez Portfolio
+ * Google Apps Script - Contact Form Email Handler
  *
  * SETUP INSTRUCTIONS:
  * 1. Go to https://script.google.com
@@ -15,8 +15,6 @@
 
 // ============ CONFIGURATION ============
 const RECIPIENT_EMAIL = "jedidiuhibanez@gmail.com";
-const SHEET_ID = "1rfiFnvyv0nHXIifm48MRxngl7wjW9UGYnSio1qoM1uo";
-const SHEET_NAME = "Contact Submissions";
 // =======================================
 
 function doGet(e) {
@@ -34,9 +32,6 @@ function doPost(e) {
       return jsonResponse(400, "Name, email, and message are required.");
     }
 
-    // Save to Google Sheet
-    saveToSheet(data);
-
     // Send notification email to you
     sendNotification(data);
 
@@ -47,51 +42,6 @@ function doPost(e) {
   } catch (err) {
     return jsonResponse(500, "Server error: " + err.message);
   }
-}
-
-function saveToSheet(data) {
-  const ss = SpreadsheetApp.openById(SHEET_ID);
-  let sheet = ss.getSheetByName(SHEET_NAME);
-
-  // Create sheet with headers if it doesn't exist
-  if (!sheet) {
-    sheet = ss.insertSheet(SHEET_NAME);
-    sheet.appendRow([
-      "Timestamp",
-      "Name",
-      "Email",
-      "Company",
-      "Project Type",
-      "Budget",
-      "Message"
-    ]);
-
-    // Format header row
-    const headerRange = sheet.getRange(1, 1, 1, 7);
-    headerRange.setFontWeight("bold");
-    headerRange.setBackground("#A78873");
-    headerRange.setFontColor("#171614");
-
-    // Set column widths
-    sheet.setColumnWidth(1, 180);
-    sheet.setColumnWidth(2, 150);
-    sheet.setColumnWidth(3, 200);
-    sheet.setColumnWidth(4, 150);
-    sheet.setColumnWidth(5, 150);
-    sheet.setColumnWidth(6, 120);
-    sheet.setColumnWidth(7, 400);
-  }
-
-  // Append the new submission
-  sheet.appendRow([
-    new Date().toLocaleString("en-US", { timeZone: "Asia/Manila" }),
-    data.name,
-    data.email,
-    data.company || "N/A",
-    data.projectType || "N/A",
-    data.budget || "N/A",
-    data.message
-  ]);
 }
 
 function sendNotification(data) {
@@ -141,13 +91,6 @@ function sendNotification(data) {
                       <td style="padding: 14px 0; border-bottom: 1px solid rgba(245,242,238,0.06);">
                         <p style="margin: 0; font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; color: rgba(167,136,115,0.5);">Project Type</p>
                         <p style="margin: 6px 0 0; font-size: 14px; color: #F5F2EE;">${data.projectType}</p>
-                      </td>
-                    </tr>` : ''}
-                    ${data.budget ? `
-                    <tr>
-                      <td style="padding: 14px 0; border-bottom: 1px solid rgba(245,242,238,0.06);">
-                        <p style="margin: 0; font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; color: rgba(167,136,115,0.5);">Budget</p>
-                        <p style="margin: 6px 0 0; font-size: 14px; color: #F5F2EE;">${data.budget}</p>
                       </td>
                     </tr>` : ''}
                   </table>
@@ -276,7 +219,7 @@ function sendAutoReply(data) {
                   <p style="margin: 0; font-size: 11px; color: rgba(245,242,238,0.2); text-align: center;">
                     <span style="color: rgba(167,136,115,0.5);">jedidiuhibanez@gmail.com</span>
                     <span style="margin: 0 8px; color: rgba(245,242,238,0.1);">|</span>
-                    <a href="tel:+639985962001" style="color: rgba(167,136,115,0.5); text-decoration: none;">09985962001</a>
+                    <a href="tel:+639985962001" style="color: rgba(167,136,115,0.5); text-decoration: none;">+639985962001</a>
                   </p>
                   <p style="margin: 12px 0 0; font-size: 10px; color: rgba(245,242,238,0.15); text-align: center;">
                     This is an automated reply. For anything else, feel free to email me directly.
@@ -292,7 +235,7 @@ function sendAutoReply(data) {
     </html>
   `;
 
-  GmailApp.sendEmail(data.email, subject, "Hi " + firstName + ",\n\nThank you for reaching out! I've received your message and will get back to you within 24 hours.\n\nBest regards,\nJedidiuh Ibanez\nGeneral Virtual Assistant\njedidiuhibanez@gmail.com | 09985962001", {
+  GmailApp.sendEmail(data.email, subject, "Hi " + firstName + ",\n\nThank you for reaching out! I've received your message and will get back to you within 24 hours.\n\nBest regards,\nJedidiuh Ibanez\nGeneral Virtual Assistant\njedidiuhibanez@gmail.com | +639985962001", {
     htmlBody: htmlBody,
     name: "Jedidiuh Ibanez"
   });

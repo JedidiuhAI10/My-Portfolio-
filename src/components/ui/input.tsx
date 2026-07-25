@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { cn } from "@/utils/cn";
 
 interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
-  label: string;
+  label?: string;
   value: string;
   className?: string;
 }
@@ -50,7 +50,7 @@ export const Input = ({
         initial="initial"
         animate={showLabel ? "animate" : "initial"}
       >
-        {label.split("").map((char, index) => (
+        {label?.split("").map((char, index) => (
           <motion.span
             key={index}
             className="inline-block text-sm"

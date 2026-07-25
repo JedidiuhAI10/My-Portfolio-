@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -87,6 +87,38 @@
     select option { background:#1A1916; color:#F5F2EE; }
     textarea { resize: vertical; min-height: 80px; }
     input::placeholder, textarea::placeholder { color: rgba(245,242,238,0.2); }
+    /* Datalist styling */
+    datalist { background: #1A1916; border: 1px solid rgba(245,242,238,0.1); }
+    datalist option { padding: 8px 12px; color: #F5F2EE; background: #1A1916; }
+    datalist option:hover { background: rgba(167,136,115,0.15); }
+
+    /* Custom Dropdown */
+    .custom-dropdown { position: relative; }
+    .custom-dropdown input { width: 100%; padding-right: 36px; }
+    .dropdown-arrow {
+      position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+      cursor: pointer; color: rgba(245,242,238,0.4); transition: color .2s;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .dropdown-arrow:hover { color: #A78873; }
+    .dropdown-options {
+      display: none; position: fixed; top: auto; left: auto; right: auto;
+      background: #1A1916; border: 1px solid rgba(245,242,238,0.1);
+      max-height: 200px; overflow-y: auto; z-index: 10000;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+    }
+    .dropdown-options.show { display: block; }
+    .dropdown-option {
+      padding: 10px 14px; font-size: 13px; color: rgba(245,242,238,0.7);
+      cursor: pointer; transition: all .15s; border-bottom: 1px solid rgba(245,242,238,0.04);
+    }
+    .dropdown-option:last-child { border-bottom: none; }
+    .dropdown-option:hover { background: rgba(167,136,115,0.1); color: #F5F2EE; }
+    .dropdown-option.selected { background: rgba(167,136,115,0.15); color: #A78873; }
+    .dropdown-option.create-new {
+      color: #A78873; font-style: italic; border-top: 1px solid rgba(245,242,238,0.08);
+    }
+    .dropdown-option.create-new:hover { background: rgba(167,136,115,0.15); }
 
     /* ── Buttons ── */
     .btn {
@@ -158,7 +190,7 @@
     .modal {
       background: #171614; border: 1px solid rgba(167,136,115,0.25);
       padding: 32px; width: 100%; max-width: 600px; max-height: 90vh;
-      overflow-y: auto; margin: 16px;
+      overflow-y: auto; margin: 16px; position: relative; z-index: 9999;
     }
     .modal h2 { font-size: 18px; font-weight: 600; margin-bottom: 4px; }
     .modal p.sub { font-size: 13px; color: rgba(245,242,238,0.4); margin-bottom: 24px; }
@@ -219,6 +251,7 @@ const serviceRoleKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmF
     async function api(url, opts) {
       opts = opts || {};
       var headers = { 'Content-Type': 'application/json', 'apikey': anonKey };
+      if (accessToken) headers['Authorization'] = 'Bearer ' + accessToken;
       if (opts.headers) { for (var k in opts.headers) headers[k] = opts.headers[k]; }
       var res = await fetch(SUPABASE_URL + url, { method: opts.method || 'GET', body: opts.body, headers: headers });
       if (!res.ok) {
@@ -270,7 +303,7 @@ const serviceRoleKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmF
         var errText = await res.text();
         throw new Error('Upload failed: ' + (errText || res.statusText));
       }
-      return getPublicUrl(path);
+      return path;
     }
 
     function renderImageField(id, currentValue, folder, labelText) {
@@ -346,7 +379,7 @@ const serviceRoleKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmF
     function iconLogout() { return '<svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6a2.25 2.25 0 0 0-2.25 2.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15m3 0 3-3m0 0-3-3m3 3H9"/></svg>'; }
     function iconX() { return '<svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg>'; }
     function iconSettings() { return '<svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 0 1 1.37.49l1.296 2.247a1.125 1.125 0 0 1-.26 1.431l-1.003.827c-.293.24-.438.613-.431.992a6.759 6.759 0 0 1 0 .255c-.007.378.138.75.43.99l1.005.828c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 0 1-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 0 1-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 0 1-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 0 1-1.369-.49l-1.297-2.247a1.125 1.125 0 0 1 .26-1.431l1.004-.827c.292-.24.437-.613.43-.992a6.932 6.932 0 0 1 0-.255c.007-.378-.138-.75-.43-.99l-1.004-.828a1.125 1.125 0 0 1-.26-1.43l1.297-2.247a1.125 1.125 0 0 1 1.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/></svg>'; }
-    function iconKey() { return '<svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 5.25a3 3 0 0 1 3 3m3 0a6 6 0 0 1-7.029 5.912c-.563-.097-1.159.026-1.563.43L10.5 17.25H8.25v2.25H6v2.25H2.25v-2.818c0-.597.237-1.17.659-1.591l6.499-6.499c.404-.404.527-1 .43-1.563A6 6 0 1 1 21.75 8.25Z"/></svg>'; }
+    function iconWrench() { return '<svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75a4.5 4.5 0 0 1-4.884 4.484c-.076-.002-.15-.004-.228-.006a.75.75 0 0 0-.527.146l-9.34 7.428a2.25 2.25 0 0 1-2.966-3.384l7.428-9.34a.75.75 0 0 0 .146-.527c-.002-.078-.004-.152-.006-.228A4.5 4.5 0 1 1 21.75 6.75Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75 9 15.75"/></svg>'; }
 
     function renderApp() {
       document.getElementById('app').innerHTML =
@@ -361,6 +394,8 @@ const serviceRoleKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmF
               '<button class="nav-item" data-tab="about" onclick="switchTab(\'about\')">' + iconUser() + '<span>About</span></button>' +
               '<button class="nav-item" data-tab="experiences" onclick="switchTab(\'experiences\')">' + iconBriefcase() + '<span>Experience</span></button>' +
               '<button class="nav-item" data-tab="testimonials" onclick="switchTab(\'testimonials\')">' + iconStar() + '<span>Testimonials</span></button>' +
+              '<button class="nav-item" data-tab="tools" onclick="switchTab(\'tools\')">' + iconWrench() + '<span>Tools</span></button>' +
+              '<button class="nav-item" data-tab="competencies" onclick="switchTab(\'competencies\')">' + iconSettings() + '<span>Competencies</span></button>' +
               '<button class="nav-item" data-tab="contacts" onclick="switchTab(\'contacts\')">' + iconMail() + '<span>Contacts</span></button>' +
               '<button class="nav-item" data-tab="general" onclick="switchTab(\'general\')">' + iconSettings() + '<span>General</span></button>' +
             '</nav>' +
@@ -380,6 +415,8 @@ const serviceRoleKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmF
               '<div id="tab-about" class="tab-content"></div>' +
               '<div id="tab-experiences" class="tab-content"></div>' +
               '<div id="tab-testimonials" class="tab-content"></div>' +
+              '<div id="tab-tools" class="tab-content"></div>' +
+              '<div id="tab-competencies" class="tab-content"></div>' +
               '<div id="tab-contacts" class="tab-content"></div>' +
               '<div id="tab-general" class="tab-content"></div>' +
             '</div>' +
@@ -389,7 +426,7 @@ const serviceRoleKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmF
       setTimeout(showGreeting, 500);
     }
 
-    var pageTitles = { hero: ['Hero', 'Manage your hero section content'], about: ['About', 'Manage your about section content'], experiences: ['Experience', 'Manage your work experience entries'], testimonials: ['Testimonials', 'Manage your testimonials'], contacts: ['Contacts', 'Manage your contact information and social links'], general: ['General Settings', 'Manage your account and security'] };
+    var pageTitles = { hero: ['Hero', 'Manage your hero section content'], about: ['About', 'Manage your about section content'], experiences: ['Experience', 'Manage your work experience entries'], testimonials: ['Testimonials', 'Manage your testimonials'], tools: ['Tools', 'Manage the tools you use'], competencies: ['Core Competencies', 'Manage your skills and core competencies'], contacts: ['Contacts', 'Manage your contact information and social links'], general: ['General Settings', 'Manage your account and security'] };
 
     function switchTab(name) {
       currentTab = name;
@@ -412,6 +449,8 @@ const serviceRoleKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmF
       else if (name === 'about') renderAbout(el);
       else if (name === 'experiences') renderExperiences(el);
       else if (name === 'testimonials') renderTestimonials(el);
+      else if (name === 'tools') renderTools(el);
+      else if (name === 'competencies') renderCompetencies(el);
       else if (name === 'contacts') renderContacts(el);
       else if (name === 'general') renderGeneral(el);
     }
@@ -427,12 +466,10 @@ const serviceRoleKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmF
       about_label: 'About',
       about_bio: 'I am a dedicated, hardworking professional committed to becoming a reliable, valuable team member. With proven customer service experience, I excel at building strong communication and lasting client relationships. I am adept at handling diverse needs with professionalism, following structured processes while remaining flexible to unique situations. My strengths in communication, problem-solving, and multitasking allow me to enhance client satisfaction and support operational efficiency. Above all, I am driven to contribute to business growth by delivering consistent quality service and fostering customer loyalty.',
       about_image: '/images/about.png',
-      contact_email_primary: 'jedidiuhibanez@outlook.com',
-      contact_email_secondary: 'jedidiuhibanez@gmail.com',
-      contact_email_tertiary: 'Jedidiuh.ibanez@icloud.com',
-      contact_phone: '09985962001',
-      contact_viber: '+639985062001',
-      contact_whatsapp: '639985062001',
+      contact_email_primary: 'Rozelramos17@gmail.com',
+      contact_phone: '+639985962001',
+      contact_viber: '+639985962001',
+      contact_whatsapp: '+639985962001',
       calendly_url: 'https://calendly.com/jhiyo/30min',
       calendly_label: 'Schedule a Discovery Call',
       cv_url: '/pdf/Jedidiuh Ibanez.pdf',
@@ -569,7 +606,7 @@ const serviceRoleKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmF
     }
 
     function renderExperiences(el) {
-      selectAll('experiences').then(function(data) {
+      api('/rest/v1/experiences?select=*&order=id.desc').then(function(data) {
         var html = '<div class="flex justify-between items-center mb-4"><div class="card-title" style="margin-bottom:0">Work Experience</div><button class="btn btn-primary btn-sm" onclick="openExperienceModal()">+ Add</button></div>';
         if (!data || !data.length) {
           html += '<div class="empty">No experiences yet. Click "+ Add" to create one.</div>';
@@ -737,6 +774,119 @@ const serviceRoleKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmF
       }).catch(function(e) { toast(e.message, 'error'); });
     }
 
+    // ── Core Competencies ──
+    var ICONS_LIST = [
+      { label: 'Mail', svg: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>' },
+      { label: 'Calendar', svg: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg>' },
+      { label: 'File', svg: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>' },
+      { label: 'Users', svg: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>' },
+      { label: 'Pen', svg: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>' },
+      { label: 'Message', svg: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>' },
+      { label: 'Clock', svg: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>' },
+      { label: 'Zap', svg: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>' },
+      { label: 'Search', svg: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>' },
+      { label: 'Globe', svg: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>' },
+      { label: 'Star', svg: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>' },
+      { label: 'Shield', svg: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>' }
+    ];
+
+    function renderCompetencies(el) {
+      selectAll('competencies').then(function(data) {
+        var html = '<div class="flex justify-between items-center mb-4"><div class="card-title" style="margin-bottom:0">Core Competencies</div><button class="btn btn-primary btn-sm" onclick="openCompetencyModal()">+ Add</button></div>';
+        if (!data || !data.length) {
+          html += '<div class="empty">No competencies yet. Click "+ Add" to create one.</div>';
+        } else {
+          for (var i = 0; i < data.length; i++) {
+            var item = data[i];
+            html +=
+              '<div class="card">' +
+                '<div class="card-header">' +
+                  '<div class="flex items-center gap-3">' +
+                    '<div style="width:40px;height:40px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(245,242,238,0.1);color:#A78873">' + (item.icon_svg || '') + '</div>' +
+                    '<div><strong>' + esc(item.title) + '</strong><div class="text-xs mt-1" style="color:rgba(245,242,238,0.5)">' + esc(item.description) + '</div></div>' +
+                  '</div>' +
+                  '<div class="flex gap-2">' +
+                    '<button class="btn btn-secondary btn-sm" onclick="editCompetency(' + item.id + ')">Edit</button>' +
+                    '<button class="btn btn-danger btn-sm" onclick="deleteCompetency(' + item.id + ')">Delete</button>' +
+                  '</div>' +
+                '</div>' +
+              '</div>';
+          }
+        }
+        el.innerHTML = html;
+      }).catch(function(e) { el.innerHTML = '<p class="text-xs" style="color:#ef4444">' + esc(e.message) + '</p>'; });
+    }
+
+    function openCompetencyModal(data) {
+      editingType = 'competency';
+      editingId = data ? data.id : null;
+      var selectedIcon = data ? data.icon_label : 'Mail';
+      var iconOptions = '';
+      for (var i = 0; i < ICONS_LIST.length; i++) {
+        iconOptions += '<option value="' + ICONS_LIST[i].label + '"' + (ICONS_LIST[i].label === selectedIcon ? ' selected' : '') + '>' + ICONS_LIST[i].label + '</option>';
+      }
+      showModal(
+        '<h2>' + (data ? 'Edit' : 'Add') + ' Competency</h2>' +
+        '<p class="sub">' + (data ? 'Update' : 'Create a new') + ' core competency</p>' +
+        '<div class="form-group"><label>Title</label><input id="comp-title" value="' + esc(data ? data.title : '') + '" placeholder="e.g., Email Management" /></div>' +
+        '<div class="form-group"><label>Description</label><textarea id="comp-description" rows="3" placeholder="Brief description of this competency...">' + esc(data ? data.description : '') + '</textarea></div>' +
+        '<div class="form-group"><label>Icon</label><select id="comp-icon" onchange="previewIcon()">' + iconOptions + '</select></div>' +
+        '<div class="form-group"><label>Preview</label><div id="comp-preview" style="width:48px;height:48px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(245,242,238,0.1);color:#A78873">' + (data ? data.icon_svg : ICONS_LIST[0].svg) + '</div></div>' +
+        '<div class="flex gap-2 mt-6" style="justify-content:flex-end">' +
+          '<button class="btn btn-secondary" onclick="closeModal()">Cancel</button>' +
+          '<button class="btn btn-primary" onclick="saveCompetency()">' + (data ? 'Update' : 'Create') + '</button>' +
+        '</div>'
+      );
+    }
+
+    function previewIcon() {
+      var label = document.getElementById('comp-icon').value;
+      for (var i = 0; i < ICONS_LIST.length; i++) {
+        if (ICONS_LIST[i].label === label) {
+          document.getElementById('comp-preview').innerHTML = ICONS_LIST[i].svg;
+          break;
+        }
+      }
+    }
+
+    function getIconSvg(label) {
+      for (var i = 0; i < ICONS_LIST.length; i++) {
+        if (ICONS_LIST[i].label === label) return ICONS_LIST[i].svg;
+      }
+      return ICONS_LIST[0].svg;
+    }
+
+    function editCompetency(id) {
+      api('/rest/v1/competencies?select=*&id=eq.' + id).then(function(data) {
+        if (data && data.length) openCompetencyModal(data[0]);
+        else toast('Competency not found (id=' + id + ')', 'error');
+      }).catch(function(e) { toast('Edit failed: ' + e.message, 'error'); });
+    }
+
+    function saveCompetency() {
+      var iconLabel = document.getElementById('comp-icon').value;
+      var payload = {
+        title: document.getElementById('comp-title').value,
+        description: document.getElementById('comp-description').value,
+        icon_label: iconLabel,
+        icon_svg: getIconSvg(iconLabel)
+      };
+      var promise = editingId ? updateRow('competencies', editingId, payload) : insertRow('competencies', payload);
+      promise.then(function() {
+        toast(editingId ? 'Competency updated!' : 'Competency created!');
+        closeModal();
+        loadTab('competencies');
+      }).catch(function(e) { toast(e.message, 'error'); });
+    }
+
+    function deleteCompetency(id) {
+      if (!confirm('Delete this competency?')) return;
+      deleteRow('competencies', id).then(function() {
+        toast('Deleted!');
+        loadTab('competencies');
+      }).catch(function(e) { toast(e.message, 'error'); });
+    }
+
     // ── Contacts ──
     function renderContacts(el) {
       Promise.all([
@@ -768,15 +918,11 @@ const serviceRoleKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmF
             '<div class="card-title">Contact Information</div>' +
             '<div class="grid-2">' +
               '<div class="form-group"><label>Primary Email</label><input id="c-email1" value="' + esc(d.contact_email_primary) + '" /></div>' +
-              '<div class="form-group"><label>Secondary Email</label><input id="c-email2" value="' + esc(d.contact_email_secondary) + '" /></div>' +
+              '<div class="form-group"><label>Phone Number</label><div style="display:flex;align-items:center;border:1px solid rgba(245,242,238,0.08);background:rgba(245,242,238,0.03);border-radius:2px"><span style="padding:10px 0 10px 14px;font-size:14px;color:rgba(245,242,238,0.5);border-right:1px solid rgba(245,242,238,0.08)">+63</span><input id="c-phone" value="' + esc((d.contact_phone || '').replace(/^\+?63/, '')) + '" style="border:none;background:transparent;border-radius:0" /></div></div>' +
             '</div>' +
             '<div class="grid-2">' +
-              '<div class="form-group"><label>Tertiary Email</label><input id="c-email3" value="' + esc(d.contact_email_tertiary) + '" /></div>' +
-              '<div class="form-group"><label>Phone Number</label><input id="c-phone" value="' + esc(d.contact_phone) + '" /></div>' +
-            '</div>' +
-            '<div class="grid-2">' +
-              '<div class="form-group"><label>Viber Number</label><input id="c-viber" value="' + esc(d.contact_viber) + '" /></div>' +
-              '<div class="form-group"><label>WhatsApp Number</label><input id="c-whatsapp" value="' + esc(d.contact_whatsapp) + '" /></div>' +
+              '<div class="form-group"><label>Viber Number</label><div style="display:flex;align-items:center;border:1px solid rgba(245,242,238,0.08);background:rgba(245,242,238,0.03);border-radius:2px"><span style="padding:10px 0 10px 14px;font-size:14px;color:rgba(245,242,238,0.5);border-right:1px solid rgba(245,242,238,0.08)">+63</span><input id="c-viber" value="' + esc((d.contact_viber || '').replace(/^\+?63/, '')) + '" style="border:none;background:transparent;border-radius:0" /></div></div>' +
+              '<div class="form-group"><label>WhatsApp Number</label><div style="display:flex;align-items:center;border:1px solid rgba(245,242,238,0.08);background:rgba(245,242,238,0.03);border-radius:2px"><span style="padding:10px 0 10px 14px;font-size:14px;color:rgba(245,242,238,0.5);border-right:1px solid rgba(245,242,238,0.08)">+63</span><input id="c-whatsapp" value="' + esc((d.contact_whatsapp || '').replace(/^\+?63/, '')) + '" style="border:none;background:transparent;border-radius:0" /></div></div>' +
             '</div>' +
             '<button class="btn btn-primary" onclick="saveContactInfo()">Save Contact Info</button>' +
           '</div>' +
@@ -790,13 +936,14 @@ const serviceRoleKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmF
     }
 
     function saveContactInfo() {
+      var phone = document.getElementById('c-phone').value.replace(/^\+?63/, '');
+      var viber = document.getElementById('c-viber').value.replace(/^\+?63/, '');
+      var whatsapp = document.getElementById('c-whatsapp').value.replace(/^\+?63/, '');
       var payload = {
         contact_email_primary: document.getElementById('c-email1').value,
-        contact_email_secondary: document.getElementById('c-email2').value,
-        contact_email_tertiary: document.getElementById('c-email3').value,
-        contact_phone: document.getElementById('c-phone').value,
-        contact_viber: document.getElementById('c-viber').value,
-        contact_whatsapp: document.getElementById('c-whatsapp').value
+        contact_phone: '+63' + phone,
+        contact_viber: '+63' + viber,
+        contact_whatsapp: '+63' + whatsapp
       };
       upsertSettings(payload).then(function() {
         toast('Contact info saved!');
@@ -807,19 +954,22 @@ const serviceRoleKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmF
     function openSocialModal(data) {
       editingType = 'social';
       editingId = data ? data.id : null;
-      showModal(
-        '<h2>' + (data ? 'Edit' : 'Add') + ' Social Link</h2>' +
-        '<p class="sub">' + (data ? 'Update' : 'Add a new') + ' social media link</p>' +
-        '<div class="grid-3">' +
-          '<div class="form-group"><label>Platform</label><input id="soc-platform" value="' + esc(data ? data.platform : '') + '" placeholder="Facebook" /></div>' +
-          '<div class="form-group"><label>URL</label><input id="soc-url" value="' + esc(data ? data.url : '') + '" placeholder="https://facebook.com/..." /></div>' +
-          '<div class="form-group"><label>Label</label><input id="soc-label" value="' + esc(data ? data.label : '') + '" /></div>' +
-        '</div>' +
-        '<div class="flex gap-2 mt-6" style="justify-content:flex-end">' +
-          '<button class="btn btn-secondary" onclick="closeModal()">Cancel</button>' +
-          '<button class="btn btn-primary" onclick="saveSocial()">' + (data ? 'Update' : 'Create') + '</button>' +
-        '</div>'
-      );
+        showModal(
+          '<h2>' + (data ? 'Edit' : 'Add') + ' Tool</h2>' +
+          '<p class="sub">' + (data ? 'Update' : 'Add a new') + ' tool you use</p>' +
+          '<div class="grid-2">' +
+            '<div class="form-group"><label>Tool Name</label><input id="tool-name" value="' + esc(data ? data.name : '') + '" /></div>' +
+            '<div class="form-group"><label>Category <span style="color:rgba(245,242,238,0.3);font-weight:400;text-transform:none">(pick or type new)</span></label><input id="tool-category" list="cat-list" value="' + esc(data ? data.category : '') + '" placeholder="Choose or type new" /><datalist id="cat-list">' + catOpts + '</datalist></div>' +
+          '</div>' +
+          '<div class="grid-2">' +
+            '<div class="form-group"><label>URL (optional)</label><input id="tool-url" value="' + esc(data ? (data.url || '') : '') + '" placeholder="https://..." /></div>' +
+            '<div class="form-group"><label>Image URL (optional)</label><input id="tool-image" value="' + esc(data ? (data.image || '') : '') + '" placeholder="https://..." /></div>' +
+          '</div>' +
+          '<div class="flex gap-2 mt-6" style="justify-content:flex-end">' +
+            '<button class="btn btn-secondary" onclick="closeModal()">Cancel</button>' +
+            '<button class="btn btn-primary" onclick="saveTool()">' + (data ? 'Update' : 'Create') + '</button>' +
+          '</div>'
+        );
     }
 
     function editSocial(id) {
@@ -1007,6 +1157,306 @@ const serviceRoleKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmF
           '</div>'
         );
       });
+    }
+
+    // ── Tools & Categories ──
+    function renderTools(el) {
+      Promise.all([
+        api('/rest/v1/tools?select=*&order=id.asc'),
+        api('/rest/v1/tool_categories?select=*&order=sort_order.asc')
+      ]).then(function(results) {
+        var data = results[0] || [];
+        var catData = results[1] || [];
+        var grouped = {};
+        var allCats = catData.map(function(c) { return c.name; });
+
+        // Group tools by category
+        for (var i = 0; i < data.length; i++) {
+          var cat = data[i].category || 'Uncategorized';
+          if (!grouped[cat]) grouped[cat] = [];
+          grouped[cat].push(data[i]);
+          if (allCats.indexOf(cat) === -1) allCats.push(cat);
+        }
+
+        // Categories section
+        var html = '<div class="card" style="margin-bottom:20px">' +
+          '<div class="flex justify-between items-center mb-4">' +
+            '<div class="card-title" style="margin-bottom:0">Categories</div>' +
+            '<button class="btn btn-primary btn-sm" onclick="openCategoryModal()">+ Add Category</button>' +
+          '</div>';
+        if (!allCats.length) {
+          html += '<p class="text-xs" style="color:rgba(245,242,238,0.3)">No categories yet.</p>';
+        } else {
+          html += '<div style="display:flex;flex-wrap:wrap;gap:6px">';
+          for (var c = 0; c < allCats.length; c++) {
+            var toolCount = grouped[allCats[c]] ? grouped[allCats[c]].length : 0;
+            html +=
+              '<div style="display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(245,242,238,0.1);padding:6px 10px;border-radius:2px">' +
+                '<span style="font-size:12px;font-weight:500;color:rgba(245,242,238,0.6)">' + esc(allCats[c]) + '</span>' +
+                '<span style="font-size:10px;color:rgba(245,242,238,0.25)">(' + toolCount + ')</span>' +
+                '<button class="btn btn-secondary btn-sm" style="padding:2px 6px;font-size:10px" onclick="openCategoryModal(\'' + esc(allCats[c]) + '\')">Edit</button>' +
+                '<button class="btn btn-danger btn-sm" style="padding:2px 6px;font-size:10px" onclick="deleteCategory(\'' + esc(allCats[c]) + '\')">×</button>' +
+              '</div>';
+          }
+          html += '</div>';
+        }
+        html += '</div>';
+
+        // Tools section
+        html += '<div class="flex justify-between items-center mb-4"><div class="card-title" style="margin-bottom:0">Tools</div><button class="btn btn-primary btn-sm" onclick="openToolModal()">+ Add Tool</button></div>';
+        if (!data.length) {
+          html += '<div class="empty">No tools yet. Click "+ Add Tool" to create one.</div>';
+        } else {
+          for (var c = 0; c < allCats.length; c++) {
+            var catName = allCats[c];
+            var items = grouped[catName];
+            if (!items || !items.length) continue;
+            html += '<div style="margin-bottom:14px">';
+            for (var i = 0; i < items.length; i++) {
+              var item = items[i];
+              html +=
+                '<div class="card" style="padding:12px 18px;margin-bottom:4px">' +
+                  '<div class="flex justify-between items-center">' +
+                    '<div class="flex items-center gap-3">' +
+                      (item.url ? '<img src="' + esc(item.url) + '" style="width:32px;height:32px;object-fit:cover;border:1px solid rgba(245,242,238,0.1);border-radius:2px" />' : '') +
+                      '<strong>' + esc(item.name) + '</strong>' +
+                    '</div>' +
+                    '<div class="flex gap-2">' +
+                      '<button class="btn btn-secondary btn-sm" onclick="editTool(' + item.id + ')">Edit</button>' +
+                      '<button class="btn btn-danger btn-sm" onclick="deleteTool(' + item.id + ')">Delete</button>' +
+                    '</div>' +
+                  '</div>' +
+                '</div>';
+            }
+            html += '</div>';
+          }
+        }
+        el.innerHTML = html;
+      }).catch(function(e) { el.innerHTML = '<p class="text-xs" style="color:#ef4444">' + esc(e.message) + '</p>'; });
+    }
+
+    // ── Custom Dropdown Functions ──
+    function showCatOptions() {
+      var options = document.getElementById('cat-options');
+      var input = document.getElementById('tool-category');
+      if (options && input) {
+        var rect = input.getBoundingClientRect();
+        options.style.top = (rect.bottom + 2) + 'px';
+        options.style.left = rect.left + 'px';
+        options.style.width = rect.width + 'px';
+        options.classList.add('show');
+      }
+    }
+
+    function hideCatOptions() {
+      setTimeout(function() {
+        var options = document.getElementById('cat-options');
+        if (options) options.classList.remove('show');
+      }, 200);
+    }
+
+    function toggleCatDropdown() {
+      var options = document.getElementById('cat-options');
+      if (options) {
+        if (options.classList.contains('show')) {
+          options.classList.remove('show');
+        } else {
+          showCatOptions();
+        }
+      }
+    }
+
+    function filterCatOptions() {
+      var input = document.getElementById('tool-category');
+      var options = document.getElementById('cat-options');
+      if (!input || !options) return;
+      var filter = input.value.toLowerCase();
+      var items = options.querySelectorAll('.dropdown-option:not(.create-new)');
+      var hasMatch = false;
+      for (var i = 0; i < items.length; i++) {
+        var text = items[i].textContent.toLowerCase();
+        if (text.indexOf(filter) > -1) {
+          items[i].style.display = 'block';
+          hasMatch = true;
+        } else {
+          items[i].style.display = 'none';
+        }
+      }
+      // Show "Create new" option if typed value doesn't match
+      var createNew = options.querySelector('.create-new');
+      if (createNew) {
+        createNew.style.display = (filter && !hasMatch) ? 'block' : 'none';
+        createNew.textContent = '+ Create "' + input.value + '"';
+      }
+      // Reposition dropdown
+      showCatOptions();
+    }
+
+    function selectCatOption(value) {
+      var input = document.getElementById('tool-category');
+      if (input) input.value = value;
+      var options = document.getElementById('cat-options');
+      if (options) options.classList.remove('show');
+    }
+
+    // Close dropdown when clicking outside
+    document.addEventListener('click', function(e) {
+      var dropdown = document.getElementById('cat-dropdown');
+      if (dropdown && !dropdown.contains(e.target)) {
+        var options = document.getElementById('cat-options');
+        if (options) options.classList.remove('show');
+      }
+    });
+
+    // ── Category CRUD ──
+    function openCategoryModal(catName) {
+      editingType = 'category';
+      showModal(
+        '<h2>' + (catName ? 'Rename Category' : 'Add Category') + '</h2>' +
+        '<p class="sub">' + (catName ? 'Rename "' + esc(catName) + '"' : 'Create a new tool category') + '</p>' +
+        '<div class="form-group"><label>Category Name</label><input id="cat-name" value="' + esc(catName || '') + '" placeholder="e.g. Productivity & Project Management" /></div>' +
+        '<div class="flex gap-2 mt-6" style="justify-content:flex-end">' +
+          '<button class="btn btn-secondary" onclick="closeModal()">Cancel</button>' +
+          '<button class="btn btn-primary" onclick="saveCategory(\'' + esc(catName || '') + '\')">' + (catName ? 'Rename' : 'Create') + '</button>' +
+        '</div>'
+      );
+    }
+
+    function saveCategory(oldName) {
+      var newName = document.getElementById('cat-name').value.trim();
+      if (!newName) { toast('Category name is required.', 'error'); return; }
+      if (oldName) {
+        // Rename: update category table and all tools with old category
+        api('/rest/v1/tool_categories?select=id&name=eq.' + encodeURIComponent(oldName)).then(function(cats) {
+          var updateCat = cats && cats.length ? updateRow('tool_categories', cats[0].id, { name: newName }) : Promise.resolve();
+          updateCat.then(function() {
+            return api('/rest/v1/tools?select=id,category&category=eq.' + encodeURIComponent(oldName));
+          }).then(function(tools) {
+            if (!tools || !tools.length) { toast('Category renamed!'); closeModal(); loadTab('tools'); return; }
+            var updates = tools.map(function(t) {
+              return updateRow('tools', t.id, { category: newName });
+            });
+            return Promise.all(updates);
+          }).then(function() {
+            toast('Category renamed!');
+            closeModal();
+            loadTab('tools');
+          }).catch(function(e) { toast(e.message, 'error'); });
+        }).catch(function(e) { toast(e.message, 'error'); });
+      } else {
+        // Insert new category into database
+        insertRow('tool_categories', { name: newName }).then(function() {
+          toast('Category created!');
+          closeModal();
+          loadTab('tools');
+        }).catch(function(e) {
+          if (e.message && e.message.includes('409')) {
+            toast('Category "' + newName + '" already exists.', 'error');
+          } else {
+            toast(e.message, 'error');
+          }
+        });
+      }
+    }
+
+    function deleteCategory(catName) {
+      if (!confirm('Delete category "' + catName + '" and all its tools?')) return;
+      // First delete from tool_categories table
+      api('/rest/v1/tool_categories?select=id&name=eq.' + encodeURIComponent(catName)).then(function(cats) {
+        var deleteCat = cats && cats.length ? deleteRow('tool_categories', cats[0].id) : Promise.resolve();
+        return deleteCat;
+      }).then(function() {
+        // Then delete all tools in this category
+        return api('/rest/v1/tools?select=id&category=eq.' + encodeURIComponent(catName));
+      }).then(function(tools) {
+        if (!tools || !tools.length) { toast('Category deleted!'); loadTab('tools'); return; }
+        var deletes = tools.map(function(t) { return deleteRow('tools', t.id); });
+        return Promise.all(deletes);
+      }).then(function() {
+        toast('Category deleted!');
+        loadTab('tools');
+      }).catch(function(e) { toast(e.message, 'error'); });
+    }
+
+    // ── Tool CRUD ──
+    function openToolModal(data) {
+      editingType = 'tool';
+      editingId = data ? data.id : null;
+      api('/rest/v1/tool_categories?select=*&order=sort_order.asc').then(function(catData) {
+        var catOpts = '';
+        if (catData && catData.length) {
+          for (var i = 0; i < catData.length; i++) {
+            var selected = (data && data.category === catData[i].name) ? ' selected' : '';
+            catOpts += '<div class="dropdown-option' + selected + '" onclick="selectCatOption(\'' + esc(catData[i].name) + '\')">' + esc(catData[i].name) + '</div>';
+          }
+        }
+        catOpts += '<div class="dropdown-option create-new" onclick="selectCatOption(document.getElementById(\'tool-category\').value)" style="display:none">+ Create new</div>';
+        showModal(
+          '<h2>' + (data ? 'Edit' : 'Add') + ' Tool</h2>' +
+          '<p class="sub">' + (data ? 'Update' : 'Add a new') + ' tool you use</p>' +
+          '<div class="grid-2">' +
+            '<div class="form-group"><label>Tool Name</label><input id="tool-name" value="' + esc(data ? data.name : '') + '" /></div>' +
+            '<div class="form-group"><label>Category</label>' +
+              '<div class="custom-dropdown" id="cat-dropdown">' +
+                '<input type="text" id="tool-category" value="' + esc(data ? data.category : '') + '" placeholder="Select or type category" autocomplete="off" onfocus="showCatOptions()" oninput="filterCatOptions()" />' +
+                '<div class="dropdown-arrow" onclick="toggleCatDropdown()"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>' +
+                '<div class="dropdown-options" id="cat-options">' + catOpts + '</div>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="form-group"><label>Tool Image (optional)</label><input type="file" id="tool-image" accept="image/*" style="padding:8px" />' +
+            (data && data.url ? '<div style="margin-top:8px"><img src="' + esc(data.url) + '" style="max-width:100px;max-height:60px;border:1px solid rgba(245,242,238,0.1);border-radius:2px" /></div>' : '') +
+            '<input type="hidden" id="tool-url" value="' + esc(data ? (data.url || '') : '') + '" /></div>' +
+          '<div class="flex gap-2 mt-6" style="justify-content:flex-end">' +
+            '<button class="btn btn-secondary" onclick="closeModal()">Cancel</button>' +
+            '<button class="btn btn-primary" onclick="saveTool()">' + (data ? 'Update' : 'Create') + '</button>' +
+          '</div>'
+        );
+      });
+    }
+
+    function editTool(id) {
+      api('/rest/v1/tools?select=*&id=eq.' + id).then(function(data) {
+        if (data && data.length) openToolModal(data[0]);
+      });
+    }
+
+    function saveTool() {
+      var name = document.getElementById('tool-name').value;
+      if (!name.trim()) { toast('Tool name is required.', 'error'); return; }
+      var fileInput = document.getElementById('tool-image');
+      var currentUrl = document.getElementById('tool-url').value;
+
+      function doSave(imageUrl) {
+        var payload = {
+          name: name,
+          category: document.getElementById('tool-category').value,
+          url: imageUrl || currentUrl || null
+        };
+        var promise = editingId ? updateRow('tools', editingId, payload) : insertRow('tools', payload);
+        promise.then(function() {
+          toast(editingId ? 'Tool updated!' : 'Tool created!');
+          closeModal();
+          loadTab('tools');
+        }).catch(function(e) { toast(e.message, 'error'); });
+      }
+
+      if (fileInput.files && fileInput.files[0]) {
+        toast('Uploading image...');
+        uploadFile(fileInput.files[0], 'tools').then(function(path) {
+          doSave(getPublicUrl(path));
+        }).catch(function(e) { toast('Upload failed: ' + e.message, 'error'); });
+      } else {
+        doSave(null);
+      }
+    }
+
+    function deleteTool(id) {
+      if (!confirm('Delete this tool?')) return;
+      deleteRow('tools', id).then(function() {
+        toast('Deleted!');
+        loadTab('tools');
+      }).catch(function(e) { toast(e.message, 'error'); });
     }
 
     // ── Modal helpers ──

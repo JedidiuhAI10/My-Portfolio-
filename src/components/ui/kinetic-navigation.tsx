@@ -10,6 +10,7 @@ if (typeof window !== "undefined") {
 const navLinks = [
   { label: "Home", href: "#home", shape: "1" },
   { label: "About", href: "#about", shape: "5" },
+  { label: "Tools", href: "#tools", shape: "2" },
   { label: "Experience", href: "#experience", shape: "3" },
   { label: "Contact", href: "#contact", shape: "4" },
 ];

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import ClickSpark from "@/components/ui/click-spark";
 import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
-import { ArrowUpRight, ArrowUp, X, Mail, Phone, MapPin, Send, CheckCircle, AlertCircle } from "lucide-react";
+import { ArrowUpRight, ArrowUp, X, Mail, Phone, MapPin, Send, CheckCircle, AlertCircle, ChevronDown } from "lucide-react";
 import KineticNavigation from "@/components/ui/kinetic-navigation";
 import { ChatbotModal } from "@/components/ui/chatbot-modal";
 import { TextReveal } from "@/components/ui/cascade-text";
@@ -19,6 +19,7 @@ import { AdminDashboard } from "@/components/ui/admin-dashboard";
 
 const SUPABASE_URL = "https://gvruvablasbqakipzjau.supabase.co"
 const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imd2cnV2YWJsYXNicWFraXB6amF1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQ2OTQ4MDEsImV4cCI6MjEwMDI3MDgwMX0.O-jPNO82_JldLIvikm-RM42tcSddSHYvnNffpPAtiJA"
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwEaGZ-XBCfU-R4XMk6Z5teh5egFBlXe1gAKnt7oNj7Emzgy-pmjqszsdo9Qpjbf6aa/exec"
 
 const categories = [
   "All",
@@ -584,47 +585,14 @@ const projects = [
 
 const experience = [
   {
-    role: "Customer Service Representative — Arvato Bertelsmann / Majorel, Alabang",
-    dates: "Feb 2019 - Apr 2019",
+    role: "Technical Support Expert (Tech Coach) — Asurion, Nuvali, Santa Rosa, Laguna",
+    dates: "Oct 2025 - Mar 2026",
     focus: [
-      "Resolved customer inquiries promptly to maintain high satisfaction and ensure clear communication throughout the support process.",
-      "Processed product returns and exchanges accurately to uphold inventory integrity and streamline operational workflow.",
-      "Collaborated with cross-functional teams to address service issues, improving resolution speed and customer retention.",
-      "Documented customer interactions precisely to support quality assurance and facilitate continuous service improvements.",
-      "Identified and escalated complex concerns to appropriate departments, reducing resolution time and enhancing customer trust.",
-    ],
-  },
-  {
-    role: "Customer Service Representative — Alorica by the Bay, Pasay City",
-    dates: "Apr 2019 - Jun 2019",
-    focus: [
-      "Handled customer inquiries and resolved issues promptly, ensuring high levels of satisfaction and improved customer retention.",
-      "Processed orders and returns accurately, maintaining data integrity and reducing processing errors.",
-      "Collaborated with internal teams to address complex customer concerns, enhancing communication and resolution efficiency.",
-      "Maintained compliance with company policies and regulatory standards to secure operational consistency and customer trust.",
-      "Optimized call flow by prioritizing requests effectively, resulting in decreased wait times and increased throughput.",
-    ],
-  },
-  {
-    role: "Seller Driver Support — Amazon Manila (MNL12), Pasay City",
-    dates: "Jul 2019 - Feb 2020",
-    focus: [
-      "Processed delivery issues to ensure timely resolution and maintain consistent service quality for sellers and customers.",
-      "Monitored safety compliance during delivery operations to uphold regulatory standards and reduce incident risks.",
-      "Facilitated communication between drivers and support teams to improve information flow and minimize delays.",
-      "Analyzed delivery data to identify patterns and recommend operational adjustments that enhance route efficiency.",
-      "Coordinated with cross-functional teams to implement process improvements that increase driver productivity and customer satisfaction.",
-    ],
-  },
-  {
-    role: "Disability Nurse Clinician Band Level A-1 — EXL Philippines, Pasay City",
-    dates: "Feb 2020 - Feb 2023",
-    focus: [
-      "Conducted assessments of disability claims to ensure accurate determination of eligibility and compliance with regulatory standards.",
-      "Collaborated with multidisciplinary teams to develop individualized care plans that optimize patient outcomes and service delivery.",
-      "Monitored patient progress and adjusted nursing interventions to maintain safety and improve rehabilitation effectiveness.",
-      "Reviewed clinical documentation to uphold quality assurance and support audit readiness within disability case management.",
-      "Facilitated communication between healthcare providers and stakeholders to enhance coordination and streamline claim resolution.",
+      "Coordinated technical training sessions to enhance team proficiency and improve resolution accuracy during customer support interactions.",
+      "Developed troubleshooting frameworks that streamlined issue diagnosis, reducing average time-to-resolution for complex technical problems.",
+      "Monitored adherence to quality standards, ensuring compliance with company policies and improving overall customer satisfaction.",
+      "Collaborated with cross-functional teams to implement feedback-driven improvements, increasing support process efficiency and reliability.",
+      "Analyzed recurring technical issues to identify root causes, enabling proactive solutions that minimized system downtime.",
     ],
   },
   {
@@ -641,14 +609,47 @@ const experience = [
     ],
   },
   {
-    role: "Technical Support Expert (Tech Coach) — Asurion, Nuvali, Santa Rosa, Laguna",
-    dates: "Oct 2025 - Mar 2026",
+    role: "Disability Nurse Clinician Band Level A-1 — EXL Philippines, Pasay City",
+    dates: "Feb 2020 - Feb 2023",
     focus: [
-      "Coordinated technical training sessions to enhance team proficiency and improve resolution accuracy during customer support interactions.",
-      "Developed troubleshooting frameworks that streamlined issue diagnosis, reducing average time-to-resolution for complex technical problems.",
-      "Monitored adherence to quality standards, ensuring compliance with company policies and improving overall customer satisfaction.",
-      "Collaborated with cross-functional teams to implement feedback-driven improvements, increasing support process efficiency and reliability.",
-      "Analyzed recurring technical issues to identify root causes, enabling proactive solutions that minimized system downtime.",
+      "Conducted assessments of disability claims to ensure accurate determination of eligibility and compliance with regulatory standards.",
+      "Collaborated with multidisciplinary teams to develop individualized care plans that optimize patient outcomes and service delivery.",
+      "Monitored patient progress and adjusted nursing interventions to maintain safety and improve rehabilitation effectiveness.",
+      "Reviewed clinical documentation to uphold quality assurance and support audit readiness within disability case management.",
+      "Facilitated communication between healthcare providers and stakeholders to enhance coordination and streamline claim resolution.",
+    ],
+  },
+  {
+    role: "Seller Driver Support — Amazon Manila (MNL12), Pasay City",
+    dates: "Jul 2019 - Feb 2020",
+    focus: [
+      "Processed delivery issues to ensure timely resolution and maintain consistent service quality for sellers and customers.",
+      "Monitored safety compliance during delivery operations to uphold regulatory standards and reduce incident risks.",
+      "Facilitated communication between drivers and support teams to improve information flow and minimize delays.",
+      "Analyzed delivery data to identify patterns and recommend operational adjustments that enhance route efficiency.",
+      "Coordinated with cross-functional teams to implement process improvements that increase driver productivity and customer satisfaction.",
+    ],
+  },
+  {
+    role: "Customer Service Representative — Alorica by the Bay, Pasay City",
+    dates: "Apr 2019 - Jun 2019",
+    focus: [
+      "Handled customer inquiries and resolved issues promptly, ensuring high levels of satisfaction and improved customer retention.",
+      "Processed orders and returns accurately, maintaining data integrity and reducing processing errors.",
+      "Collaborated with internal teams to address complex customer concerns, enhancing communication and resolution efficiency.",
+      "Maintained compliance with company policies and regulatory standards to secure operational consistency and customer trust.",
+      "Optimized call flow by prioritizing requests effectively, resulting in decreased wait times and increased throughput.",
+    ],
+  },
+  {
+    role: "Customer Service Representative — Arvato Bertelsmann / Majorel, Alabang",
+    dates: "Feb 2019 - Apr 2019",
+    focus: [
+      "Resolved customer inquiries promptly to maintain high satisfaction and ensure clear communication throughout the support process.",
+      "Processed product returns and exchanges accurately to uphold inventory integrity and streamline operational workflow.",
+      "Collaborated with cross-functional teams to address service issues, improving resolution speed and customer retention.",
+      "Documented customer interactions precisely to support quality assurance and facilitate continuous service improvements.",
+      "Identified and escalated complex concerns to appropriate departments, reducing resolution time and enhancing customer trust.",
     ],
   },
 ];
@@ -891,13 +892,278 @@ function AboutSection({
   );
 }
 
+const skills = [
+  {
+    icon: (
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></svg>
+    ),
+    title: "Email Management",
+    description: "Inbox organization, prioritization, and professional correspondence handling.",
+  },
+  {
+    icon: (
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" /><path d="M16 2v4" /><path d="M8 2v4" /><path d="M3 10h18" /></svg>
+    ),
+    title: "Calendar Management",
+    description: "Scheduling, appointment coordination, and time management optimization.",
+  },
+  {
+    icon: (
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /><line x1="16" y1="13" x2="8" y2="13" /><line x1="16" y1="17" x2="8" y2="17" /><polyline points="10 9 9 9 8 9" /></svg>
+    ),
+    title: "Data Entry",
+    description: "Accurate and efficient data input, database management, and record keeping.",
+  },
+  {
+    icon: (
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M23 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg>
+    ),
+    title: "Customer Service",
+    description: "Exceptional client support, issue resolution, and relationship building.",
+  },
+  {
+    icon: (
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 20h9" /><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" /></svg>
+    ),
+    title: "Social Media Management",
+    description: "Content creation, scheduling, engagement, and brand presence growth.",
+  },
+  {
+    icon: (
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></svg>
+    ),
+    title: "Communication",
+    description: "Clear written and verbal communication across professional channels.",
+  },
+  {
+    icon: (
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" /></svg>
+    ),
+    title: "Time Management",
+    description: "Efficient task prioritization and meeting tight deadlines consistently.",
+  },
+  {
+    icon: (
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12" /></svg>
+    ),
+    title: "Technical Support",
+    description: "Hardware/software troubleshooting and user assistance.",
+  },
+  {
+    icon: (
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.35-4.35" /></svg>
+    ),
+    title: "Information Research",
+    description: "Thorough online research, data gathering, and analysis for informed decision-making.",
+  },
+];
+
+const toolCategories = [
+  {
+    name: "Productivity & Project Management",
+    count: "5 tools",
+    tools: [
+      { name: "Edworking" },
+      { name: "Podio" },
+      { name: "Pro Cloud Marketing" },
+      { name: "Xinterview Appsumo" },
+      { name: "Zapof" },
+    ],
+  },
+  {
+    name: "Design & Content Creation",
+    count: "5 tools",
+    tools: [
+      { name: "Canva" },
+      { name: "CapCut" },
+      { name: "PicsArt" },
+      { name: "Adobe" },
+      { name: "Photopea" },
+    ],
+  },
+  {
+    name: "Communication & Collaboration",
+    count: "8 tools",
+    tools: [
+      { name: "Google Workspace" },
+      { name: "Zoom" },
+      { name: "Viber" },
+      { name: "Microsoft Teams" },
+      { name: "Ooma" },
+      { name: "Vumber" },
+      { name: "Unitel Voice" },
+      { name: "Iplum" },
+    ],
+  },
+  {
+    name: "Social Media & Email Platforms",
+    count: "4 tools",
+    tools: [
+      { name: "Facebook" },
+      { name: "Instagram" },
+      { name: "LinkedIn" },
+      { name: "TikTok", href: "https://www.tiktok.com/@itsmelovi_06" },
+    ],
+  },
+];
+
+function ToolsSection({ tools: toolsData }: { tools?: any[] }) {
+  const grouped: Record<string, { name: string; href?: string; image?: string }[]> = {};
+  if (toolsData && toolsData.length > 0) {
+    for (const t of toolsData) {
+      const cat = t.category || "Other";
+      if (!grouped[cat]) grouped[cat] = [];
+      grouped[cat].push({ name: t.name, href: t.url || undefined, image: t.url || undefined });
+    }
+  }
+
+  const catOrder = ["Productivity & Project Management", "Design & Content Creation", "Communication & Collaboration", "Social Media & Email Platforms"];
+
+  const catsToRender = toolsData && toolsData.length > 0
+    ? catOrder.map((c) => ({ name: c, count: `${(grouped[c] || []).length} tools`, tools: grouped[c] || [] }))
+    : toolCategories;
+
+  return (
+    <section id="tools" className="relative overflow-hidden w-full py-28">
+      <div className="mx-auto max-w-7xl px-5 lg:px-8">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, ease: "easeOut" }}
+          className="text-center"
+        >
+          <SectionLabel>Tools</SectionLabel>
+          <h2 className="mt-5 text-4xl font-semibold tracking-[-0.045em] text-[#F5F2EE] md:text-6xl">
+            Tools I Use
+          </h2>
+          <p className="mt-5 mx-auto max-w-2xl text-lg leading-8 text-[rgba(245,242,238,0.72)]">
+            A streamlined stack I use to support real estate operations, content creation, communication, and social platforms.
+          </p>
+        </motion.div>
+
+        <div className="mt-16 grid grid-cols-2 gap-6">
+          {catsToRender.map((category, catIdx) => (
+            <motion.div
+              key={category.name}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: catIdx * 0.1, ease: "easeOut" }}
+              className="border border-[rgba(245,242,238,0.06)] bg-[rgba(245,242,238,0.015)] p-6"
+            >
+              <div className="flex items-center gap-4 mb-6">
+                <h3 className="text-lg font-semibold text-[#F5F2EE]">{category.name}</h3>
+                <span className="text-[11px] font-mono uppercase tracking-[0.15em] text-[rgba(245,242,238,0.3)] border border-[rgba(245,242,238,0.08)] px-2.5 py-1">
+                  {category.count}
+                </span>
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                {category.tools.map((tool) => {
+                  const content = (
+                    <div className="group flex items-center gap-3 border border-[rgba(245,242,238,0.06)] bg-[rgba(245,242,238,0.015)] px-4 py-3 transition-all duration-300 hover:border-[#A78873]/25 hover:bg-[#A78873]/5 hover:shadow-[0_0_25px_rgba(167,136,115,0.08)]">
+                      {tool.image ? (
+                        <img src={tool.image} alt={tool.name} className="h-10 w-10 flex-shrink-0 object-cover rounded-full border border-[rgba(245,242,238,0.08)] transition-all duration-300 group-hover:border-[#A78873]/30 group-hover:scale-110 group-hover:shadow-[0_0_15px_rgba(167,136,115,0.2)]" />
+                      ) : (
+                        <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full border border-[rgba(245,242,238,0.08)] bg-[rgba(245,242,238,0.03)] text-xs font-bold uppercase tracking-wider text-[rgba(245,242,238,0.4)] transition-all duration-300 group-hover:border-[#A78873]/30 group-hover:bg-[#A78873]/10 group-hover:text-[#A78873] group-hover:scale-110 group-hover:shadow-[0_0_15px_rgba(167,136,115,0.2)]">
+                          {tool.name.charAt(0)}
+                        </div>
+                      )}
+                      <p className="text-sm font-medium text-[rgba(245,242,238,0.6)] transition-colors duration-300 group-hover:text-[#F5F2EE]">
+                        {tool.name}
+                      </p>
+                    </div>
+                  );
+
+                  if (tool.href) {
+                    return (
+                      <a key={tool.name} href={tool.href} target="_blank" rel="noopener noreferrer">
+                        {content}
+                      </a>
+                    );
+                  }
+
+                  return <div key={tool.name}>{content}</div>;
+                })}
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function SkillsSection({ competencies: compList = [] }: { competencies?: Array<{ title: string; description: string; icon_svg: string }> }) {
+  const displaySkills = compList.length > 0 ? compList : skills;
+  return (
+    <section id="skills" className="relative overflow-hidden w-full py-28 bg-[#1c1a17]">
+      <div className="mx-auto max-w-7xl px-5 lg:px-8">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, ease: "easeOut" }}
+          className="text-center"
+        >
+          <SectionLabel>Skills</SectionLabel>
+          <h2 className="mt-5 text-4xl font-semibold tracking-[-0.045em] text-[#F5F2EE] md:text-6xl">
+            Core Competencies
+          </h2>
+          <p className="mt-5 mx-auto max-w-2xl text-lg leading-8 text-[rgba(245,242,238,0.72)]">
+            A versatile skill set developed through years of hands-on experience in executive assistance, customer service, and administrative support.
+          </p>
+        </motion.div>
+
+        <div className="mt-16 flex flex-wrap justify-center gap-5">
+          {displaySkills.map((skill, index) => (
+            <motion.div
+              key={skill.title}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: index * 0.08, ease: "easeOut" }}
+              className="group w-full sm:w-[calc(50%-10px)] lg:w-[calc(25%-15px)] min-w-[240px] border border-[rgba(245,242,238,0.08)] bg-[rgba(245,242,238,0.02)] p-6 transition duration-300 hover:border-[#A78873]/30 hover:bg-[#A78873]/5"
+            >
+              <div className="flex h-12 w-12 items-center justify-center border border-[rgba(245,242,238,0.1)] text-[#A78873] transition-all duration-500 group-hover:border-[#A78873]/30 group-hover:bg-[#A78873]/10 group-hover:scale-110 group-hover:rotate-[6deg] group-hover:shadow-[0_0_20px_rgba(167,136,115,0.25)]">
+                <span className="transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-[6deg]" dangerouslySetInnerHTML={{ __html: skill.icon_svg || '' }} />
+              </div>
+              <h3 className="mt-5 text-lg font-semibold text-[#F5F2EE]">
+                {skill.title}
+              </h3>
+              <p className="mt-2 text-sm leading-6 text-[rgba(245,242,238,0.6)]">
+                {skill.description}
+              </p>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function ExperienceSection({
   experiences: expList = experience,
 }: {
   experiences?: Array<{ role: string; company?: string; dates: string; focus: string[] }>;
 }) {
+  const [expanded, setExpanded] = useState<Record<number, number | null>>({});
+
+  const toggleExpanded = (idx: number, focusIdx: number) => {
+    setExpanded((prev) => {
+      const key = idx;
+      if (prev[key] === focusIdx) {
+        const { [key]: _, ...rest } = prev;
+        return rest;
+      }
+      return { ...prev, [key]: focusIdx };
+    });
+  };
+
   return (
     <section id="experience" className="relative overflow-hidden w-full py-28">
+      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#A78873]/[0.02] to-transparent pointer-events-none" />
 
       <div className="mx-auto grid max-w-7xl gap-14 px-5 lg:grid-cols-[0.7fr_1.3fr] lg:px-8">
         <div className="relative z-10">
@@ -911,21 +1177,86 @@ function ExperienceSection({
           />
         </div>
 
-        <div className="relative z-10 border-l border-[#745D4B] pl-8">
-          {expList.map((exp) => (
-            <div key={exp.role} className="relative pb-12 last:pb-0">
-              <span className="absolute -left-[41px] top-1 h-4 w-4 border border-[#A78873] bg-[#171614]" />
-              <p className="text-sm text-[#A78873]">{exp.dates}</p>
-              <h3 className="mt-3 text-2xl font-semibold text-[#F5F2EE]">{exp.role}</h3>
-              <ul className="mt-4 max-w-2xl space-y-2 text-[rgba(245,242,238,0.68)]">
-                {exp.focus.map((point, i) => (
-                  <li key={i} className="flex gap-3 leading-7">
-                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#A78873]/60" />
-                    <span>{point}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+        <div className="relative z-10">
+          <div className="absolute left-[19px] top-0 bottom-0 w-px bg-gradient-to-b from-[#A78873]/40 via-[#745D4B] to-transparent" />
+
+          {expList.map((exp, idx) => (
+            <motion.div
+              key={exp.role}
+              initial={{ opacity: 0, x: -20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: idx * 0.1 }}
+              className="relative pl-14 pb-14 last:pb-0 group"
+            >
+              <div className="absolute left-[11px] top-1 z-10 flex items-center justify-center">
+                <motion.div
+                  initial={{ scale: 0 }}
+                  whileInView={{ scale: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: idx * 0.1 + 0.2, type: "spring", stiffness: 300 }}
+                  className="h-[17px] w-[17px] rounded-full border-2 border-[#A78873] bg-[#171614] shadow-[0_0_12px_rgba(167,136,115,0.3)] transition duration-300 group-hover:shadow-[0_0_20px_rgba(167,136,115,0.6)] group-hover:bg-[#A78873]/20"
+                />
+              </div>
+
+              <div className="rounded-sm border border-[rgba(245,242,238,0.06)] bg-[rgba(245,242,238,0.015)] p-6 transition duration-300 group-hover:border-[#A78873]/20 group-hover:bg-[rgba(167,136,115,0.04)] group-hover:shadow-[0_0_30px_rgba(167,136,115,0.06)]">
+                <div className="flex items-start justify-between gap-4">
+                  <div className="flex-1 min-w-0">
+                    <p className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.2em] text-[#A78873]">
+                      <span className="w-2 h-px bg-[#A78873]/60" />
+                      {exp.dates}
+                    </p>
+                    <h3 className="mt-3 text-xl font-semibold text-[#F5F2EE] leading-snug md:text-2xl">
+                      {exp.role}
+                    </h3>
+                  </div>
+                  <span className="hidden sm:flex items-center justify-center h-9 w-9 shrink-0 rounded-full border border-[rgba(245,242,238,0.08)] text-xs font-mono text-[rgba(245,242,238,0.2)] transition duration-300 group-hover:border-[#A78873]/30 group-hover:text-[#A78873]/60">
+                    {String(idx + 1).padStart(2, "0")}
+                  </span>
+                </div>
+
+                <AnimatePresence initial={false}>
+                  {expanded[idx] !== undefined && (
+                    <motion.ul
+                      key="focus"
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                      className="mt-5 space-y-3 text-[rgba(245,242,238,0.68)] overflow-hidden border-t border-[rgba(245,242,238,0.06)] pt-5"
+                    >
+                      {exp.focus.map((point, i) => (
+                        <motion.li
+                          key={i}
+                          initial={{ opacity: 0, x: -10 }}
+                          animate={{ opacity: 1, x: 0 }}
+                          transition={{ delay: i * 0.05 }}
+                          className="flex gap-3 leading-7"
+                        >
+                          <span className="mt-[11px] h-1.5 w-1.5 shrink-0 rounded-full bg-[#A78873]/40 group-hover:bg-[#A78873]/60 transition-colors" />
+                          <span className="text-sm md:text-base">{point}</span>
+                        </motion.li>
+                      ))}
+                    </motion.ul>
+                  )}
+                </AnimatePresence>
+
+                <motion.button
+                  onClick={() => toggleExpanded(idx, idx)}
+                  whileTap={{ scale: 0.97 }}
+                  className="mt-4 inline-flex items-center gap-2 rounded-sm border border-[rgba(245,242,238,0.1)] px-4 py-2 text-[11px] font-medium uppercase tracking-[0.18em] text-[rgba(245,242,238,0.5)] transition duration-300 hover:border-[#A78873]/40 hover:bg-[#A78873]/8 hover:text-[#A78873]"
+                >
+                  {expanded[idx] !== undefined ? "Show Less" : "Show Details"}
+                  <motion.span
+                    animate={{ rotate: expanded[idx] !== undefined ? 180 : 0 }}
+                    transition={{ duration: 0.3 }}
+                    className="flex"
+                  >
+                    <ChevronDown className="h-3 w-3" />
+                  </motion.span>
+                </motion.button>
+              </div>
+            </motion.div>
           ))}
         </div>
       </div>
@@ -971,8 +1302,6 @@ function ContactSection({
 }: {
   contactInfo?: {
     emailPrimary?: string;
-    emailSecondary?: string;
-    emailTertiary?: string;
     phone?: string;
     viber?: string;
     whatsapp?: string;
@@ -984,7 +1313,6 @@ function ContactSection({
   const [company, setCompany] = useState("");
   const [email, setEmail] = useState("");
   const [projectType, setProjectType] = useState("");
-  const [budget, setBudget] = useState("");
   const [message, setMessage] = useState("");
   const [sending, setSending] = useState(false);
   const [toast, setToast] = useState<{ message: string; type: "success" | "error" } | null>(null);
@@ -995,21 +1323,33 @@ function ContactSection({
     setToast(null);
 
     try {
+      // Save to Supabase
       const { error } = await supabase.from("contact_submissions").insert({
         name,
         email,
         company,
         project_type: projectType,
-        budget,
         message,
       });
       if (error) throw error;
+
+      // Send to Google Apps Script for email notifications
+      try {
+        await fetch(GOOGLE_SCRIPT_URL, {
+          method: "POST",
+          body: JSON.stringify({ name, email, company, projectType, message }),
+          headers: { "Content-Type": "application/json" },
+          mode: "no-cors",
+        });
+      } catch (emailErr) {
+        console.error("Email notification failed:", emailErr);
+      }
+
       setToast({ message: "Message sent! Check your email for a confirmation.", type: "success" });
       setName("");
       setCompany("");
       setEmail("");
       setProjectType("");
-      setBudget("");
       setMessage("");
     } catch {
       setToast({ message: "Failed to send. Please try again or email me directly.", type: "error" });
@@ -1064,9 +1404,7 @@ function ContactSection({
                 </div>
                 <div>
                   <p className="text-xs text-[rgba(245,242,238,0.4)]">Email</p>
-                  <a href={`https://outlook.live.com/mail/0/deeplink/compose?to=${contactInfo?.emailPrimary || "jedidiuhibanez@outlook.com"}`} target="_blank" rel="noopener noreferrer" className="block text-sm transition hover:text-[#A78873]">{contactInfo?.emailPrimary || "jedidiuhibanez@outlook.com"}</a>
-                  <a href={`https://mail.google.com/mail/?view=cm&fs=1&to=${contactInfo?.emailSecondary || "jedidiuhibanez@gmail.com"}`} target="_blank" rel="noopener noreferrer" className="block text-sm transition hover:text-[#A78873]">{contactInfo?.emailSecondary || "jedidiuhibanez@gmail.com"}</a>
-                  <a href={`https://mail.google.com/mail/?view=cm&fs=1&to=${contactInfo?.emailTertiary || "Jedidiuh.ibanez@icloud.com"}`} target="_blank" rel="noopener noreferrer" className="block text-sm transition hover:text-[#A78873]">{contactInfo?.emailTertiary || "Jedidiuh.ibanez@icloud.com"}</a>
+                  <a href={`https://mail.google.com/mail/?view=cm&fs=1&to=${contactInfo?.emailPrimary || "Rozelramos17@gmail.com"}`} target="_blank" rel="noopener noreferrer" className="block text-sm transition hover:text-[#A78873]">{contactInfo?.emailPrimary || "Rozelramos17@gmail.com"}</a>
                 </div>
               </div>
 
@@ -1079,13 +1417,13 @@ function ContactSection({
                 </div>
                 <div>
                   <p className="text-xs text-[rgba(245,242,238,0.4)]">Phone</p>
-                  <p className="text-sm">{contactInfo?.phone || "09985962001"}</p>
+                  <p className="text-sm">+63{(contactInfo?.phone || "9985962001").replace(/^\+?63/, "").replace(/^0/, "")}</p>
                 </div>
               </a>
 
 
               <a
-                href={`viber://chat?number=%2B${(contactInfo?.viber || "639985062001").replace(/^0+/, "")}`}
+                href={`viber://chat?number=%2B${(contactInfo?.viber || "639985962001").replace(/^0+/, "")}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group flex items-center gap-4 text-[rgba(245,242,238,0.72)] transition hover:text-[#A78873]"
@@ -1101,12 +1439,12 @@ function ContactSection({
                 </div>
                 <div>
                   <p className="text-xs text-[rgba(245,242,238,0.4)]">Viber</p>
-                  <p className="text-sm">{contactInfo?.viber || "+639985062001"}</p>
+                  <p className="text-sm">+63{(contactInfo?.viber || "9985962001").replace(/^\+?63/, "").replace(/^0/, "")}</p>
                 </div>
               </a>
 
               <a
-                href={`https://wa.me/${contactInfo?.whatsapp || "639985062001"}`}
+                href={`https://wa.me/${contactInfo?.whatsapp || "639985962001"}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group flex items-center gap-4 text-[rgba(245,242,238,0.72)] transition hover:text-[#A78873]"
@@ -1122,7 +1460,7 @@ function ContactSection({
                 </div>
                 <div>
                   <p className="text-xs text-[rgba(245,242,238,0.4)]">WhatsApp</p>
-                  <p className="text-sm">{contactInfo?.whatsapp || "+639985062001"}</p>
+                  <p className="text-sm">+63{(contactInfo?.whatsapp || "9985962001").replace(/^\+?63/, "").replace(/^0/, "")}</p>
                 </div>
               </a>
             </div>
@@ -1198,7 +1536,7 @@ function ContactSection({
                   placeholder="you@company.com"
                 />
                 <Input
-                  label="Company"
+                  label="Company (optional)"
                   value={company}
                   onChange={(e) => setCompany(e.target.value)}
                   placeholder="Your company"
@@ -1209,14 +1547,6 @@ function ContactSection({
                   onChange={(e) => setProjectType(e.target.value)}
                   placeholder="e.g., Website, Automation"
                 />
-                <div className="md:col-span-2">
-                  <Input
-                    label="Budget Range"
-                    value={budget}
-                    onChange={(e) => setBudget(e.target.value)}
-                    placeholder="e.g., $1,000 - $5,000"
-                  />
-                </div>
                 <div className="md:col-span-2">
                   <Textarea
                     label="Message"
@@ -1314,6 +1644,10 @@ export default function App() {
   const [experiences, setExperiences] = useState<any[]>([]);
   const [testimonials, setTestimonials] = useState<any[]>([]);
   const [socialLinks, setSocialLinks] = useState<any[]>([]);
+  const [tools, setTools] = useState<any[]>([]);
+  const [toolCategoryList, setToolCategoryList] = useState<any[]>([]);
+
+  const [competencies, setCompetencies] = useState<any[]>([]);
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => {
@@ -1380,23 +1714,27 @@ export default function App() {
 
   const fetchContent = useCallback(async () => {
     try {
-      const [settingsRes, experiencesRes, testimonialsRes, socialLinksRes] = await Promise.all([
+      const [settingsRes, experiencesRes, testimonialsRes, socialLinksRes, toolsRes, toolCategoriesRes, competenciesRes] = await Promise.all([
         fetch(SUPABASE_URL + '/rest/v1/site_settings?select=*&order=id.desc&limit=1', { headers: { apikey: SUPABASE_ANON_KEY } }).then(function(r) { return r.json(); }).then(function(rows) { return { data: Array.isArray(rows) && rows.length > 0 ? rows[0] : null, error: null }; }),
-        supabase.from("experiences").select("*").order("sort_order", { ascending: true }),
+        supabase.from("experiences").select("*").order("id", { ascending: false }),
         supabase.from("testimonials").select("*").order("sort_order", { ascending: true }),
         supabase.from("social_links").select("*").order("sort_order", { ascending: true }),
+        supabase.from("tools").select("*").order("id", { ascending: true }),
+        supabase.from("tool_categories").select("*").order("sort_order", { ascending: true }),
+        supabase.from("competencies").select("*").order("sort_order", { ascending: true }),
       ]);
 
       if (settingsRes.data) setSiteSettings(settingsRes.data);
 
       if (experiencesRes.data) {
         setExperiences(
-          experiencesRes.data.map((exp: any) => ({
-            role: (exp.position || "") + (exp.company ? ` — ${exp.company}` : ""),
-            company: exp.company || "",
-            dates: exp.period || "",
-            focus: (exp.description || "").split("\n").filter((l: string) => l.trim()),
-          }))
+          experiencesRes.data
+            .map((exp: any) => ({
+              role: (exp.position || "") + (exp.company ? ` — ${exp.company}` : ""),
+              company: exp.company || "",
+              dates: exp.period || "",
+              focus: (exp.description || "").split("\n").filter((l: string) => l.trim()),
+            }))
         );
       }
 
@@ -1422,6 +1760,22 @@ export default function App() {
         );
       }
 
+      if (toolsRes.data) setTools(toolsRes.data);
+
+      if (toolCategoriesRes.data) {
+        setToolCategoryList(toolCategoriesRes.data.map((c: any) => ({ name: c.name })));
+      }
+
+      if (competenciesRes.data) {
+        setCompetencies(
+          competenciesRes.data.map((c: any) => ({
+            title: c.title,
+            description: c.description,
+            icon_svg: c.icon_svg,
+          }))
+        );
+      }
+
       setLoaded(true);
     } catch (err) {
       console.error("Failed to fetch content:", err);
@@ -1439,7 +1793,7 @@ export default function App() {
 
       <KineticNavigation
         isLoggedIn={isLoggedIn}
-        onOpenDashboard={() => setIsAdminOpen(true)}
+        onOpenDashboard={() => setShowAdmin(true)}
         onLogout={handleLogout}
         brandName={siteSettings?.site_name ? siteSettings.site_name.toUpperCase() : "JEDIDIUH IBANEZ"}
       />
@@ -1463,13 +1817,13 @@ export default function App() {
               bio={siteSettings?.about_bio}
               image={siteSettings?.about_image}
             />
+            <SkillsSection competencies={competencies} />
+            <ToolsSection tools={tools} />
             <ExperienceSection experiences={experiences} />
-            <Testimonial testimonials={testimonials} />
+            <Testimonial testimonials={testimonials} email={siteSettings?.contact_email_primary || "Rozelramos17@gmail.com"} />
             <ContactSection
               contactInfo={{
                 emailPrimary: siteSettings?.contact_email_primary,
-                emailSecondary: siteSettings?.contact_email_secondary,
-                emailTertiary: siteSettings?.contact_email_tertiary,
                 phone: siteSettings?.contact_phone,
                 viber: siteSettings?.contact_viber,
                 whatsapp: siteSettings?.contact_whatsapp,
@@ -1519,7 +1873,7 @@ export default function App() {
 
           {
             icon: <Mail className="w-6 h-6" />,
-            href: "https://mail.google.com/mail/?view=cm&fs=1&to=jedidiuhibanez@gmail.com",
+            href: "https://mail.google.com/mail/?view=cm&fs=1&to=Rozelramos17@gmail.com",
             label: "Email",
           },
         ]}
