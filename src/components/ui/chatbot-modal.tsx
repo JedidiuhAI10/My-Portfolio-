@@ -12,6 +12,7 @@ const quickReplies = [
   "Who is Jedidiuh?",
   "What services do you offer?",
   "What projects have you worked on?",
+  "What tools do you use?",
   "How can I contact you?",
 ];
 
@@ -19,57 +20,57 @@ const knowledgeBase: { keywords: string[]; response: string }[] = [
   {
     keywords: ["who", "jedidiuh", "ibanez", "about", "background", "tell me about yourself"],
     response:
-      "Jedidiuh Ibanez is a **General Virtual Assistant** who provides reliable administrative support to help businesses stay organized and efficient. He specializes in document management, data entry, email and calendar management, and day-to-day administrative tasks that keep operations running smoothly.",
+      "Jedidiuh Ibanez is a **General Virtual Assistant & Web Developer** based in the Philippines. He provides reliable administrative support, virtual assistance, and web development services to help businesses stay organized and grow their online presence. With years of customer service and technical support experience across industries like telecommunications, healthcare, and e-commerce, he brings strong communication, problem-solving, and multitasking skills to every project.",
   },
   {
     keywords: ["do", "service", "offer", "solution", "provide", "help with"],
     response:
-      "I offer the following services:\n\n📋 **Administrative Support** — Document preparation, data entry, file organization, email management, and calendar scheduling.\n💻 **Virtual Assistance** — General administrative tasks, online research, client communication, and daily operations support.\n📄 **Document & Records Management** — Organizing, updating, and maintaining digital and physical records.\n📧 **Email & Calendar Management** — Inbox management, scheduling appointments, and coordinating meetings.\n🌐 **Web Development** — Building modern, responsive websites and portfolio solutions.",
+      "Jedidiuh offers the following services:\n\n📋 **Administrative Support** — Document preparation, data entry, file organization, email management, and calendar scheduling.\n💻 **Virtual Assistance** — General administrative tasks, online research, client communication, and daily operations support.\n🌐 **Web Development** — Building modern, responsive websites, portfolio sites, and web applications for businesses and professionals.\n📱 **Mobile App Development** — Custom mobile applications for customer journey automation and business tools.\n🎨 **Graphic Design** — Posters, menus, branding materials, and Twitch overlays.\n📄 **Document & Records Management** — Organizing, updating, and maintaining digital and physical records.\n📧 **Email & Calendar Management** — Inbox management, scheduling appointments, and coordinating meetings.",
   },
   {
     keywords: ["project", "portfolio", "built", "work", "case study", "client"],
     response:
-      "Here are some featured projects:\n\n• **181 Lounge Coffee Shop** — Complete restaurant and lounge website with menu showcases, gallery, and online presence.\n• **Eyir Clinic Website** — Complete clinic website with service showcases and online presence.\n• **Lead Generation Funnel** — Complete system with landing pages, form logic, and automated follow-ups.\n• **Operations Dashboard** — Centralized dashboard for tracking business metrics and team performance.",
+      "Here are some of Jedidiuh's featured projects:\n\n🌐 **Websites:**\n• **181 Lounge Coffee Shop** (181lounge.com) — Restaurant & lounge website with menu, gallery, and online presence.\n• **Eyir Clinic Website** — Clinic website with service showcases and online presence.\n• **Duyanan Restaurant** — Restaurant website with branding.\n• **Kainan sa Garahe** — Restaurant website.\n• **Manong Gadget Store** — E-commerce/gadget store website.\n• **Jlad Samgyup** — Restaurant website.\n• **Dana Fashion** — Fashion retail website.\n\n💼 **Web Portfolios:**\nPersonal portfolio websites for 17+ clients including Louise, Jenefer, Jas, Aries, Machrislyn, Kai, Cas, NJ, Roman, Justin, Jake, Javerick, Monica, Babybella, Christine, Chen, Patrick, and Vincent.\n\n📱 **Mobile App:**\n• **Customer Journey Automation** — Mobile app for automating customer workflows.\n\n🎨 **Graphic Design:**\n• EyirPOS, Hanna's Menu, YNA Posters, Drivelux Posters, and Drivelux Twitch Overlays.\n\n💌 **Web Invitation:**\n• **Wedding Invitation** — Interactive web-based wedding invitation.",
   },
   {
     keywords: ["contact", "email", "phone", "reach", "message", "hire", "connect"],
     response:
-      "You can reach Jedidiuh through:\n\n📧 **Email:** Rozelramos17@gmail.com\n📞 **Phone:** +639985962001\n\nYou can also book a discovery call via Calendly or send a message through the contact form on this site!",
+      "You can reach Jedidiuh through:\n\n📧 **Email:** Rozelramos17@gmail.com\n📞 **Phone/Viber/WhatsApp:** +639985962001\n📅 **Book a Call:** calendly.com/jhiyo/30min\n\nYou can also connect with him on:\n• LinkedIn: linkedin.com/in/jedidiuh-ibanez\n• Facebook: facebook.com/Jhiyoooo\n• Instagram: @jhiyoooooo\n• TikTok: @itsmelovi_06\n\nOr send a message through the contact form on this site!",
   },
   {
     keywords: ["experience", "background", "work history", "career", "past", "previous"],
     response:
-      "Jedidiuh's professional journey:\n\n💼 **Freelance Web & Mobile Developer** (2025 – Present)\nBuilding websites and digital tools to support client operations and online presence.\n\n💬 **Online Chat Support / Sales Chatter** (2025 – 2026)\nDelivered customer support and sales assistance through live conversations and response systems.\n\n📋 **ID Processing Staff / Admission Assistant Officer** (2022 – 2023)\nHandled administrative operations, document processing, records management, and admission support.",
+      "Jedidiuh's professional experience:\n\n🔧 **Technical Support Expert (Tech Coach)** — Asurion, Nuvali, Santa Rosa, Laguna (Oct 2025 – Mar 2026)\n• Coordinated technical training sessions and developed troubleshooting frameworks to reduce resolution time.\n• Monitored quality standards and collaborated with cross-functional teams.\n\n🔧 **Technical Telecommunications Support (Associate Coach)** — iQor Philippines, Dasmariñas (Mar 2023 – Oct 2025)\n• Resolved complex telecommunications issues and monitored network performance.\n• Developed training materials and facilitated knowledge sharing sessions.\n\n🏥 **Disability Nurse Clinician** — EXL Philippines, Pasay City (Feb 2020 – Feb 2023)\n• Conducted disability claims assessments and collaborated with multidisciplinary teams.\n• Monitored patient progress and reviewed clinical documentation.\n\n🚚 **Seller Driver Support** — Amazon Manila, Pasay City (Jul 2019 – Feb 2020)\n• Processed delivery issues and facilitated communication between drivers and support teams.\n\n💬 **Customer Service Representative** — Alorica by the Bay, Pasay City (Apr 2019 – Jun 2019)\n• Handled customer inquiries and resolved issues promptly.\n\n💬 **Customer Service Representative** — Arvato Bertelsmann/Majorel, Alabang (Feb 2019 – Apr 2019)\n• Resolved customer inquiries and processed product returns accurately.",
   },
   {
     keywords: ["process", "how work", "approach", "methodology", "how it works", "step"],
     response:
-      "Here's how Jedidiuh works:\n\n**1. Discovery** — Understand your needs, current workflow, and what support you're looking for.\n**2. Planning** — Outline the tasks, tools, and schedule to get things done efficiently.\n**3. Execution** — Handle the administrative work, documentation, and day-to-day tasks.\n**4. Coordination** — Keep you updated, adjust priorities, and ensure smooth operations.\n**5. Support** — Provide consistent, reliable assistance as your needs grow and change.",
+      "Here's how Jedidiuh works:\n\n**1. Discovery** — Understand your needs, current workflow, and what support you're looking for.\n**2. Planning** — Outline the tasks, tools, and schedule to get things done efficiently.\n**3. Execution** — Handle the administrative work, documentation, web development, or day-to-day tasks.\n**4. Coordination** — Keep you updated, adjust priorities, and ensure smooth operations.\n**5. Support** — Provide consistent, reliable assistance as your needs grow and change.",
   },
   {
     keywords: ["automation", "workflow", "crm", "integrate", "api", "system"],
     response:
-      "Jedidiuh provides general administrative support including:\n\n📁 **Document Management** — Organizing, updating, and maintaining files and records.\n📧 **Email Management** — Sorting, responding, and keeping your inbox organized.\n📅 **Calendar Management** — Scheduling appointments, meetings, and coordinating schedules.\n📊 **Data Entry** — Accurate and efficient data processing and database management.\n🔍 **Online Research** — Gathering information, compiling reports, and summarizing findings.\n✍️ **Document Preparation** — Creating, formatting, and proofreading documents and reports.",
+      "Jedidiuh can help with automation and workflow including:\n\n📁 **Document Management** — Organizing, updating, and maintaining files and records.\n📧 **Email Management** — Sorting, responding, and keeping your inbox organized.\n📅 **Calendar Management** — Scheduling appointments, meetings, and coordinating schedules.\n📊 **Data Entry** — Accurate and efficient data processing and database management.\n🔍 **Online Research** — Gathering information, compiling reports, and summarizing findings.\n📱 **Customer Journey Automation** — Building automated workflows and mobile apps for business processes.\n🌐 **Web Applications** — Custom dashboards and tools for tracking business metrics.",
   },
   {
     keywords: ["help", "pain", "problem", "struggle", "challenge", "difficulty", "can you"],
     response:
-      "Jedidiuh helps businesses and professionals who need:\n\n• Reliable support for day-to-day administrative tasks.\n• Help managing emails, schedules, and documents.\n• Organized systems for data entry and record keeping.\n• Extra bandwidth to focus on core business activities.\n\nIf any of these sound like you, he'd be happy to discuss how he can help!",
+      "Jedidiuh helps businesses and professionals who need:\n\n• Reliable support for day-to-day administrative tasks.\n• Help managing emails, schedules, and documents.\n• A professional website or web portfolio to showcase their work.\n• Organized systems for data entry and record keeping.\n• Extra bandwidth to focus on core business activities.\n\nIf any of these sound like you, he'd be happy to discuss how he can help!",
   },
   {
     keywords: ["price", "cost", "rate", "pricing", "budget", "fee", "expensive", "cheap"],
     response:
-      "Jedidiuh offers flexible virtual assistance packages based on your needs. Pricing depends on the scope of work, hours required, and tasks involved. The best way to get a clear picture is to reach out and discuss what you need!",
+      "Jedidiuh offers flexible virtual assistance and web development packages based on your needs. Pricing depends on the scope of work, hours required, and tasks involved. The best way to get a clear picture is to reach out and discuss what you need! You can book a discovery call at calendly.com/jhiyo/30min.",
   },
   {
     keywords: ["skill", "technology", "tech", "stack", "tool", "platform", "software"],
     response:
-      "Jedidiuh is proficient in a variety of tools including Google Workspace, Microsoft Office, email platforms, calendar tools, document management systems, data entry software, and web development technologies. He adapts to the tools and workflows you already use.",
+      "Jedidiuh is proficient in:\n\n🛠️ **Productivity Tools:** Edworking, Podio, Pro Cloud Marketing, Xinterview Appsumo, Zapof\n🎨 **Design Tools:** Canva, CapCut, PicsArt, Adobe, Photopea\n💬 **Communication:** Google Workspace, Zoom, Viber, Microsoft Teams, Ooma, Vumber, Unitel Voice, Iplum\n📱 **Social Media:** Facebook, Instagram, LinkedIn, TikTok\n💻 **Web Development:** Modern responsive web technologies\n📋 **Core Skills:** Email Management, Calendar Management, Data Entry, Customer Service, Social Media Management, Communication, Time Management, Technical Support, Information Research",
   },
   {
     keywords: ["testimonial", "review", "feedback", "client say", "result", "outcome"],
     response:
-      "Here's what clients have said:\n\n        > \"Jedidiuh helped us organize our files and streamline our daily administrative tasks. Our team can now focus on what really matters.\"\n> — Operations Lead\n\n> \"Having a reliable virtual assistant has been a game changer. Emails are handled, schedules are managed, and everything runs smoothly.\"\n> — Business Owner\n\n> \"He took over our data entry and document management, and the difference in productivity was immediate.\"\n> — Managing Partner",
+      "Here's what clients have said:\n\n> \"Jedidiuh helped us organize our files and streamline our daily administrative tasks. Our team can now focus on what really matters.\"\n> — Operations Lead\n\n> \"Having a reliable virtual assistant has been a game changer. Emails are handled, schedules are managed, and everything runs smoothly.\"\n> — Business Owner\n\n> \"He took over our data entry and document management, and the difference in productivity was immediate.\"\n> — Managing Partner",
   },
   {
     keywords: ["welcome", "hello", "hi", "hey", "good morning", "good afternoon", "good evening"],

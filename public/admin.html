@@ -1382,13 +1382,25 @@ const serviceRoleKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmF
     function openToolModal(data) {
       editingType = 'tool';
       editingId = data ? data.id : null;
-      api('/rest/v1/tool_categories?select=*&order=sort_order.asc').then(function(catData) {
+      Promise.all([
+        api('/rest/v1/tool_categories?select=*&order=sort_order.asc'),
+        api('/rest/v1/tools?select=category')
+      ]).then(function(results) {
+        var catData = results[0] || [];
+        var toolsData = results[1] || [];
+        var catNames = {};
+        var catOrder = [];
+        for (var i = 0; i < catData.length; i++) {
+          if (!catNames[catData[i].name]) { catNames[catData[i].name] = true; catOrder.push(catData[i].name); }
+        }
+        for (var i = 0; i < toolsData.length; i++) {
+          var c = toolsData[i].category;
+          if (c && !catNames[c]) { catNames[c] = true; catOrder.push(c); }
+        }
         var catOpts = '';
-        if (catData && catData.length) {
-          for (var i = 0; i < catData.length; i++) {
-            var selected = (data && data.category === catData[i].name) ? ' selected' : '';
-            catOpts += '<div class="dropdown-option' + selected + '" onclick="selectCatOption(\'' + esc(catData[i].name) + '\')">' + esc(catData[i].name) + '</div>';
-          }
+        for (var i = 0; i < catOrder.length; i++) {
+          var selected = (data && data.category === catOrder[i]) ? ' selected' : '';
+          catOpts += '<div class="dropdown-option' + selected + '" onclick="selectCatOption(\'' + esc(catOrder[i]) + '\')">' + esc(catOrder[i]) + '</div>';
         }
         catOpts += '<div class="dropdown-option create-new" onclick="selectCatOption(document.getElementById(\'tool-category\').value)" style="display:none">+ Create new</div>';
         showModal(
@@ -1428,17 +1440,25 @@ const serviceRoleKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmF
       var currentUrl = document.getElementById('tool-url').value;
 
       function doSave(imageUrl) {
+        var catVal = document.getElementById('tool-category').value.trim();
         var payload = {
           name: name,
-          category: document.getElementById('tool-category').value,
+          category: catVal,
           url: imageUrl || currentUrl || null
         };
-        var promise = editingId ? updateRow('tools', editingId, payload) : insertRow('tools', payload);
-        promise.then(function() {
-          toast(editingId ? 'Tool updated!' : 'Tool created!');
-          closeModal();
-          loadTab('tools');
-        }).catch(function(e) { toast(e.message, 'error'); });
+        var ensureCategory = api('/rest/v1/tool_categories?select=id&name=eq.' + encodeURIComponent(catVal)).then(function(cats) {
+          if (!cats || !cats.length) {
+            return api('/rest/v1/tool_categories', { method: 'POST', body: JSON.stringify({ name: catVal, sort_order: 0 }), headers: { 'Prefer': 'return=minimal' } }).catch(function() {});
+          }
+        });
+        ensureCategory.then(function() {
+          var promise = editingId ? updateRow('tools', editingId, payload) : insertRow('tools', payload);
+          promise.then(function() {
+            toast(editingId ? 'Tool updated!' : 'Tool created!');
+            closeModal();
+            loadTab('tools');
+          }).catch(function(e) { toast(e.message, 'error'); });
+        });
       }
 
       if (fileInput.files && fileInput.files[0]) {
