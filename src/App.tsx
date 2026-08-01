@@ -694,7 +694,7 @@ function Button({
 
 function HeroSection({
   title = "Efficient Administrative Support for Your Business",
-  description = "I provide reliable virtual assistance, administrative support, and organized systems to help businesses stay on top of daily operations and work more efficiently.",
+  description = "I provide reliable virtual assistance, administrative support, web development, and organized systems to help businesses stay on top of daily operations, grow their online presence, and work more efficiently.",
   image = "/images/hero.png",
   calendlyUrl = "https://calendly.com/jhiyo/30min",
   calendlyLabel = "Schedule a Discovery Call",
@@ -819,7 +819,7 @@ function HeroSection({
 
 function AboutSection({
   aboutLabel = "About",
-  bio = "I am a dedicated, hardworking professional committed to becoming a reliable, valuable team member. With proven customer service experience, I excel at building strong communication and lasting client relationships. I am adept at handling diverse needs with professionalism, following structured processes while remaining flexible to unique situations. My strengths in communication, problem-solving, and multitasking allow me to enhance client satisfaction and support operational efficiency. Above all, I am driven to contribute to business growth by delivering consistent quality service and fostering customer loyalty.",
+  bio = "I am a dedicated, hardworking General Virtual Assistant & Web Developer committed to becoming a reliable, valuable team member. With proven customer service, technical support, and web development experience, I excel at building strong communication and lasting client relationships. I help businesses stay organized through administrative support, document and email management, and modern, responsive websites and applications. My strengths in communication, problem-solving, and multitasking allow me to enhance client satisfaction and support operational efficiency. Above all, I am driven to contribute to business growth by delivering consistent quality service and fostering customer loyalty.",
   image = "/images/about.png",
 }: {
   aboutLabel?: string;
@@ -1404,7 +1404,7 @@ function ContactSection({
                 </div>
                 <div>
                   <p className="text-xs text-[rgba(245,242,238,0.4)]">Email</p>
-                  <a href={`https://mail.google.com/mail/?view=cm&fs=1&to=${contactInfo?.emailPrimary || "Rozelramos17@gmail.com"}`} target="_blank" rel="noopener noreferrer" className="block text-sm transition hover:text-[#A78873]">{contactInfo?.emailPrimary || "Rozelramos17@gmail.com"}</a>
+                  <a href={`https://mail.google.com/mail/?view=cm&fs=1&to=${contactInfo?.emailPrimary || "jedidiuhibanez@outlook.com"}`} target="_blank" rel="noopener noreferrer" className="block text-sm transition hover:text-[#A78873]">{contactInfo?.emailPrimary || "jedidiuhibanez@outlook.com"}</a>
                 </div>
               </div>
 
@@ -1820,7 +1820,7 @@ export default function App() {
             <SkillsSection competencies={competencies} />
             <ToolsSection tools={tools} />
             <ExperienceSection experiences={experiences} />
-            <Testimonial testimonials={testimonials} email={siteSettings?.contact_email_primary || "Rozelramos17@gmail.com"} />
+            <Testimonial testimonials={testimonials} email={siteSettings?.contact_email_primary || "jedidiuhibanez@outlook.com"} />
             <ContactSection
               contactInfo={{
                 emailPrimary: siteSettings?.contact_email_primary,
@@ -1873,7 +1873,7 @@ export default function App() {
 
           {
             icon: <Mail className="w-6 h-6" />,
-            href: "https://mail.google.com/mail/?view=cm&fs=1&to=Rozelramos17@gmail.com",
+            href: "https://mail.google.com/mail/?view=cm&fs=1&to=jedidiuhibanez@outlook.com",
             label: "Email",
           },
         ]}

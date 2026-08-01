@@ -255,7 +255,7 @@ export function Testimonial({ testimonials, email }: { testimonials?: { quote: s
               className="mt-8"
             >
               <a
-                href={`https://mail.google.com/mail/?view=cm&fs=1&to=${email || "Rozelramos17@gmail.com"}`}
+                href={`https://mail.google.com/mail/?view=cm&fs=1&to=${email || "jedidiuhibanez@outlook.com"}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="cursor-target group inline-flex items-center gap-2 border border-[#A78873] px-5 py-3 text-xs font-medium uppercase tracking-[0.15em] text-[#F5F2EE] transition hover:bg-[#A78873] hover:text-[#171614]"
