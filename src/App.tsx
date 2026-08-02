@@ -997,12 +997,11 @@ const toolCategories = [
   },
   {
     name: "Social Media & Email Platforms",
-    count: "4 tools",
+    count: "3 tools",
     tools: [
       { name: "Facebook" },
       { name: "Instagram" },
       { name: "LinkedIn" },
-      { name: "TikTok", href: "https://www.tiktok.com/@itsmelovi_06" },
     ],
   },
 ];
@@ -1835,7 +1834,7 @@ export default function App() {
         ) : null}
       </main>
 
-      <ChatbotModal />
+      <ChatbotModal data={{ siteSettings, experiences, testimonials, socialLinks, tools, toolCategoryList, competencies }} />
       <BackToTop />
 
       {loaded && (
