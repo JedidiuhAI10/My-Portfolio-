@@ -30,13 +30,17 @@ function buildKnowledgeBase(data: ChatbotData): { keywords: string[]; response: 
   const { siteSettings, experiences, testimonials, socialLinks, tools, competencies } = data;
 
   const contactLines: string[] = [];
-  if (siteSettings?.contact_email_primary) contactLines.push(`📧 **Email:** ${siteSettings.contact_email_primary}`);
-  if (siteSettings?.contact_phone) contactLines.push(`📞 **Phone:** ${siteSettings.contact_phone}`);
-  if (siteSettings?.contact_viber) contactLines.push(`📱 **Viber:** ${siteSettings.contact_viber}`);
-  if (siteSettings?.contact_whatsapp) contactLines.push(`💬 **WhatsApp:** ${siteSettings.contact_whatsapp}`);
-  if (siteSettings?.calendly_url) contactLines.push(`📅 **Book a Call:** ${siteSettings.calendly_url.replace(/^https?:\/\//, "")}`);
+  if (siteSettings?.contact_email_primary) contactLines.push(`📧 <a href="mailto:${siteSettings.contact_email_primary}" class="text-[#A78873] underline">${siteSettings.contact_email_primary}</a>`);
+  if (siteSettings?.contact_phone) contactLines.push(`📞 <a href="tel:${siteSettings.contact_phone}" class="text-[#A78873] underline">${siteSettings.contact_phone}</a>`);
+  if (siteSettings?.contact_viber) contactLines.push(`📱 <a href="viber://chat?number=${siteSettings.contact_viber}" class="text-[#A78873] underline">Viber</a>`);
+  if (siteSettings?.contact_whatsapp) contactLines.push(`💬 <a href="https://wa.me/${siteSettings.contact_whatsapp.replace(/[^0-9]/g, "")}" class="text-[#A78873] underline">WhatsApp</a>`);
+  if (siteSettings?.calendly_url) contactLines.push(`📅 <a href="${siteSettings.calendly_url}" target="_blank" class="text-[#A78873] underline">Book a Call</a>`);
 
-  const socialLines: string[] = socialLinks.map((sl: any) => `• ${sl.platform || sl.label}: ${sl.url}`);
+  const socialLines: string[] = socialLinks.map((sl: any) => {
+    const name = sl.platform || sl.label || "";
+    const url = sl.url || "";
+    return `• <a href="${url}" target="_blank" class="text-[#A78873] underline">${name}</a>`;
+  });
 
   const experienceLines: string[] = experiences.map((exp: any) => {
     const role = `${exp.role || ""}`.trim();
@@ -65,11 +69,11 @@ function buildKnowledgeBase(data: ChatbotData): { keywords: string[]; response: 
 
   return [
     {
-      keywords: ["who", "jedidiuh", "ibanez", "about", "background", "tell me about yourself", "va", "virtual assistant", "web developer", "developer", "freelance", "based", "location", "philippines", "filipino", "where is he", "from"],
+      keywords: ["who is", "jedidiuh", "ibanez", "tell me about yourself", "virtual assistant", "web developer", "developer", "freelance", "based", "location", "philippines", "filipino", "where is he", "from"],
       response: heroDesc || bio,
     },
     {
-      keywords: ["do", "service", "offer", "solution", "provide", "help with", "web development", "website", "build", "build me", "mobile app", "graphic", "graphics", "develop", "services"],
+      keywords: ["service", "offer", "solution", "provide", "help with", "web development", "website", "build", "build me", "mobile app", "graphic", "graphics", "develop", "services"],
       response: competencyLines.length > 0
         ? `Jedidiuh offers the following services:\n\n${competencyLines.join("\n")}`
         : "Jedidiuh offers virtual assistance, web development, and administrative support services. Contact him for more details!",
@@ -85,10 +89,10 @@ function buildKnowledgeBase(data: ChatbotData): { keywords: string[]; response: 
         "",
         ...contactLines,
         "",
-        socialLines.length > 0 ? "You can also connect with him on:" : "",
-        ...socialLines,
+        "You can also send a message through the contact form on this site!",
         "",
-        "Or send a message through the contact form on this site!",
+        socialLines.length > 0 ? "Connect with him on:" : "",
+        ...socialLines,
       ].filter(Boolean).join("\n"),
     },
     {

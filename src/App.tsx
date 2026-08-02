@@ -1643,6 +1643,7 @@ export default function App() {
   const [experiences, setExperiences] = useState<any[]>([]);
   const [testimonials, setTestimonials] = useState<any[]>([]);
   const [socialLinks, setSocialLinks] = useState<any[]>([]);
+  const [socialLinksRaw, setSocialLinksRaw] = useState<any[]>([]);
   const [tools, setTools] = useState<any[]>([]);
   const [toolCategoryList, setToolCategoryList] = useState<any[]>([]);
 
@@ -1750,6 +1751,7 @@ export default function App() {
       }
 
       if (socialLinksRes.data) {
+        setSocialLinksRaw(socialLinksRes.data);
         setSocialLinks(
           socialLinksRes.data.map((sl: any) => ({
             icon: getSocialIcon(sl.platform || ""),
@@ -1834,7 +1836,7 @@ export default function App() {
         ) : null}
       </main>
 
-      <ChatbotModal data={{ siteSettings, experiences, testimonials, socialLinks, tools, toolCategoryList, competencies }} />
+      <ChatbotModal data={{ siteSettings, experiences, testimonials, socialLinks: socialLinksRaw, tools, toolCategoryList, competencies }} />
       <BackToTop />
 
       {loaded && (
